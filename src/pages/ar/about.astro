@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AboutView from '@/components/views/AboutView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="عن شركة الأفق للاتصالات — شركة اتصالات منذ عام 1990"
+	description="شركة الأفق للاتصالات شركة سعودية مقرها جدة، تقدم حلول اتصالات وبرمجيات متكاملة منذ عام 1990 — هندسة وتصميم وتوريد وتركيب ودعم."
+	{info}
+>
+	<AboutView {info} />
+</BaseLayout>

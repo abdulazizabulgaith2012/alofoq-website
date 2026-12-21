@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CustomersView from '@/components/views/CustomersView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="عملاؤنا — فنادق ومؤسسات | شركة الأفق للاتصالات"
+	description="مجموعة من الفنادق والمؤسسات التي خدمتها مشاريع شركة الأفق في مختلف مناطق المملكة، كما هو موثق في ملف الشركة."
+	{info}
+>
+	<CustomersView {info} />
+</BaseLayout>

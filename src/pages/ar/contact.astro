@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactView from '@/components/views/ContactView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="اتصل بشركة الأفق للاتصالات — جدة، السعودية"
+	description="تواصل مع شركة الأفق للاتصالات لحلول الاتصالات: الهاتف، والبريد الإلكتروني، ونموذج الاستفسار. جدة، المملكة العربية السعودية — منذ عام 1990."
+	{info}
+>
+	<ContactView {info} />
+</BaseLayout>

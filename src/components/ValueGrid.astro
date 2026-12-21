@@ -1,0 +1,24 @@
+---
+import { VALUES } from '@/data/company';
+import { pick, type LocaleInfo } from '@/lib/locale';
+import Icon from './Icon.astro';
+
+interface Props {
+	info: LocaleInfo;
+}
+const { info } = Astro.props;
+---
+
+<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+	{
+		VALUES.map((value) => (
+			<div class="card card-aura group p-6 transition-all">
+				<span class="flex size-11 items-center justify-center rounded-xl bg-primary-soft text-primary">
+					<Icon name={value.icon} size={22} />
+				</span>
+				<h3 class="mt-4 text-base font-semibold text-ink">{pick(value.title, info.locale)}</h3>
+				<p class="mt-2 text-sm leading-relaxed text-muted">{pick(value.description, info.locale)}</p>
+			</div>
+		))
+	}
+</div>

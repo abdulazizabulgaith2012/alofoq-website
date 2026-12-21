@@ -1,0 +1,26 @@
+---
+import { LIFECYCLE } from '@/data/services';
+import { pick, type LocaleInfo } from '@/lib/locale';
+
+interface Props {
+	info: LocaleInfo;
+}
+const { info } = Astro.props;
+---
+
+<ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+	{
+		LIFECYCLE.map((step) => (
+			<li class="card card-aura relative flex flex-col gap-2 p-5 transition duration-150 hover:-translate-y-0.5">
+				<span
+					class="flex size-9 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-primary"
+					aria-hidden="true"
+				>
+					{step.n}
+				</span>
+				<h3 class="text-[1.125rem] font-semibold text-ink">{pick(step.title, info.locale)}</h3>
+				<p class="text-[0.975rem] leading-relaxed text-muted">{pick(step.description, info.locale)}</p>
+			</li>
+		))
+	}
+</ol>

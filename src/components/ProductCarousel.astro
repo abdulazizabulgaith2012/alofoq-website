@@ -1,0 +1,131 @@
+---
+import Icon from '@/components/Icon.astro';
+import { pick, type L, type LocaleInfo } from '@/lib/locale';
+
+export interface CarouselSlide {
+	src: string;
+	alt: L;
+	width: number;
+	height: number;
+}
+
+interface Props {
+	info: LocaleInfo;
+	slides: CarouselSlide[];
+	label?: L;
+}
+const { info, slides, label = { en: 'Product photos', ar: 'صور المنتج' } } = Astro.props;
+---
+
+<div
+	class="relative"
+	data-carousel
+	role="group"
+	aria-roledescription="carousel"
+	aria-label={pick(label, info.locale)}
+>
+	<div class="relative aspect-[7/6] overflow-hidden bg-white">
+		{
+			slides.map((slide, i) => (
+				<img
+					src={slide.src}
+					alt={pick(slide.alt, info.locale)}
+					width={slide.width}
+					height={slide.height}
+					loading={i === 0 ? 'eager' : 'lazy'}
+					aria-hidden={i === 0 ? undefined : 'true'}
+					class={`carousel-slide absolute inset-0 h-full w-full object-contain p-6 sm:p-8 ${i === 0 ? 'is-active' : ''}`}
+					data-slide
+				/>
+			))
+		}
+
+		{
+			slides.length > 1 && (
+				<>
+					<button
+						type="button"
+						data-prev
+						aria-label={pick({ en: 'Previous photo', ar: 'الصورة السابقة' }, info.locale)}
+						class="absolute left-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/90 text-ink shadow-sm backdrop-blur-sm transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
+					>
+						<Icon name="chevron-left" size={20} strokeWidth={2} />
+					</button>
+					<button
+						type="button"
+						data-next
+						aria-label={pick({ en: 'Next photo', ar: 'الصورة التالية' }, info.locale)}
+						class="absolute right-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/90 text-ink shadow-sm backdrop-blur-sm transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
+					>
+						<Icon name="chevron-right" size={20} strokeWidth={2} />
+					</button>
+					<div class="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-2">
+						{slides.map((_, i) => (
+							<button
+								type="button"
+								data-dot
+								aria-label={pick({ en: `Go to photo ${i + 1}`, ar: `الانتقال إلى الصورة ${i + 1}` }, info.locale)}
+								class="carousel-dot size-2.5 rounded-full"
+							/>
+						))}
+					</div>
+				</>
+			)
+		}
+	</div>
+</div>
+
+<style>
+	.carousel-slide {
+		opacity: 0;
+		transition: opacity 0.45s ease;
+	}
+	.carousel-slide.is-active {
+		opacity: 1;
+	}
+	.carousel-dot {
+		background-color: var(--color-line);
+		transition: background-color 0.2s ease;
+	}
+	.carousel-dot[aria-current='true'] {
+		background-color: var(--color-primary);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.carousel-slide,
+		.carousel-dot {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((carousel) => {
+		const slides = [...carousel.querySelectorAll<HTMLElement>('[data-slide]')];
+		const dots = [...carousel.querySelectorAll<HTMLElement>('[data-dot]')];
+		let index = 0;
+
+		const render = (next: number) => {
+			index = (next + slides.length) % slides.length;
+			slides.forEach((slide, i) => {
+				const active = i === index;
+				slide.classList.toggle('is-active', active);
+				if (active) slide.removeAttribute('aria-hidden');
+				else slide.setAttribute('aria-hidden', 'true');
+			});
+			dots.forEach((dot, i) => {
+				if (i === index) dot.setAttribute('aria-current', 'true');
+				else dot.removeAttribute('aria-current');
+			});
+		};
+
+		carousel.querySelector('[data-prev]')?.addEventListener('click', () => render(index - 1));
+		carousel.querySelector('[data-next]')?.addEventListener('click', () => render(index + 1));
+		dots.forEach((dot, i) => dot.addEventListener('click', () => render(i)));
+		carousel.addEventListener('keydown', (event) => {
+			if (event.key === 'ArrowRight') render(index + 1);
+			if (event.key === 'ArrowLeft') render(index - 1);
+		});
+
+		render(0);
+	});
+</script>

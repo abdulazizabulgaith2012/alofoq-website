@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+npm-debug.log*
+.DS_Store
+env.d.ts
+
+# Secrets & local logs — never commit these
+.env
+.env.local
+*.log

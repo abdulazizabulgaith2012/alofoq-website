@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SolutionCategoryView from '@/components/views/SolutionCategoryView.astro';
+import { SOLUTIONS } from '@/data/solutions';
+import { getLocaleInfo } from '@/lib/locale';
+
+export function getStaticPaths() {
+	return SOLUTIONS.map((solution) => ({
+		params: { slug: solution.slug },
+		props: { solution },
+	}));
+}
+
+const { solution } = Astro.props;
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title={`${solution.title.ar} | شركة الأفق للاتصالات`}
+	description={solution.tagline.ar}
+	{info}
+>
+	<SolutionCategoryView {info} solution={solution} />
+</BaseLayout>

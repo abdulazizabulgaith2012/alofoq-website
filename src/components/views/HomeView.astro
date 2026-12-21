@@ -1,0 +1,351 @@
+---
+import { HOME } from '@/data/pages/home';
+import { STORY, BUSINESS_AREAS, CREDENTIAL } from '@/data/company';
+import { SOLUTIONS } from '@/data/solutions';
+import { UI } from '@/data/ui';
+import { pick, localize, type LocaleInfo } from '@/lib/locale';
+import Icon from '@/components/Icon.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import LifecycleStrip from '@/components/LifecycleStrip.astro';
+import CustomerGrid from '@/components/CustomerGrid.astro';
+import ValueGrid from '@/components/ValueGrid.astro';
+import CTABand from '@/components/CTABand.astro';
+import ProductCarousel from '@/components/ProductCarousel.astro';
+
+interface Props {
+	info: LocaleInfo;
+}
+const { info } = Astro.props;
+---
+
+<!-- Hero -->
+<section class="relative overflow-hidden bg-gradient-to-b from-primary-soft/60 via-white to-white">
+	<svg
+		class="pointer-events-none absolute end-0 top-0 h-full w-1/2 opacity-[0.07]"
+		viewBox="0 0 400 400"
+		fill="none"
+		aria-hidden="true"
+	>
+		<path d="M-20 320 L120 180 L260 260 L420 60" stroke="#0072CE" stroke-width="2" />
+		<path d="M-20 380 L160 240 L300 320 L420 160" stroke="#00A0E8" stroke-width="2" />
+		<circle cx="120" cy="180" r="6" fill="#0072CE" />
+		<circle cx="260" cy="260" r="6" fill="#0072CE" />
+		<circle cx="160" cy="240" r="5" fill="#00A0E8" />
+		<circle cx="300" cy="320" r="5" fill="#00A0E8" />
+		<circle cx="40" cy="120" r="4" fill="#0072CE" />
+		<circle cx="340" cy="90" r="4" fill="#00A0E8" />
+	</svg>
+
+	<div class="shell relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2">
+		<div>
+			<p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-primary">
+				<span>EST. {1990}</span>
+				<span class="text-line" aria-hidden="true">•</span>
+				<span>{pick({ en: 'Jeddah, Saudi Arabia', ar: 'جدة، المملكة العربية السعودية' }, info.locale)}</span>
+			</p>
+			<h1 class="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[4.08rem]">
+				{pick(HOME.hero.title, info.locale)}
+			</h1>
+			<p class="mt-6 max-w-xl text-base leading-relaxed text-body sm:text-lg">
+				{pick(HOME.hero.subtitle, info.locale)}
+			</p>
+			<div class="mt-8 flex flex-wrap gap-3">
+				<a href={localize(info, '/contact')} class="btn-primary">
+					{pick(UI.requestConsultation, info.locale)}
+					<Icon name="arrow-right" size={16} class="rtl:-scale-x-100" />
+				</a>
+				<a href={localize(info, '/solutions')} class="btn-secondary">
+					{pick(UI.exploreSolutions, info.locale)}
+				</a>
+			</div>
+		</div>
+
+		<div class="relative">
+			<div class="overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-primary-soft p-6 shadow-[var(--shadow-lift)] ring-1 ring-line sm:p-8">
+				<ProductCarousel
+					info={info}
+					label={{ en: 'Mitel 6900 series IP phones', ar: 'هواتف Mitel من سلسلة 6900' }}
+					slides={[
+						{
+							src: '/assets/images/products/mitel/mitel-6940.jpg',
+							width: 600,
+							height: 600,
+							alt: { en: 'Mitel 6940 IP phone', ar: 'هاتف Mitel 6940' },
+						},
+						{
+							src: '/assets/images/products/mitel/mitel-6930.jpg',
+							width: 600,
+							height: 600,
+							alt: { en: 'Mitel 6930 IP phone', ar: 'هاتف Mitel 6930' },
+						},
+						{
+							src: '/assets/images/products/mitel/mitel-6920.jpg',
+							width: 1000,
+							height: 907,
+							alt: { en: 'Mitel 6920 IP phone', ar: 'هاتف Mitel 6920' },
+						},
+						{
+							src: '/assets/images/products/mitel/mitel-6910.jpg',
+							width: 1000,
+							height: 1000,
+							alt: { en: 'Mitel 6910 IP phone', ar: 'هاتف Mitel 6910' },
+						},
+						{
+							src: '/assets/images/products/mitel/mitel-6907.jpg',
+							width: 912,
+							height: 1000,
+							alt: { en: 'Mitel 6907 IP phone', ar: 'هاتف Mitel 6907' },
+						},
+						{
+							src: '/assets/images/products/mitel/mitel-6905.jpg',
+							width: 1000,
+							height: 1000,
+							alt: { en: 'Mitel 6905 IP phone', ar: 'هاتف Mitel 6905' },
+						},
+						{
+							src: '/assets/images/products/mitel/mitel-6970.jpg',
+							width: 500,
+							height: 500,
+							alt: { en: 'Mitel 6970 IP conference phone', ar: 'هاتف Mitel 6970 للمؤتمرات' },
+						},
+					]}
+				/>
+			</div>
+			<div class="absolute -bottom-6 start-4 flex items-center gap-3 rounded-xl border border-line bg-white p-4 shadow-[var(--shadow-lift)] sm:start-8">
+				<span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+					<Icon name="award" size={20} />
+				</span>
+				<div>
+					<p class="text-sm font-bold text-ink">{pick(CREDENTIAL.title, info.locale)}</p>
+					<p class="text-xs text-muted">Mitel Networks Middle East · 2024</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Trust band -->
+<section class="border-y border-line bg-surface">
+	<ul class="shell grid grid-cols-1 gap-x-8 gap-y-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
+		{
+			HOME.trust.map((item) => (
+				<li class="flex items-center gap-3 text-sm font-medium text-ink">
+					<span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-primary shadow-sm">
+						<Icon name={item.icon} size={18} />
+					</span>
+					{pick(item.label, info.locale)}
+				</li>
+			))
+		}
+	</ul>
+</section>
+
+<!-- Who we are + business areas -->
+<section class="section">
+	<div class="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
+		<div>
+			<SectionHeading
+				title={pick(
+					{
+						en: 'Communications engineering for the Kingdom since 1990',
+						ar: 'هندسة الاتصالات في المملكة منذ عام 1990',
+					},
+					info.locale,
+				)}
+			/>
+			<div class="mt-6 space-y-4 text-[1.125rem] leading-relaxed text-body">
+				{STORY.slice(0, 2).map((paragraph) => <p>{pick(paragraph, info.locale)}</p>)}
+			</div>
+			<a
+				href={localize(info, '/about')}
+				class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-dark"
+			>
+				{pick(UI.learnMore, info.locale)}
+				<Icon name="arrow-right" size={16} class="rtl:-scale-x-100" />
+			</a>
+		</div>
+		<div class="grid gap-4 sm:grid-cols-2">
+			{
+				BUSINESS_AREAS.map((area) => (
+					<div class="card p-5">
+						<span class="flex size-10 items-center justify-center rounded-lg bg-primary-soft text-primary">
+							<Icon name={area.icon} size={20} />
+						</span>
+						<h3 class="mt-3.5 text-[1.125rem] font-semibold text-ink">{pick(area.title, info.locale)}</h3>
+						<p class="mt-1.5 text-[0.975rem] leading-relaxed text-muted">
+							{pick(area.description, info.locale)}
+						</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<!-- Solutions overview -->
+<section class="section border-t border-line bg-surface/60">
+	<div class="shell">
+		<div class="flex flex-wrap items-end justify-between gap-4">
+			<SectionHeading
+				title={pick({ en: 'Solutions we deliver', ar: 'الحلول التي نقدمها' }, info.locale)}
+				subtitle={pick(
+					{
+						en: 'Communications technology for enterprises and hotels — supplied, integrated, and supported end to end.',
+						ar: 'تقنيات اتصال للمؤسسات والفنادق — توريد وتركيب ودعم من البداية إلى النهاية.',
+					},
+					info.locale,
+				)}
+			/>
+			<a href={localize(info, '/solutions')} class="btn-secondary">
+				{pick(UI.viewAll, info.locale)}
+				<Icon name="arrow-right" size={16} class="rtl:-scale-x-100" />
+			</a>
+		</div>
+
+		<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				SOLUTIONS.map((solution) => (
+					<a
+						href={localize(info, `/solutions/${solution.slug}`)}
+						class="card card-aura group flex flex-col p-6 transition-all hover:-translate-y-0.5"
+					>
+						<span class="flex size-11 items-center justify-center rounded-xl bg-primary-soft text-primary">
+							<Icon name={solution.icon} size={22} />
+						</span>
+						<h3 class="mt-4 text-base font-semibold text-ink group-hover:text-primary">
+							{pick(solution.title, info.locale)}
+						</h3>
+						<p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{pick(solution.tagline, info.locale)}</p>
+						<span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+							{pick(UI.learnMore, info.locale)}
+							<Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+						</span>
+					</a>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<!-- Hospitality highlight -->
+<section class="section">
+	<div class="shell grid items-center gap-12 lg:grid-cols-2">
+		<div>
+			<SectionHeading title={pick(HOME.hospitality.title, info.locale)} />
+			<p class="mt-5 text-[1.125rem] leading-relaxed text-body">
+				{pick(HOME.hospitality.body, info.locale)}
+			</p>
+			<ul class="mt-6 space-y-3">
+				{
+					HOME.hospitality.points.map((point) => (
+						<li class="flex items-center gap-3 text-[1.125rem] font-medium text-ink">
+							<span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+								<Icon name="check" size={14} strokeWidth={2.5} />
+							</span>
+							{pick(point, info.locale)}
+						</li>
+					))
+				}
+			</ul>
+			<a href={localize(info, '/industries/hospitality')} class="btn-primary mt-8">
+				{pick({ en: 'Hospitality solutions', ar: 'حلول الضيافة' }, info.locale)}
+				<Icon name="arrow-right" size={16} class="rtl:-scale-x-100" />
+			</a>
+		</div>
+		<div class="relative">
+			<div class="overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
+				<ProductCarousel
+					info={info}
+					slides={[
+						{
+							src: '/assets/images/products/telematrix-3500.jpg',
+							width: 856,
+							height: 800,
+							alt: {
+								en: 'TeleMatrix 3500 Series guestroom telephone in white with blue accents',
+								ar: 'هاتف TeleMatrix 3500 لغرف النزلاء باللونين الأبيض مع لمسات زرقاء',
+							},
+						},
+						{
+							src: '/assets/images/products/mitel/mitel-6970-conference.jpg',
+							width: 1000,
+							height: 1000,
+							alt: {
+								en: 'Mitel 6970 IP conference phone',
+								ar: 'هاتف Mitel 6970 IP للمؤتمرات',
+							},
+						},
+						{
+							src: '/assets/images/products/telematrix-3500-lobby.jpg',
+							width: 1600,
+							height: 777,
+							alt: {
+								en: 'TeleMatrix 3500 Series lobby telephone for common areas',
+								ar: 'هاتف TeleMatrix 3500 للمساحات المشتركة',
+							},
+						},
+						{
+							src: '/assets/images/products/telematrix-3500-trimline.jpg',
+							width: 992,
+							height: 800,
+							alt: {
+								en: 'TeleMatrix 3500 Series trimline telephone for bathrooms and common areas',
+								ar: 'هاتف TeleMatrix 3500 trimline للحمامات والمناطق المشتركة',
+							},
+						},
+					]}
+				/>
+				<div class="flex items-center justify-between gap-3 border-t border-line px-5 py-4">
+					<p class="text-sm font-semibold text-ink">
+						{pick({ en: 'Guestroom telephony', ar: 'هاتف غرف النزلاء' }, info.locale)}
+					</p>
+					<p class="text-xs text-muted">TeleMatrix · A Cetis brand</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Delivery lifecycle -->
+<section class="section border-t border-line bg-surface/60">
+	<div class="shell">
+		<SectionHeading title={pick(HOME.lifecycleTitle, info.locale)} />
+		<div class="mt-10">
+			<LifecycleStrip info={info} />
+		</div>
+	</div>
+</section>
+
+<!-- Customers -->
+<section class="section">
+	<div class="shell">
+		<div class="flex flex-wrap items-end justify-between gap-4">
+			<div>
+				<SectionHeading title={pick(HOME.customersTitle, info.locale)} />
+				<p class="mt-3 max-w-xl text-sm text-muted">{pick(HOME.customersNote, info.locale)}</p>
+			</div>
+			<a href={localize(info, '/customers')} class="btn-secondary">
+				{pick({ en: 'All customers', ar: 'جميع العملاء' }, info.locale)}
+				<Icon name="arrow-right" size={16} class="rtl:-scale-x-100" />
+			</a>
+		</div>
+		<div class="mt-10">
+			<CustomerGrid info={info} />
+		</div>
+	</div>
+</section>
+
+<!-- Values -->
+<section class="section border-t border-line bg-surface/60">
+	<div class="shell">
+		<SectionHeading
+			title={pick(HOME.valuesTitle, info.locale)}
+			align="center"
+		/>
+		<div class="mt-12">
+			<ValueGrid info={info} />
+		</div>
+	</div>
+</section>
+
+<CTABand info={info} />

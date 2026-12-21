@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HospitalityView from '@/components/views/HospitalityView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="حلول اتصالات الضيافة — هواتف الفنادق وخدمات النزلاء | شركة الأفق"
+	description="اتصالات فندقية شاملة: هواتف غرف النزلاء، وإدارة المكالمات، والفوترة، والبريد الصوتي، وتنبيهات الاستيقاظ — توريد وتركيب ودعم من شركة الأفق منذ عام 1990."
+	{info}
+>
+	<HospitalityView {info} />
+</BaseLayout>

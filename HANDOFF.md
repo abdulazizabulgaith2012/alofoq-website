@@ -1,0 +1,96 @@
+# ALOFOQ CCTS Website — Handoff Document
+
+> **Living document.** Every site change update the *Changelog* (and *Design System* if tokens/layout shifted).
+> Last updated: **2026-12-20** · Maintained by: OpenCode agent + client team
+
+---
+
+## 1. Project overview
+
+Official corporate website for **ALOFOQ CCTS** (telecommunications & communications solutions, Jeddah, KSA — est. 1990). Bilingual **English + Arabic** (RTL), fully static output.
+
+| Aspect | Value |
+|---|---|
+| Framework | Astro 5 (static site output) |
+| Styling | Tailwind CSS **v4** (CSS-first config in `src/styles/global.css`) |
+| UI libs | None — hand-rolled components, inline SVG icon set |
+| i18n | Manual routing: EN at `/…`, AR under `/ar/…`; `trailingSlash: 'never'` |
+| Commands | `npm run dev` (port 4321) · `npm run build` (→ `dist/`) · `npm run preview` |
+
+## 2. Repo map
+
+```
+src/
+  components/        Header, Footer, Icon, SectionHeading, PageHero, CTABand,
+                     ProductCarousel, CustomerGrid, LifecycleStrip, ValueGrid …
+  components/views/  HomeView, AboutView, CustomersView, ServicesView,
+                     SolutionsIndexView, SolutionCategoryView, EnterpriseView,
+                     HospitalityView, ContactView
+  data/              solutions.ts · customers.ts · services.ts · site.ts · company.ts
+                     pages/{home,about,misc,contact,industries}.ts
+  layouts/           BaseLayout.astro (head meta, hreflang, JSON-LD, scroll-wash script)
+  lib/locale.ts      L<T> = {en, ar}, pick(), getLocaleInfo(), localize()
+  styles/global.css  ALL design tokens + component classes + page wash
+public/assets/       images/{products,clients,branding}, certifications
+```
+
+## 3. Design system (global.css)
+
+- **Fonts**
+  - Body: `--font-sans` = Calibri → Inter Variable → IBM Plex Sans Arabic
+  - Display (headings): `--font-display` = Inter Variable first (carries weight 800; Calibri caps at 700)
+  - Section headings: `font-display font-extrabold`
+- **Type scale**: every `--text-*` token overridden **+20%** vs Tailwind defaults (e.g. `--text-base: 1.2rem`, `--text-5xl: 3.6rem`). Line-heights stay ratio-based and scale with size.
+- **Palette**: ink `#14213D` · body `#3D4C66` · muted `#66738C` · primary `#0072CE` · primary-soft `#E9F2FC` · accent `#00A0E8` · navy `#0A1E46` · surface `#F5F8FC` · line `#E2E9F2`
+- **Shadows**: `--shadow-card` (two-layer, used by `.card`), `--shadow-lift` (hover/floats)
+- **Component classes**: `.card` (rounded, border, bg, shadow) · `.card-aura` (light-blue hover glow: ring + two soft shadows + tinted border) · `.shell` (container) · `.btn-*` variants · `.kicker`, `.section`, `.field-*`
+- **Page background wash**: body is white; `body::before` = fixed light-blue gradient (`#fff 0% → #fff 9% → #e2f2fd 50% → #b2e2f8 100%`) fading in after 60px scroll (`html.scrolled`); `body::after` = deeper-blue layer whose opacity (`--wash-deep`) ramps 0 → 0.85 with scroll depth. All `main > section` backgrounds are transparent so the wash shows through; `section.bg-navy` (CTA) and footer keep solid fills. Touch devices: wash uses document-scroll attachment.
+- **Header**: sticky, translucent (`bg-white/92` + blur), bar `h-20` / `lg:h-24`. Logo sizing differs per language: EN `h-[3.375rem]` / `lg:h-[4.125rem]`; AR `h-[4.5rem]` / `lg:h-[5.5rem]` (Arabic artwork carries more canvas, needs more height).
+- Motion: global `prefers-reduced-motion` kill-switch in base layer.
+
+## 4. Key components
+
+- **`ProductCarousel.astro`** — arrow/dot/keyboard gallery. Props: `info`, `slides[{src, width, height, alt: L}]`, optional `label: L`. Pure CSS transitions + ~30 lines of vanilla JS; lazy-loads off-slide images; RTL-aware; reduced-motion safe. Used by: home hero (Mitel 6900 series, 7 slides) and hospitality card (TeleMatrix 3500 family + Mitel 6970, 4 slides).
+- **`CustomerGrid.astro`** — static logo-tile grid (shared by Home / Hospitality / Customers).
+- **`Icon.astro`** — inline stroke-SVG icon set (no icon font). Add new glyphs here.
+- **`SectionHeading.astro`** — display-face extrabold headings + optional subtitle.
+
+## 5. Data patterns
+
+- All copy is bilingual: `type L<T> = { en, ar }` rendered via `pick(value, info.locale)`. **Never hard-code a single language in a view.**
+- `data/solutions.ts` — solution categories w/ items + optional `hospitality` & `note` fields.
+- `data/customers.ts` — 20 customers (19 documented + Andorra Village); logo/scale only.
+- Product imagery rules: white/background-free hero shots, ≤1000px, JPEG q85, stored under `public/assets/images/products/`.
+
+## 6. Changelog (client-requested changes, newest first)
+
+| Date | Change |
+|---|---|
+| 2026-12-20 | Logo sizes bumped (EN 54/66px, AR 72/88px); header bar raised to `h-20`/`lg:h-24` |
+| 2026-12-20 | Top-nav links bold (`font-bold`); nav label synced to "TigerTMS" |
+| 2026-12-20 | Contact form labels → "Company / Property" & "Work Email" (+AR) |
+| 2026-12-20 | About: mission card navy→royal gradient; white Inter-ExtraBold heading; bigger body; story paragraphs bold @18px |
+| 2026-12-20 | Card shadows strengthened (`--shadow-card`); customer tiles matched |
+| 2026-12-20 | Page wash: white top → fixed light-blue gradient on scroll; depth-intensifying second layer |
+| 2026-12-20 | `.card-aura` hover glow replaces neutral hover shadows site-wide |
+| 2026-12-20 | Customers page: disclaimer line removed; logo grid restored (accordion experiment reverted) |
+| 2026-12-20 | TigerTMS solution rewritten from tigertms.com (AskTiger AI Suite, iLink 275+ integrations, iCharge, innLine, iPortal; Aspire Software parent) |
+| 2026-12-20 | Hospitality card → 4-slide carousel; home hero → 7-slide Mitel 6900-series carousel (incl. official 6970 render) |
+| 2026-12-20 | Lifecycle strip widened: `xl:grid-cols-4` (was 7 cramped columns) |
+| 2026-12-20 | Site-wide type scale +20% via `--text-*` overrides |
+| — | Fixed broken TeleMatrix Arabic placeholder ("CONTENUE...") in solutions data |
+
+## 7. Known open items / suggestions
+
+- **Imagery licensing**: Mitel & TeleMatrix product photos were sourced from reseller sites. ALOFOQ is a Mitel Golden Partner — swapping in official partner-portal renders would remove any rights question.
+- Mobile nav menu still uses `font-medium` (desktop bar is bold) — align if desired.
+- `--wash-deep` cap is `0.85`; tune in `BaseLayout.astro` if bottom-of-page contrast complains.
+- 404 page is minimal; could adopt ProjectCarousel-style navigation.
+
+## 8. How to work in this repo (conventions)
+
+1. Edit data files for copy (never views); keep EN+AR in the same object.
+2. Tokens & shared classes live in `global.css`; prefer adding a token over magic numbers.
+3. Un-layered CSS rules at the bottom of `global.css` intentionally override Tailwind utilities (page wash) — don't "fix" them into layers.
+4. After changes: `npm run build` must pass (28 pages), then spot-check `/` and `/ar` in a browser.
+5. Update **§6 Changelog** (and §3 if tokens moved) in the same change.

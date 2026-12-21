@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { UI } from '@/data/ui';
+import { getLocaleInfo, pick } from '@/lib/locale';
+import Icon from '@/components/Icon.astro';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title={pick(UI.notFound.title, info.locale)}
+	description={pick(UI.notFound.message, info.locale)}
+	{info}
+>
+	<section class="shell flex min-h-[50vh] flex-col items-center justify-center py-24 text-center">
+		<span class="flex size-14 items-center justify-center rounded-2xl bg-primary-soft text-primary">
+			<Icon name="dot" size={28} />
+		</span>
+		<h1 class="mt-6 text-3xl font-bold text-ink">{pick(UI.notFound.title, info.locale)}</h1>
+		<p class="mt-3 max-w-md text-muted">{pick(UI.notFound.message, info.locale)}</p>
+		<a href={info.base || '/'} class="btn-primary mt-8">
+			{pick(UI.home, info.locale)}
+			<Icon name="arrow-right" size={16} class="rtl:-scale-x-100" />
+		</a>
+	</section>
+</BaseLayout>

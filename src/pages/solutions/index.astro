@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SolutionsIndexView from '@/components/views/SolutionsIndexView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="Telecommunications Solutions & Products | ALOFOQ CCTS"
+	description="Mitel enterprise communications, TiGER TMS hospitality software, TeleMatrix guestroom telephones, wireless and microwave networks, and video conferencing — supplied and supported by ALOFOQ CCTS."
+	{info}
+>
+	<SolutionsIndexView {info} />
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CustomersView from '@/components/views/CustomersView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="Our Customers — Hotels & Organisations | ALOFOQ CCTS"
+	description="A selection of the hotels and organisations served through ALOFOQ CCTS projects across the Kingdom of Saudi Arabia, documented in the company profile."
+	{info}
+>
+	<CustomersView {info} />
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnterpriseView from '@/components/views/EnterpriseView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="Enterprise Communication Systems | ALOFOQ CCTS"
+	description="Business telephony, contact centre capability, conferencing, and collaboration tools for Saudi enterprises — engineered, supplied, and supported by ALOFOQ CCTS on Mitel platforms."
+	{info}
+>
+	<EnterpriseView {info} />
+</BaseLayout>

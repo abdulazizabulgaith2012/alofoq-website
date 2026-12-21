@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServicesView from '@/components/views/ServicesView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="Engineering, Installation & Support Services | ALOFOQ CCTS"
+	description="Turnkey telecommunications delivery in Saudi Arabia: system engineering, design, supply, installation, integration, testing, commissioning, user training, and after-sales support."
+	{info}
+>
+	<ServicesView {info} />
+</BaseLayout>

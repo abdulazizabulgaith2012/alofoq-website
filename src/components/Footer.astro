@@ -1,0 +1,110 @@
+---
+import { NAV, SITE, CONTACT } from '@/data/site';
+import { SOLUTIONS } from '@/data/solutions';
+import { UI } from '@/data/ui';
+import { pick, localize, type LocaleInfo } from '@/lib/locale';
+import Icon from './Icon.astro';
+
+interface Props {
+	info: LocaleInfo;
+}
+const { info } = Astro.props;
+const year = new Date().getFullYear();
+
+const quickLinks = NAV.filter((item) => item.href);
+---
+
+<footer class="bg-navy text-slate-300">
+	<div class="shell grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+		<div class="lg:col-span-4">
+			<div class="inline-block rounded-xl bg-white p-3">
+				<img
+					src={info.isArabic ? '/assets/branding/logo-arabic.png' : '/assets/branding/logo-english.png'}
+					alt="ALOFOQ CCTS"
+					width={info.isArabic ? 427 : 422}
+					height={info.isArabic ? 142 : 116}
+					class="h-8 w-auto"
+					loading="lazy"
+				/>
+			</div>
+			<p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+				{pick(UI.footerBlurb, info.locale)}
+			</p>
+			<p class="mt-4 text-sm text-slate-400">
+				<span class="font-semibold text-white">{SITE.name}</span>
+				<span aria-hidden="true"> · </span>
+				<span>EST. {SITE.established}</span>
+			</p>
+		</div>
+
+		<nav class="lg:col-span-2" aria-label={pick(UI.quickLinks, info.locale)}>
+			<h2 class="text-sm font-semibold tracking-wide text-white uppercase">{pick(UI.quickLinks, info.locale)}</h2>
+			<ul class="mt-4 space-y-2.5 text-sm">
+				<li><a href={localize(info, '/')} class="text-slate-400 hover:text-white">{pick(UI.home, info.locale)}</a></li>
+				{
+					quickLinks.map((item) => (
+						<li>
+							<a href={localize(info, item.href ?? '/')} class="text-slate-400 hover:text-white">
+								{pick(item.label, info.locale)}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<nav class="lg:col-span-3" aria-label={pick(UI.ourSolutions, info.locale)}>
+			<h2 class="text-sm font-semibold tracking-wide text-white uppercase">{pick(UI.ourSolutions, info.locale)}</h2>
+			<ul class="mt-4 space-y-2.5 text-sm">
+				{
+					SOLUTIONS.map((solution) => (
+						<li>
+							<a
+								href={localize(info, `/solutions/${solution.slug}`)}
+								class="text-slate-400 hover:text-white"
+							>
+								{pick(solution.title, info.locale)}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<div class="lg:col-span-3">
+			<h2 class="text-sm font-semibold tracking-wide text-white uppercase">{pick(UI.getInTouch, info.locale)}</h2>
+			<ul class="mt-4 space-y-3 text-sm text-slate-400">
+				<li class="flex items-start gap-3">
+					<Icon name="map-pin" size={18} class="mt-0.5 shrink-0 text-accent" />
+					<span>{pick(CONTACT.address, info.locale)}</span>
+				</li>
+				<li class="flex items-start gap-3">
+					<Icon name="phone" size={18} class="mt-0.5 shrink-0 text-accent" />
+					<span class="flex flex-col gap-1">
+						<a href={`tel:${CONTACT.phoneMobile}`} class="hover:text-white" dir="ltr">
+							{CONTACT.phoneMobileDisplay}
+						</a>
+						<a href={`tel:${CONTACT.phoneOffice}`} class="hover:text-white" dir="ltr">
+							{CONTACT.phoneOfficeDisplay}
+						</a>
+					</span>
+				</li>
+				<li class="flex items-start gap-3">
+					<Icon name="mail" size={18} class="mt-0.5 shrink-0 text-accent" />
+					<a href={`mailto:${CONTACT.email}`} class="break-all hover:text-white" dir="ltr">
+						{CONTACT.email}
+					</a>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="border-t border-white/10">
+		<div class="shell flex flex-col gap-3 py-6 text-xs text-slate-500 md:flex-row md:items-center md:justify-between">
+			<p>
+				© {year} {SITE.name}. {pick(UI.copyright, info.locale)}
+			</p>
+			<p class="max-w-xl md:text-end">{pick(UI.trademarkNote, info.locale)}</p>
+		</div>
+	</div>
+</footer>

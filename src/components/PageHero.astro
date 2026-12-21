@@ -1,0 +1,40 @@
+---
+import type { LocaleInfo } from '@/lib/locale';
+
+interface Props {
+	info: LocaleInfo;
+	title: string;
+	subtitle?: string;
+	crumbs?: { label: string; href?: string }[];
+}
+const { info, title, subtitle, crumbs = [] } = Astro.props;
+---
+
+<section class="border-b border-line bg-surface">
+	<div class="shell py-14 md:py-20">
+		{
+			crumbs.length > 0 && (
+				<nav aria-label="Breadcrumb" class="mb-5">
+					<ol class="flex flex-wrap items-center gap-1.5 text-sm text-muted">
+						{crumbs.map((crumb, i) => (
+							<li class="flex items-center gap-1.5">
+								{crumb.href ? (
+									<a href={crumb.href} class="hover:text-primary">
+										{crumb.label}
+									</a>
+								) : (
+									<span class="font-medium text-ink" aria-current="page">
+										{crumb.label}
+									</span>
+								)}
+								{i < crumbs.length - 1 && <span aria-hidden="true">/</span>}
+							</li>
+						))}
+					</ol>
+				</nav>
+			)
+		}
+		<h1 class="max-w-3xl text-4xl font-bold tracking-tight text-ink sm:text-5xl">{title}</h1>
+		{subtitle && <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{subtitle}</p>}
+	</div>
+</section>

@@ -1,0 +1,105 @@
+---
+import { CONTACT_PAGE } from '@/data/pages/contact';
+import { SOLUTIONS } from '@/data/solutions';
+import { pick, type LocaleInfo } from '@/lib/locale';
+
+interface Props {
+	info: LocaleInfo;
+}
+const { info } = Astro.props;
+const L = CONTACT_PAGE.form;
+
+/** Web3Forms public access key. Set PUBLIC_WEB3FORMS_ACCESS_KEY in .env (see README). */
+const ACCESS_KEY = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
+const configured = ACCESS_KEY.length > 0 && ACCESS_KEY !== 'YOUR_WEB3FORMS_ACCESS_KEY';
+
+const serviceOptions = [
+	{ value: 'general', label: pick(L.generalOption, info.locale) },
+	...SOLUTIONS.map((s) => ({ value: s.slug, label: pick(s.title, info.locale) })),
+	{ value: 'other', label: pick(L.otherOption, info.locale) },
+];
+
+const messages = {
+	required: pick(L.validation.required, info.locale),
+	email: pick(L.validation.email, info.locale),
+	phone: pick(L.validation.phone, info.locale),
+	sending: pick(L.sending, info.locale),
+	success: pick(L.success, info.locale),
+	error: pick(L.error, info.locale),
+	notConfigured: pick(L.notConfigured, info.locale),
+};
+---
+
+<form
+	id="contact-form"
+	class="space-y-5"
+	novalidate
+	data-configured={configured ? 'true' : 'false'}
+	data-access-key={ACCESS_KEY}
+	data-messages={JSON.stringify(messages)}
+>
+	<div class="grid gap-5 sm:grid-cols-2">
+		<div>
+			<label for="cf-name" class="field-label">
+				{pick(L.nameLabel, info.locale)} <span class="text-primary" aria-hidden="true">*</span>
+			</label>
+			<input type="text" id="cf-name" name="name" required autocomplete="name" class="field-input" />
+			<p class="field-error" hidden data-error-for="name"></p>
+		</div>
+		<div>
+			<label for="cf-company" class="field-label">{pick(L.companyLabel, info.locale)}</label>
+			<input type="text" id="cf-company" name="company" autocomplete="organization" class="field-input" />
+		</div>
+		<div>
+			<label for="cf-email" class="field-label">
+				{pick(L.emailLabel, info.locale)} <span class="text-primary" aria-hidden="true">*</span>
+			</label>
+			<input type="email" id="cf-email" name="email" required autocomplete="email" class="field-input" dir="ltr" />
+			<p class="field-error" hidden data-error-for="email"></p>
+		</div>
+		<div>
+			<label for="cf-phone" class="field-label">{pick(L.phoneLabel, info.locale)}</label>
+			<input type="tel" id="cf-phone" name="phone" autocomplete="tel" class="field-input" dir="ltr" placeholder="+966 5X XXX XXXX" />
+			<p class="field-error" hidden data-error-for="phone"></p>
+		</div>
+	</div>
+
+	<div>
+		<label for="cf-service" class="field-label">{pick(L.serviceLabel, info.locale)}</label>
+		<select id="cf-service" name="service" class="field-input">
+			{serviceOptions.map((opt) => <option value={opt.value}>{opt.label}</option>)}
+		</select>
+	</div>
+
+	<div>
+		<label for="cf-message" class="field-label">
+			{pick(L.messageLabel, info.locale)} <span class="text-primary" aria-hidden="true">*</span>
+		</label>
+		<textarea id="cf-message" name="message" rows="5" required class="field-input resize-y"></textarea>
+		<p class="field-error" hidden data-error-for="message"></p>
+	</div>
+
+	<!-- Honeypot: humans never see or fill this -->
+	<div class="hidden" aria-hidden="true">
+		<label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
+	</div>
+
+	<p class="text-xs text-muted">{pick(L.requiredNote, info.locale)}</p>
+
+	<div class="flex flex-wrap items-center gap-4">
+		<button type="submit" class="btn-primary" data-submit>
+			{pick(L.submit, info.locale)}
+		</button>
+		<p role="status" aria-live="polite" class="text-sm font-medium" data-status></p>
+	</div>
+
+	<p
+		class="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+		data-not-configured
+		class:list={{ hidden: configured }}
+	>
+		{pick(L.notConfigured, info.locale)}
+	</p>
+</form>
+
+<script is:inline src="/js/contact-form.js"></script>

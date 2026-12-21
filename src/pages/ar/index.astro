@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HomeView from '@/components/views/HomeView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="شركة الأفق للاتصالات — حلول الاتصالات في جدة، السعودية"
+	description="شركة اتصالات سعودية منذ عام 1990: هندسة وتوريد وتركيب ودعم اتصالات Mitel المؤسسية، وهواتف الضيافة، وشبكات الموجات الدقيقة في جميع مناطق المملكة."
+	{info}
+>
+	<HomeView {info} />
+</BaseLayout>

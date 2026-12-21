@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SolutionsIndexView from '@/components/views/SolutionsIndexView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="الحلول والمنتجات الاتصالية | شركة الأفق للاتصالات"
+	description="اتصالات Mitel المؤسسية، وبرمجيات TiGER TMS للضيافة، وهواتف TeleMatrix لغرف النزلاء، وشبكات الموجات الدقيقة، ومؤتمرات الفيديو — توريد ودعم من شركة الأفق."
+	{info}
+>
+	<SolutionsIndexView {info} />
+</BaseLayout>

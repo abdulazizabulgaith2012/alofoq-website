@@ -1,0 +1,27 @@
+---
+import { CUSTOMERS_PAGE } from '@/data/pages/misc';
+import { CUSTOMERS } from '@/data/customers';
+import { pick, type LocaleInfo } from '@/lib/locale';
+import PageHero from '@/components/PageHero.astro';
+import CustomerGrid from '@/components/CustomerGrid.astro';
+import CTABand from '@/components/CTABand.astro';
+
+interface Props {
+	info: LocaleInfo;
+}
+const { info } = Astro.props;
+---
+
+<PageHero
+	info={info}
+	title={pick(CUSTOMERS_PAGE.title, info.locale)}
+	subtitle={pick(CUSTOMERS_PAGE.subtitle, info.locale)}
+/>
+
+<section class="section">
+	<div class="shell">
+		<CustomerGrid info={info} />
+	</div>
+</section>
+
+<CTABand info={info} />

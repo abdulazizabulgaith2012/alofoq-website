@@ -1,0 +1,114 @@
+---
+import type { SolutionCategory } from '@/data/solutions';
+import { SOLUTIONS } from '@/data/solutions';
+import { UI } from '@/data/ui';
+import { pick, localize, type LocaleInfo } from '@/lib/locale';
+import Icon from '@/components/Icon.astro';
+import PageHero from '@/components/PageHero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import CTABand from '@/components/CTABand.astro';
+
+interface Props {
+	info: LocaleInfo;
+	solution: SolutionCategory;
+}
+const { info, solution } = Astro.props;
+const others = SOLUTIONS.filter((s) => s.slug !== solution.slug).slice(0, 3);
+---
+
+<PageHero
+	info={info}
+	title={pick(solution.title, info.locale)}
+	subtitle={pick(solution.tagline, info.locale)}
+	crumbs={[
+		{ label: pick(UI.home, info.locale), href: localize(info, '/') },
+		{ label: pick({ en: 'Solutions', ar: 'الحلول' }, info.locale), href: localize(info, '/solutions') },
+		{ label: pick(solution.title, info.locale) },
+	]}
+/>
+
+<section class="section">
+	<div class="shell">
+		<p class="max-w-3xl text-base leading-relaxed text-body sm:text-lg">
+			{pick(solution.intro, info.locale)}
+		</p>
+
+		{
+			solution.note && (
+				<div class="mt-8 flex max-w-3xl gap-3 rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm leading-relaxed text-amber-900">
+					<Icon name="shield" size={20} class="mt-0.5 shrink-0" />
+					<p>{pick(solution.note, info.locale)}</p>
+				</div>
+			)
+		}
+	</div>
+</section>
+
+<section class="section border-t border-line bg-surface/60">
+	<div class="shell">
+		<SectionHeading title={pick({ en: 'What the offering covers', ar: 'ما يغطيه العرض' }, info.locale)} />
+		<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				solution.items.map((item) => (
+					<div class="card p-6">
+						<span class="flex size-9 items-center justify-center rounded-lg bg-primary-soft text-primary">
+							<Icon name="check" size={18} strokeWidth={2.25} />
+						</span>
+						<h3 class="mt-4 text-[1.125rem] font-semibold text-ink">{pick(item.name, info.locale)}</h3>
+						<p class="mt-2 text-sm leading-relaxed text-muted">{pick(item.description, info.locale)}</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+{
+	solution.hospitality && (
+		<section class="section">
+			<div class="shell">
+				<div class="rounded-2xl border border-line bg-primary-soft/50 p-8 sm:p-10">
+					<h2 class="flex items-center gap-3 text-xl font-bold text-ink">
+						<span class="flex size-10 items-center justify-center rounded-xl bg-white text-primary shadow-sm">
+							<Icon name="bed" size={20} />
+						</span>
+						{pick({ en: 'In hospitality environments', ar: 'في بيئات الضيافة' }, info.locale)}
+					</h2>
+					<p class="mt-4 max-w-3xl text-[1.125rem] leading-relaxed text-body">
+						{pick(solution.hospitality, info.locale)}
+					</p>
+					<a
+						href={localize(info, '/industries/hospitality')}
+						class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-dark"
+					>
+						{pick({ en: 'Explore hospitality solutions', ar: 'استكشف حلول الضيافة' }, info.locale)}
+						<Icon name="arrow-right" size={15} class="rtl:-scale-x-100" />
+					</a>
+				</div>
+			</div>
+		</section>
+	)
+}
+
+<section class="section border-t border-line">
+	<div class="shell">
+		<h2 class="text-xl font-bold text-ink">
+			{pick({ en: 'Related solutions', ar: 'حلول ذات صلة' }, info.locale)}
+		</h2>
+		<div class="mt-6 flex flex-wrap gap-3">
+			{
+				others.map((other) => (
+					<a
+						href={localize(info, `/solutions/${other.slug}`)}
+						class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-body hover:border-primary/40 hover:text-primary"
+					>
+						{pick(other.title, info.locale)}
+						<Icon name="arrow-right" size={14} class="rtl:-scale-x-100" />
+					</a>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<CTABand info={info} />

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AboutView from '@/components/views/AboutView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="About ALOFOQ CCTS — Telecommunications Company Since 1990"
+	description="ALOFOQ CCTS is a Jeddah-based telecommunications company, delivering integrated communications and software solutions since 1990 — engineering, design, supply, installation, and support."
+	{info}
+>
+	<AboutView {info} />
+</BaseLayout>

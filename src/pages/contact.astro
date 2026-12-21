@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ContactView from '@/components/views/ContactView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="Contact ALOFOQ CCTS — Jeddah, Saudi Arabia"
+	description="Contact ALOFOQ CCTS for telecommunications and communications solutions: phone, email, and enquiry form. Jeddah, Kingdom of Saudi Arabia — since 1990."
+	{info}
+>
+	<ContactView {info} />
+</BaseLayout>

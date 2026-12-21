@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServicesView from '@/components/views/ServicesView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="خدمات الهندسة والتركيب والدعم | شركة الأفق للاتصالات"
+	description="تنفيذ اتصالات شامل في السعودية: هندسة الأنظمة، والتصميم، والتوريد، والتركيب، وربط الشبكات، والاختبار، والتشغيل، وتدريب المستخدمين، ودعم ما بعد البيع."
+	{info}
+>
+	<ServicesView {info} />
+</BaseLayout>

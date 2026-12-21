@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+
+/* Self-hosted fonts: Inter (Latin) + IBM Plex Sans Arabic */
+@import '@fontsource-variable/inter';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+
+/*
+  Design tokens — derived from the official ALOFOQ CCTS logo:
+  deep navy wordmark (#002060 family), royal-blue mark (#0072CE),
+  azure highlights (#00A0E8), on a white / soft-blue base.
+*/
+@theme {
+	--font-sans:
+		'Calibri', 'Inter Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+	/* Display face for headings: Inter Variable carries weights beyond Calibri's 700 cap. */
+	--font-display: 'Inter Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+	/* Fluid type scale: every size bumped by 20% (site-wide +20%).
+	   Line-height ratios in the default theme scale along with font size. */
+	--text-xs: 0.9rem; /* was 0.75rem */
+	--text-sm: 1.05rem; /* was 0.875rem */
+	--text-base: 1.2rem; /* was 1rem */
+	--text-lg: 1.35rem; /* was 1.125rem */
+	--text-xl: 1.5rem; /* was 1.25rem */
+	--text-2xl: 1.8rem; /* was 1.5rem */
+	--text-3xl: 2.25rem; /* was 1.875rem */
+	--text-4xl: 2.7rem; /* was 2.25rem */
+	--text-5xl: 3.6rem; /* was 3rem */
+	--text-6xl: 4.5rem; /* was 3.75rem */
+	--text-7xl: 5.4rem; /* was 4.5rem */
+
+	--color-ink: #14213d; /* headings */
+	--color-body: #3d4c66; /* body copy */
+	--color-muted: #66738c; /* secondary copy */
+	--color-primary: #0072ce; /* royal blue from logo */
+	--color-primary-dark: #0059a6;
+	--color-primary-deep: #002060; /* logo navy */
+	--color-primary-soft: #e9f2fc; /* tint background */
+	--color-accent: #00a0e8; /* azure from logo */
+	--color-navy: #0a1e46; /* dark sections / footer */
+	--color-navy-soft: #13294f;
+	--color-surface: #f5f8fc; /* page section background */
+	--color-line: #e2e9f2; /* hairline borders */
+
+	--radius-card: 0.75rem;
+	--radius-btn: 0.5rem;
+
+	--shadow-card:
+		0 2px 6px -1px rgb(10 30 70 / 0.08), 0 12px 28px -12px rgb(10 30 70 / 0.18);
+	--shadow-lift: 0 2px 4px rgb(10 30 70 / 0.06), 0 16px 40px -16px rgb(10 30 70 / 0.22);
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		@apply bg-white font-sans text-body antialiased;
+		font-optical-sizing: auto;
+	}
+
+	::selection {
+		background: var(--color-primary);
+		color: #fff;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply text-ink text-balance;
+		text-wrap: balance;
+	}
+
+	a,
+	button {
+		@apply transition-colors duration-150;
+	}
+
+	:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 2px;
+		border-radius: 2px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
+}
+
+@utility btn {
+	@apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-btn)] px-5 py-3 text-sm font-semibold tracking-tight select-none duration-150;
+}
+
+@layer components {
+	/* Layout shell */
+	.shell {
+		@apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+	}
+
+	/* Buttons */
+	.btn-primary {
+		@apply btn bg-primary text-white shadow-sm hover:bg-primary-dark;
+	}
+	.btn-secondary {
+		@apply btn border border-line bg-white text-ink hover:border-primary/40 hover:bg-primary-soft;
+	}
+	.btn-light {
+		@apply btn bg-white text-primary-deep hover:bg-primary-soft;
+	}
+	.btn-ghost-light {
+		@apply btn border border-white/25 text-white hover:border-white/60 hover:bg-white/10;
+	}
+
+	/* Cards */
+	.card {
+		@apply rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)];
+	}
+
+	/* Light-blue hover aura — replaces the neutral lift shadow on cards. */
+	.card-aura:hover,
+	.card-aura:focus-within {
+		border-color: rgb(0 160 232 / 0.45);
+		box-shadow:
+			0 0 0 1px rgb(0 160 232 / 0.16),
+			0 8px 28px -8px rgb(0 160 232 / 0.38),
+			0 16px 48px -16px rgb(0 114 206 / 0.28);
+	}
+
+	/* Kicker: small brand label used sparingly */
+	.kicker {
+		@apply text-[0.975rem] font-semibold text-primary;
+	}
+
+	/* Section rhythm */
+	.section {
+		@apply py-16 md:py-24;
+	}
+
+	/* Hairline divider with brand tick */
+	.hairline {
+		@apply relative h-px w-full bg-line;
+	}
+
+	/* Form controls */
+	.field-label {
+		@apply mb-1.5 block text-sm font-semibold text-ink;
+	}
+	.field-input {
+		@apply w-full rounded-[var(--radius-btn)] border border-line bg-white px-4 py-3 text-[1.125rem] text-ink placeholder:text-muted/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25;
+	}
+	.field-error {
+		@apply mt-1.5 text-sm font-medium text-[#c2402f];
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* Page-level light-blue wash: a fixed vertical gradient flows behind */
+/* transparent sections. Navy bands (CTA, footer) keep their own fill. */
+/* ------------------------------------------------------------------ */
+body {
+	background: #ffffff;
+}
+
+/* Light-blue wash: a fixed backdrop that fades in once the page is
+   scrolled, so the very top of the site stays pure white. The backdrop
+   never moves with the content — the gradient stays static on screen. */
+body::before {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background: linear-gradient(180deg, #ffffff 0%, #ffffff 9%, #e2f2fd 50%, #b2e2f8 100%);
+	opacity: 0;
+	transition: opacity 0.45s ease;
+}
+
+html.scrolled body::before {
+	opacity: 1;
+}
+
+/* Deepening layer: same static backdrop, richer blue, faded in by scroll
+   depth via --wash-deep (0 at top → ~0.85 at page bottom). */
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background: linear-gradient(180deg, #bfe3fb 0%, #7ec8f5 50%, #45aef0 100%);
+	opacity: var(--wash-deep, 0);
+}
+
+main > section:not(.bg-navy) {
+	background-color: transparent;
+}
+
+main > section.bg-gradient-to-b {
+	background-image: none;
+}

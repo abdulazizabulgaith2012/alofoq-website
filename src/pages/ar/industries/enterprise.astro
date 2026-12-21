@@ -1,0 +1,15 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnterpriseView from '@/components/views/EnterpriseView.astro';
+import { getLocaleInfo } from '@/lib/locale';
+
+const info = getLocaleInfo(Astro.url.pathname);
+---
+
+<BaseLayout
+	title="أنظمة اتصالات المؤسسات | شركة الأفق للاتصالات"
+	description="الهاتف المؤسسي، وقدرات مراكز الاتصال، والمؤتمرات، وأدوات التعاون للمؤسسات السعودية — هندسة وتوريد ودعم من شركة الأفق بمنصات Mitel."
+	{info}
+>
+	<EnterpriseView {info} />
+</BaseLayout>

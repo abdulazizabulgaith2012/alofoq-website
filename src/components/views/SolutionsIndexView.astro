@@ -1,0 +1,51 @@
+---
+import { SOLUTIONS_INDEX } from '@/data/pages/misc';
+import { SOLUTIONS } from '@/data/solutions';
+import { UI } from '@/data/ui';
+import { pick, localize, type LocaleInfo } from '@/lib/locale';
+import Icon from '@/components/Icon.astro';
+import PageHero from '@/components/PageHero.astro';
+import CTABand from '@/components/CTABand.astro';
+
+interface Props {
+	info: LocaleInfo;
+}
+const { info } = Astro.props;
+---
+
+<PageHero
+	info={info}
+	title={pick(SOLUTIONS_INDEX.title, info.locale)}
+	subtitle={pick(SOLUTIONS_INDEX.subtitle, info.locale)}
+/>
+
+<section class="section">
+	<div class="shell grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+		{
+			SOLUTIONS.map((solution) => (
+				<a
+					href={localize(info, `/solutions/${solution.slug}`)}
+					class="card card-aura group flex flex-col p-7 transition-all hover:-translate-y-0.5"
+				>
+					<span class="flex size-12 items-center justify-center rounded-xl bg-primary-soft text-primary">
+						<Icon name={solution.icon} size={24} />
+					</span>
+					<h2 class="mt-5 text-lg font-semibold text-ink group-hover:text-primary">
+						{pick(solution.title, info.locale)}
+					</h2>
+					<p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{pick(solution.tagline, info.locale)}</p>
+					<span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+						{pick(UI.learnMore, info.locale)}
+						<Icon
+							name="arrow-right"
+							size={15}
+							class="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+						/>
+					</span>
+				</a>
+			))
+		}
+	</div>
+</section>
+
+<CTABand info={info} body={SOLUTIONS_INDEX.ctaBody} />
