@@ -35,7 +35,7 @@
 
 	--color-ink: #14213d; /* headings */
 	--color-body: #3d4c66; /* body copy */
-	--color-muted: #66738c; /* secondary copy */
+	--color-muted: #5b6880; /* secondary copy (darkened 2026-12-26 for AA on smoke veins) */
 	--color-primary: #0072ce; /* royal blue from logo */
 	--color-primary-dark: #0059a6;
 	--color-primary-deep: #002060; /* logo navy */
@@ -212,7 +212,7 @@
 		@apply mb-1.5 block text-sm font-semibold text-ink;
 	}
 	.field-input {
-		@apply w-full rounded-[var(--radius-btn)] border border-line bg-white px-4 py-3 text-[1.125rem] text-ink placeholder:text-muted/70 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25;
+		@apply w-full rounded-[var(--radius-btn)] border border-line bg-white px-4 py-3 text-[1.125rem] text-ink placeholder:text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/25;
 	}
 	.field-error {
 		@apply mt-1.5 text-sm font-medium text-[#c2402f];
