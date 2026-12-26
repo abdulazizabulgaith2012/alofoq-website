@@ -159,9 +159,10 @@
 		@apply btn border border-white/40 bg-white/5 text-white hover:border-white/70 hover:bg-white/15;
 	}
 
-	/* Pill badge — used for hero kickers and small trust markers */
+	/* Pill badge — kicker/trust marker; solid white + ink text so it stays
+	   crisp (not washed out) over the navy Vanta hero and other dark bands */
 	.pill {
-		@apply inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/80 px-4 py-1.5 text-sm font-semibold text-primary shadow-sm backdrop-blur-sm;
+		@apply inline-flex items-center gap-2 rounded-full border border-white/60 bg-white px-4 py-1.5 text-sm font-semibold text-ink shadow-[0_12px_32px_-12px_rgb(2_10_30/0.65)];
 	}
 
 	/* Cards */

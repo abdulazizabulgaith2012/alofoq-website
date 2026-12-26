@@ -51,10 +51,10 @@ const heroSegments = (() => {
 				<span class="text-primary/40" aria-hidden="true">•</span>
 				<span>{pick({ en: 'Jeddah, Saudi Arabia', ar: 'جدة، المملكة العربية السعودية' }, info.locale)}</span>
 			</p>
-			<h1 class="hero-in mt-5 text-balance text-3xl font-display font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.7rem]" style="animation-delay:90ms">
-				{heroSegments.map((seg) => (seg.em ? <span class="text-accent">{seg.t}</span> : seg.t))}
+			<h1 class="hero-in hero-title mt-5 text-balance text-3xl font-display font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.7rem]" style="animation-delay:90ms">
+				{heroSegments.map((seg) => (seg.em ? <span class="hero-accent">{seg.t}</span> : seg.t))}
 			</h1>
-			<p class="hero-in mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg" style="animation-delay:180ms">
+			<p class="hero-in hero-sub mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg" style="animation-delay:180ms">
 				{pick(HOME.hero.subtitle, info.locale)}
 			</p>
 			<div class="hero-in mt-8 flex flex-wrap gap-3" style="animation-delay:260ms">
@@ -369,6 +369,22 @@ const heroSegments = (() => {
 </script>
 
 <style is:global>
+	/* Hero text pop: layered shadows keep type crisp over the moving waves */
+	.hero-title {
+		text-shadow:
+			0 1px 2px rgb(4 14 38 / 0.45),
+			0 10px 30px rgb(4 14 38 / 0.55);
+	}
+	.hero-accent {
+		color: #38bdf8; /* brighter than --color-accent for wave contrast */
+		text-shadow:
+			0 1px 2px rgb(4 14 38 / 0.5),
+			0 8px 26px rgb(4 14 38 / 0.6);
+	}
+	.hero-sub {
+		text-shadow: 0 1px 12px rgb(4 14 38 / 0.55);
+	}
+
 	/* Vanta hero canvas fades in once the lazy-initialized scene is ready */
 	[data-vanta-hero] canvas {
 		animation: vanta-hero-in 0.9s ease-out both;
@@ -381,6 +397,11 @@ const heroSegments = (() => {
 	@media (prefers-reduced-motion: reduce) {
 		[data-vanta-hero] canvas {
 			animation: none;
+		}
+		.hero-title,
+		.hero-accent,
+		.hero-sub {
+			text-shadow: none;
 		}
 	}
 </style>
