@@ -15,6 +15,7 @@ const quickLinks = NAV.filter((item) => item.href);
 ---
 
 <footer class="bg-navy text-slate-300">
+	<div class="h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" aria-hidden="true"></div>
 	<div class="shell grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
 		<div class="lg:col-span-4">
 			<div class="inline-block rounded-xl bg-white p-3">
@@ -27,10 +28,10 @@ const quickLinks = NAV.filter((item) => item.href);
 					loading="lazy"
 				/>
 			</div>
-			<p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
+			<p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-300">
 				{pick(UI.footerBlurb, info.locale)}
 			</p>
-			<p class="mt-4 text-sm text-slate-400">
+			<p class="mt-4 text-sm text-slate-300">
 				<span class="font-semibold text-white">{SITE.name}</span>
 				<span aria-hidden="true"> · </span>
 				<span>EST. {SITE.established}</span>
@@ -40,11 +41,11 @@ const quickLinks = NAV.filter((item) => item.href);
 		<nav class="lg:col-span-2" aria-label={pick(UI.quickLinks, info.locale)}>
 			<h2 class="text-sm font-semibold tracking-wide text-white uppercase">{pick(UI.quickLinks, info.locale)}</h2>
 			<ul class="mt-4 space-y-2.5 text-sm">
-				<li><a href={localize(info, '/')} class="text-slate-400 hover:text-white">{pick(UI.home, info.locale)}</a></li>
+				<li><a href={localize(info, '/')} class="text-slate-300 hover:text-white">{pick(UI.home, info.locale)}</a></li>
 				{
 					quickLinks.map((item) => (
 						<li>
-							<a href={localize(info, item.href ?? '/')} class="text-slate-400 hover:text-white">
+							<a href={localize(info, item.href ?? '/')} class="text-slate-300 hover:text-white">
 								{pick(item.label, info.locale)}
 							</a>
 						</li>
@@ -61,7 +62,7 @@ const quickLinks = NAV.filter((item) => item.href);
 						<li>
 							<a
 								href={localize(info, `/solutions/${solution.slug}`)}
-								class="text-slate-400 hover:text-white"
+								class="text-slate-300 hover:text-white"
 							>
 								{pick(solution.title, info.locale)}
 							</a>
@@ -73,7 +74,7 @@ const quickLinks = NAV.filter((item) => item.href);
 
 		<div class="lg:col-span-3">
 			<h2 class="text-sm font-semibold tracking-wide text-white uppercase">{pick(UI.getInTouch, info.locale)}</h2>
-			<ul class="mt-4 space-y-3 text-sm text-slate-400">
+			<ul class="mt-4 space-y-3 text-sm text-slate-300">
 				<li class="flex items-start gap-3">
 					<Icon name="map-pin" size={18} class="mt-0.5 shrink-0 text-accent" />
 					<span>{pick(CONTACT.address, info.locale)}</span>
@@ -100,7 +101,7 @@ const quickLinks = NAV.filter((item) => item.href);
 	</div>
 
 	<div class="border-t border-white/10">
-		<div class="shell flex flex-col gap-3 py-6 text-xs text-slate-500 md:flex-row md:items-center md:justify-between">
+		<div class="shell flex flex-col gap-3 py-6 text-xs text-slate-400 md:flex-row md:items-center md:justify-between">
 			<p>
 				© {year} {SITE.name}. {pick(UI.copyright, info.locale)}
 			</p>

@@ -1,7 +1,7 @@
 # ALOFOQ CCTS Website — Handoff Document
 
 > **Living document.** Every site change update the *Changelog* (and *Design System* if tokens/layout shifted).
-> Last updated: **2026-12-20** · Maintained by: OpenCode agent + client team
+> Last updated: **2026-12-26** · Maintained by: Hermes PM agent + client team
 
 ---
 
@@ -42,8 +42,9 @@ public/assets/       images/{products,clients,branding}, certifications
   - Section headings: `font-display font-extrabold`
 - **Type scale**: every `--text-*` token overridden **+20%** vs Tailwind defaults (e.g. `--text-base: 1.2rem`, `--text-5xl: 3.6rem`). Line-heights stay ratio-based and scale with size.
 - **Palette**: ink `#14213D` · body `#3D4C66` · muted `#66738C` · primary `#0072CE` · primary-soft `#E9F2FC` · accent `#00A0E8` · navy `#0A1E46` · surface `#F5F8FC` · line `#E2E9F2`
-- **Shadows**: `--shadow-card` (two-layer, used by `.card`), `--shadow-lift` (hover/floats)
-- **Component classes**: `.card` (rounded, border, bg, shadow) · `.card-aura` (light-blue hover glow: ring + two soft shadows + tinted border) · `.shell` (container) · `.btn-*` variants · `.kicker`, `.section`, `.field-*`
+- **Shadows**: `--shadow-card` (two-layer, used by `.card`), `--shadow-lift` (hover/floats), `--shadow-glow` / `--shadow-glow-lg` (royal-blue glow on primary buttons & CTA tiles)
+- **Royal bands** (2026-12-26): `.band-page` / `.band-cta` layer radial azure/royal glows over a navy→royal linear gradient; always paired with `bg-navy` so the wash-transparency rule skips them. `.band-dots` adds a masked dot-matrix texture. Used by PageHero, home lifecycle section, and CTABand.
+- **Component classes**: `.card` (rounded, border, bg, shadow) · `.card-aura` (light-blue hover glow: ring + two soft shadows + tinted border) · `.shell` (container) · `.btn-*` variants · `.pill` (kicker badge) · `.kicker`, `.section`, `.field-*`
 - **Page background wash**: body is white; `body::before` = fixed light-blue gradient (`#fff 0% → #fff 9% → #e2f2fd 50% → #b2e2f8 100%`) fading in after 60px scroll (`html.scrolled`); `body::after` = deeper-blue layer whose opacity (`--wash-deep`) ramps 0 → 0.85 with scroll depth. All `main > section` backgrounds are transparent so the wash shows through; `section.bg-navy` (CTA) and footer keep solid fills. Touch devices: wash uses document-scroll attachment.
 - **Header**: sticky, translucent (`bg-white/92` + blur), bar `h-20` / `lg:h-24`. Logo sizing differs per language: EN `h-[3.375rem]` / `lg:h-[4.125rem]`; AR `h-[4.5rem]` / `lg:h-[5.5rem]` (Arabic artwork carries more canvas, needs more height).
 - Motion: global `prefers-reduced-motion` kill-switch in base layer.
@@ -66,6 +67,7 @@ public/assets/       images/{products,clients,branding}, certifications
 
 | Date | Change |
 |---|---|
+| 2026-12-26 | **Royal-depth visual refresh** (pre-redesign state tagged `pre-redesign-2026-12-26` + zip backup on Desktop): navy band system (`.band-page` / `.band-cta` / `.band-dots`), layered radial-glow hero wash, gradient number badges + CTA tile in LifecycleStrip (now 8 cells, no grid hole), navy PageHero + CTA band with dot texture, glow-shadow primary buttons, stronger secondary/ghost button borders, pill hero kicker, Inter-extrabold display headings site-wide, footer text contrast lifted, header scroll shadow, hero headline retuned to 3.7rem, credential chip offset; fixed invisible mobile hamburger in dark-scheme (`dark:hidden` removed) |
 | 2026-12-20 | Logo sizes bumped (EN 54/66px, AR 72/88px); header bar raised to `h-20`/`lg:h-24` |
 | 2026-12-20 | Top-nav links bold (`font-bold`); nav label synced to "TigerTMS" |
 | 2026-12-20 | Contact form labels → "Company / Property" & "Work Email" (+AR) |

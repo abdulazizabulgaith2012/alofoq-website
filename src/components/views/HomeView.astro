@@ -19,9 +19,9 @@ const { info } = Astro.props;
 ---
 
 <!-- Hero -->
-<section class="relative overflow-hidden bg-gradient-to-b from-primary-soft/60 via-white to-white">
+<section class="hero-wash relative overflow-hidden">
 	<svg
-		class="pointer-events-none absolute end-0 top-0 h-full w-1/2 opacity-[0.07]"
+		class="pointer-events-none absolute end-0 top-0 h-full w-1/2 opacity-[0.12]"
 		viewBox="0 0 400 400"
 		fill="none"
 		aria-hidden="true"
@@ -38,12 +38,12 @@ const { info } = Astro.props;
 
 	<div class="shell relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2">
 		<div>
-			<p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-primary">
+			<p class="pill">
 				<span>EST. {1990}</span>
-				<span class="text-line" aria-hidden="true">•</span>
+				<span class="text-primary/40" aria-hidden="true">•</span>
 				<span>{pick({ en: 'Jeddah, Saudi Arabia', ar: 'جدة، المملكة العربية السعودية' }, info.locale)}</span>
 			</p>
-			<h1 class="mt-4 text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[4.08rem]">
+			<h1 class="mt-5 text-4xl font-display font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.7rem]">
 				{pick(HOME.hero.title, info.locale)}
 			</h1>
 			<p class="mt-6 max-w-xl text-base leading-relaxed text-body sm:text-lg">
@@ -111,7 +111,7 @@ const { info } = Astro.props;
 					]}
 				/>
 			</div>
-			<div class="absolute -bottom-6 start-4 flex items-center gap-3 rounded-xl border border-line bg-white p-4 shadow-[var(--shadow-lift)] sm:start-8">
+			<div class="absolute -bottom-8 start-4 flex items-center gap-3 rounded-xl border border-line bg-white p-4 shadow-[var(--shadow-lift)] sm:start-8">
 				<span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
 					<Icon name="award" size={20} />
 				</span>
@@ -307,9 +307,9 @@ const { info } = Astro.props;
 </section>
 
 <!-- Delivery lifecycle -->
-<section class="section border-t border-line bg-surface/60">
-	<div class="shell">
-		<SectionHeading title={pick(HOME.lifecycleTitle, info.locale)} />
+<section class="section band-page band-dots relative overflow-hidden bg-navy">
+	<div class="shell relative">
+		<SectionHeading title={pick(HOME.lifecycleTitle, info.locale)} light />
 		<div class="mt-10">
 			<LifecycleStrip info={info} />
 		</div>

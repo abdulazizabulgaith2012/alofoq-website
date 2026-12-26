@@ -22,7 +22,7 @@ const logoSrc = info.isArabic
 const logoAlt = pick({ en: 'ALOFOQ CCTS — home', ar: 'شركة الأفق للاتصالات — الصفحة الرئيسية' }, info.locale);
 ---
 
-<header class="sticky top-0 z-50 border-b border-line bg-white/92 backdrop-blur-md">
+<header class="site-header sticky top-0 z-50 border-b border-line bg-white/92 backdrop-blur-md">
 	<div class="shell flex h-20 items-center justify-between gap-4 lg:h-24">
 		<a href={localize(info, '/')} class="flex shrink-0 items-center" aria-label={logoAlt}>
 			<img
@@ -121,7 +121,7 @@ const logoAlt = pick({ en: 'ALOFOQ CCTS — home', ar: 'شركة الأفق لل
 				aria-controls="mobile-menu"
 			>
 				<span class="sr-only">{pick(UI.menu, info.locale)}</span>
-				<Icon name="menu" size={22} class="block dark:hidden" data-icon="open" />
+				<Icon name="menu" size={22} class="block" data-icon="open" />
 				<Icon name="x" size={22} class="hidden" data-icon="close" />
 			</button>
 		</div>

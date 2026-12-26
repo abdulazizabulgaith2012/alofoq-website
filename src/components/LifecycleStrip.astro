@@ -1,6 +1,7 @@
 ---
 import { LIFECYCLE } from '@/data/services';
-import { pick, type LocaleInfo } from '@/lib/locale';
+import { pick, localize, type LocaleInfo } from '@/lib/locale';
+import Icon from './Icon.astro';
 
 interface Props {
 	info: LocaleInfo;
@@ -13,14 +14,38 @@ const { info } = Astro.props;
 		LIFECYCLE.map((step) => (
 			<li class="card card-aura relative flex flex-col gap-2 p-5 transition duration-150 hover:-translate-y-0.5">
 				<span
-					class="flex size-9 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-primary"
+					class="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-sm font-bold text-white shadow-sm"
 					aria-hidden="true"
 				>
 					{step.n}
 				</span>
 				<h3 class="text-[1.125rem] font-semibold text-ink">{pick(step.title, info.locale)}</h3>
-				<p class="text-[0.975rem] leading-relaxed text-muted">{pick(step.description, info.locale)}</p>
+				<p class="text-[0.975rem] leading-relaxed text-body">{pick(step.description, info.locale)}</p>
 			</li>
 		))
 	}
+	<li>
+		<a
+			href={localize(info, '/contact')}
+			class="group relative flex h-full flex-col justify-between gap-4 overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-primary to-primary-dark p-5 text-white shadow-[var(--shadow-glow)] transition duration-150 hover:-translate-y-0.5"
+		>
+			<span class="flex size-9 items-center justify-center rounded-full bg-white/15">
+				<Icon name="arrow-right" size={18} class="rtl:-scale-x-100 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+			</span>
+			<span>
+				<span class="block text-[1.125rem] font-semibold">
+					{pick({ en: 'Plan your project', ar: 'خطط مشروعك' }, info.locale)}
+				</span>
+				<span class="mt-1 block text-sm leading-relaxed text-white/85">
+					{pick(
+						{
+							en: 'Talk to our engineers about requirements, design, and support.',
+							ar: 'تحدث إلى مهندسينا حول المتطلبات والتصميم والدعم.',
+						},
+						info.locale
+					)}
+				</span>
+			</span>
+		</a>
+	</li>
 </ol>

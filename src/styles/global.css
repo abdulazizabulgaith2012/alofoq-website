@@ -52,6 +52,9 @@
 	--shadow-card:
 		0 2px 6px -1px rgb(10 30 70 / 0.08), 0 12px 28px -12px rgb(10 30 70 / 0.18);
 	--shadow-lift: 0 2px 4px rgb(10 30 70 / 0.06), 0 16px 40px -16px rgb(10 30 70 / 0.22);
+	/* Royal-blue glow used by primary actions and dark-band accents */
+	--shadow-glow: 0 10px 24px -10px rgb(0 114 206 / 0.55);
+	--shadow-glow-lg: 0 16px 38px -12px rgb(0 114 206 / 0.6);
 }
 
 @layer base {
@@ -114,16 +117,32 @@
 
 	/* Buttons */
 	.btn-primary {
-		@apply btn bg-primary text-white shadow-sm hover:bg-primary-dark;
+		@apply btn bg-primary text-white hover:bg-primary-dark;
+		box-shadow: var(--shadow-glow), inset 0 1px 0 rgb(255 255 255 / 0.18);
+		transition-property: background-color, box-shadow, transform, border-color, color;
+	}
+	.btn-primary:hover {
+		box-shadow: var(--shadow-glow-lg), inset 0 1px 0 rgb(255 255 255 / 0.18);
+		transform: translateY(-1px);
 	}
 	.btn-secondary {
-		@apply btn border border-line bg-white text-ink hover:border-primary/40 hover:bg-primary-soft;
+		@apply btn border border-primary/25 bg-white text-ink hover:border-primary/50 hover:bg-primary-soft;
 	}
 	.btn-light {
 		@apply btn bg-white text-primary-deep hover:bg-primary-soft;
+		box-shadow: 0 10px 26px -12px rgb(0 0 0 / 0.45);
+		transition-property: background-color, box-shadow, transform, border-color, color;
+	}
+	.btn-light:hover {
+		transform: translateY(-1px);
 	}
 	.btn-ghost-light {
-		@apply btn border border-white/25 text-white hover:border-white/60 hover:bg-white/10;
+		@apply btn border border-white/40 bg-white/5 text-white hover:border-white/70 hover:bg-white/15;
+	}
+
+	/* Pill badge — used for hero kickers and small trust markers */
+	.pill {
+		@apply inline-flex items-center gap-2 rounded-full border border-primary/20 bg-white/80 px-4 py-1.5 text-sm font-semibold text-primary shadow-sm backdrop-blur-sm;
 	}
 
 	/* Cards */
@@ -166,6 +185,53 @@
 	.field-error {
 		@apply mt-1.5 text-sm font-medium text-[#c2402f];
 	}
+
+	/* ------------------------------------------------------------------
+	   Royal-navy bands: layered radial glows over a deep navy base.
+	   Always combined with the `bg-navy` utility so the page-wash
+	   transparency rule keeps skipping them.
+	   ------------------------------------------------------------------ */
+	.band-cta {
+		background-image:
+			radial-gradient(56rem 30rem at 75% -25%, rgb(0 160 232 / 0.18), transparent 62%),
+			radial-gradient(44rem 26rem at -6% 118%, rgb(0 114 206 / 0.26), transparent 58%),
+			linear-gradient(118deg, #0a1e46 0%, #0c3170 55%, #0b2a5e 100%);
+	}
+
+	.band-page {
+		background-image:
+			radial-gradient(48rem 24rem at 92% -30%, rgb(0 160 232 / 0.2), transparent 60%),
+			radial-gradient(40rem 22rem at -8% 130%, rgb(0 114 206 / 0.22), transparent 55%),
+			linear-gradient(115deg, #081a3e 0%, #0a1e46 58%, #0d2c66 100%);
+	}
+
+	/* Faint dot matrix, masked to the upper-right — quiet tech texture */
+	.band-dots::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background-image: radial-gradient(rgb(255 255 255 / 0.16) 1px, transparent 1px);
+		background-size: 22px 22px;
+		-webkit-mask-image: radial-gradient(ellipse 115% 95% at 68% 22%, black, transparent 78%);
+		mask-image: radial-gradient(ellipse 115% 95% at 68% 22%, black, transparent 78%);
+	}
+
+	/* Hero wash: layered azure glows over a near-white base */
+	.hero-wash {
+		background-image:
+			radial-gradient(56rem 30rem at 88% -12%, rgb(0 160 232 / 0.2), transparent 62%),
+			radial-gradient(48rem 26rem at -8% 108%, rgb(0 114 206 / 0.13), transparent 60%),
+			linear-gradient(180deg, #f2f8fe 0%, #ffffff 78%);
+	}
+}
+
+/* Sticky header picks up a soft shadow once the page is scrolled */
+.site-header {
+	transition: box-shadow 0.3s ease;
+}
+html.scrolled .site-header {
+	box-shadow: 0 10px 30px -18px rgb(10 30 70 / 0.28);
 }
 
 /* ------------------------------------------------------------------ */
