@@ -9,6 +9,7 @@ const info = getLocaleInfo(Astro.url.pathname);
 <BaseLayout
 	title="ALOFOQ CCTS — Telecommunications & Communications Solutions | Jeddah, KSA"
 	description="Saudi telecommunications company since 1990. Engineering, supply, installation, and support of Mitel enterprise communications, hospitality telephony, and unified voice operations across the Kingdom."
+	head={`<link rel="preload" as="image" href="/assets/images/products/mitel/mitel-6940.webp" />`}
 	{info}
 >
 	<HomeView {info} />

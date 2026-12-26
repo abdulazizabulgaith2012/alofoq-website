@@ -33,6 +33,8 @@ const { info, slides, label = { en: 'Product photos', ar: 'صور المنتج' 
 					width={slide.width}
 					height={slide.height}
 					loading={i === 0 ? 'eager' : 'lazy'}
+					fetchpriority={i === 0 ? 'high' : undefined}
+					decoding={i === 0 ? 'async' : undefined}
 					aria-hidden={i === 0 ? undefined : 'true'}
 					class={`carousel-slide absolute inset-0 h-full w-full object-contain p-2 sm:p-4 ${i === 0 ? 'is-active' : ''}`}
 					data-slide

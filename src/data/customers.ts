@@ -10,11 +10,11 @@
 export type Customer = { name: string; logo?: string; scale?: number };
 
 export const CUSTOMERS: Customer[] = [
-	{ name: 'Makkah Hotel and Towers', logo: '/assets/images/clients/makkah-header-logo.jpg', scale: 2.55 },
-	{ name: 'M Al Dana by Millennium', logo: '/assets/images/clients/millennium.png' },
+	{ name: 'Makkah Hotel and Towers', logo: '/assets/images/clients/makkah-header-logo.webp', scale: 2.55 },
+	{ name: 'M Al Dana by Millennium', logo: '/assets/images/clients/millennium.webp' },
 	{ name: 'Holiday Inn – Al Aziziah', logo: '/assets/images/clients/holiday-inn.svg', scale: 2.55 },
 	{ name: 'Address Jabal Omar Makkah', logo: '/assets/images/clients/address-jabal-omar-makkah.svg' },
-	{ name: 'Jumeirah Jabal Omar', logo: '/assets/images/clients/jumeirah.png' },
+	{ name: 'Jumeirah Jabal Omar', logo: '/assets/images/clients/jumeirah.webp' },
 	{ name: 'Andorra Village', logo: '/assets/images/clients/andorra-village.png', scale: 2.55 },
 	{ name: 'Clarion Hotel Jeddah Airport', logo: '/assets/images/clients/clarion.svg', scale: 2.55 },
 	{ name: 'Comfort Inn Hotel King Road', logo: '/assets/images/clients/comfort-inn-king-road.svg', scale: 2.55 },
@@ -22,11 +22,11 @@ export const CUSTOMERS: Customer[] = [
 	{ name: 'Anjum Hotel', logo: '/assets/images/clients/anjum-hotel.svg', scale: 2.55 },
 	{ name: 'Jabal Omar Marriott', logo: '/assets/images/clients/marriott.svg' },
 	{ name: 'Jabal Omar Hilton and Convention Centre', logo: '/assets/images/clients/hilton-convention.webp', scale: 2.55 },
-	{ name: 'Jabal Omar Hilton Suites', logo: '/assets/images/clients/hilton-suites.jpg', scale: 2.55 },
+	{ name: 'Jabal Omar Hilton Suites', logo: '/assets/images/clients/hilton-suites.webp', scale: 2.55 },
 	{ name: 'DoubleTree by Hilton Jabal Omar', logo: '/assets/images/clients/doubletree.svg', scale: 2.55 },
 	{ name: 'Jabal Omar Conrad Makkah', logo: '/assets/images/clients/conrad.svg' },
 	{ name: 'Jabal Omar Hyatt Regency', logo: '/assets/images/clients/hyatt.svg' },
-	{ name: 'Sheraton Hotel Jabal El Kaaba', logo: '/assets/images/clients/sheraton.png', scale: 2.55 },
+	{ name: 'Sheraton Hotel Jabal El Kaaba', logo: '/assets/images/clients/sheraton.webp', scale: 2.55 },
 	{ name: 'Hilton Garden Inn – Al Khobar', logo: '/assets/images/clients/hilton-garden-inn.svg' },
 	// Added on client instruction (2026-12-20):
 	{ name: 'Rotana Jabal Omar Makkah', logo: '/assets/images/clients/rotana.svg' },
