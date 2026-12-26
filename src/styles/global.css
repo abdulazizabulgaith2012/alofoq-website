@@ -319,6 +319,20 @@ html.smoke-on body::after {
 	transition: opacity 0.9s ease;
 }
 
+/* Typography shadows: keep display type crisp over animated/patterned grounds.
+   .text-shadow-soft  — dark ink headings sitting directly on the smoke field
+   .text-shadow-deep  — white headings sitting on navy bands / dark cards       */
+.text-shadow-soft {
+	text-shadow:
+		0 1px 2px rgb(20 33 61 / 0.12),
+		0 6px 18px rgb(20 33 61 / 0.10);
+}
+.text-shadow-deep {
+	text-shadow:
+		0 1px 2px rgb(4 14 38 / 0.35),
+		0 8px 24px rgb(4 14 38 / 0.45);
+}
+
 main > section:not(.bg-navy) {
 	background-color: transparent;
 }

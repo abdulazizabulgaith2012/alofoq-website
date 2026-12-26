@@ -35,7 +35,7 @@ const { info } = Astro.props;
 			<span class="flex size-11 items-center justify-center rounded-xl bg-white/10 text-accent">
 				<Icon name="target" size={22} />
 			</span>
-			<h2 class="mt-5 font-display text-2xl font-extrabold tracking-tight text-white sm:text-[1.75rem]">
+			<h2 class="text-shadow-deep mt-5 font-display text-2xl font-extrabold tracking-tight text-white sm:text-[1.75rem]">
 				{pick({ en: 'Our mission', ar: 'رسالتنا' }, info.locale)}
 			</h2>
 			<p class="mt-4 text-lg leading-relaxed text-slate-200 sm:text-xl">{pick(MISSION, info.locale)}</p>
