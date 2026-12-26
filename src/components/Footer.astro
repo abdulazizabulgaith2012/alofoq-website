@@ -38,12 +38,12 @@ const quickLinks = NAV.filter((item) => item.href);
 
 		<nav data-reveal style="--reveal-delay: 60ms" class="lg:col-span-2" aria-label={pick(UI.quickLinks, info.locale)}>
 			<h2 class="text-sm font-semibold tracking-wide text-white uppercase">{pick(UI.quickLinks, info.locale)}</h2>
-			<ul class="mt-4 space-y-2.5 text-sm">
-				<li><a href={localize(info, '/')} class="text-slate-300 hover:text-white">{pick(UI.home, info.locale)}</a></li>
+			<ul class="mt-4 space-y-1 text-sm">
+				<li><a href={localize(info, '/')} class="inline-block py-1 text-slate-300 hover:text-white">{pick(UI.home, info.locale)}</a></li>
 				{
 					quickLinks.map((item) => (
 						<li>
-							<a href={localize(info, item.href ?? '/')} class="text-slate-300 hover:text-white">
+							<a href={localize(info, item.href ?? '/')} class="inline-block py-1 text-slate-300 hover:text-white">
 								{pick(item.label, info.locale)}
 							</a>
 						</li>
@@ -54,13 +54,13 @@ const quickLinks = NAV.filter((item) => item.href);
 
 		<nav data-reveal style="--reveal-delay: 120ms" class="lg:col-span-3" aria-label={pick(UI.ourSolutions, info.locale)}>
 			<h2 class="text-sm font-semibold tracking-wide text-white uppercase">{pick(UI.ourSolutions, info.locale)}</h2>
-			<ul class="mt-4 space-y-2.5 text-sm">
+			<ul class="mt-4 space-y-1 text-sm">
 				{
 					SOLUTIONS.map((solution) => (
 						<li>
 							<a
 								href={localize(info, `/solutions/${solution.slug}`)}
-								class="text-slate-300 hover:text-white"
+								class="inline-block py-1 text-slate-300 hover:text-white"
 							>
 								{pick(solution.title, info.locale)}
 							</a>

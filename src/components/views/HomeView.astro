@@ -63,7 +63,7 @@ const heroSegments = (() => {
 				<span class="text-primary/40" aria-hidden="true">•</span>
 				<span>{pick({ en: 'Jeddah, Saudi Arabia', ar: 'جدة، المملكة العربية السعودية' }, info.locale)}</span>
 			</p>
-			<h1 class="hero-in mt-5 text-4xl font-display font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.7rem]" style="animation-delay:90ms">
+			<h1 class="hero-in mt-5 text-balance text-3xl font-display font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.7rem]" style="animation-delay:90ms">
 				{heroSegments.map((seg) => (seg.em ? <span class="text-primary">{seg.t}</span> : seg.t))}
 			</h1>
 			<p class="hero-in mt-6 max-w-xl text-base leading-relaxed text-body sm:text-lg" style="animation-delay:180ms">
@@ -321,7 +321,7 @@ const heroSegments = (() => {
 						},
 					]}
 				/>
-				<div class="flex items-center justify-between gap-3 border-t border-line px-5 py-4">
+				<div class="flex flex-col gap-1 border-t border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
 					<p class="text-sm font-semibold text-ink">
 						{pick({ en: 'Guestroom telephony', ar: 'هاتف غرف النزلاء' }, info.locale)}
 					</p>

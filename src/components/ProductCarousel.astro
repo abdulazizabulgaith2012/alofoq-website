@@ -61,13 +61,13 @@ const { info, slides, label = { en: 'Product photos', ar: 'صور المنتج' 
 					>
 						<Icon name="chevron-right" size={20} strokeWidth={2} />
 					</button>
-					<div class="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-2">
+					<div class="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-2.5">
 						{slides.map((_, i) => (
 							<button
 								type="button"
 								data-dot
 								aria-label={pick({ en: `Go to photo ${i + 1}`, ar: `الانتقال إلى الصورة ${i + 1}` }, info.locale)}
-								class="carousel-dot size-2.5 rounded-full"
+								class="carousel-dot relative size-3 rounded-full after:absolute after:-inset-1 after:content-['']"
 							/>
 						))}
 					</div>
