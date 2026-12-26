@@ -26,6 +26,8 @@ must not appear on the website as a verified claim.
 3. **Video Conferencing Systems** — "utilising Mitel Video Conferencing products".
 4. **Software Solutions** — "related to our communications systems and services".
 
+> **Website deviation (client instruction, 2026-12-26):** the site's business-area cards no longer mirror the four areas above exactly. "Wireless Networks" was removed at the client's request and refilled with a **"Hospitality Communications"** card, supported by §5.2 (TigerTMS), §5.3 (TeleMatrix), §5.5 (MeeraApps Hospitality Portal), §8 (credential: "expert on Mitel hospitality solutions"), and the documented hotel customer list (§7). The official profile areas above remain the factual record.
+
 ## 3. Mission — p.3 (paraphrase, meaning preserved)
 
 To consolidate the company's position as a leading solutions supplier in telecommunications and
@@ -63,7 +65,7 @@ industry and successfully implementing state-of-the-art technologies.
 
 ### 5.4 Wireless / microwave references (p.2)
 - Mini Link E · Mini Link Traffic Node · Marconi Long Haul
-- ⚠️ Presented on the website as **historical references**, not as currently available products.
+- ⚠️ **Not presented on the website** — removed from all site content on client instruction (2026-12-26). Kept here as documented profile references only.
 
 ### 5.5 MeeraApps EVOA (added on client instruction 2026-12-26; not in the profile PDF)
 

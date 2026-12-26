@@ -108,7 +108,7 @@ node scripts/audit-links.mjs    # verifies all internal links in dist/ after a b
 
 ## 9. Factual guardrails (do not violate)
 
-- Every claim on the site traces to `COMPANY_PROFILE_DATA.md`; microwave products are framed as
-  historical references; customer names carry neutral framing; no invented statistics,
-  certifications, partnerships, or product specifications.
+- Every claim on the site traces to `COMPANY_PROFILE_DATA.md`; wireless/microwave references were
+  removed from the site on client instruction (2026-12-26); customer names carry neutral framing;
+  no invented statistics, certifications, partnerships, or product specifications.
 - The official logo is used as supplied — never recoloured, redrawn, stretched, or cropped.

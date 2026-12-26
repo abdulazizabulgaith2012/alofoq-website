@@ -72,11 +72,11 @@ export const BUSINESS_AREAS: BusinessArea[] = [
 		},
 	},
 	{
-		icon: 'antenna',
-		title: { en: 'Wireless Networks', ar: 'الشبكات اللاسلكية' },
+		icon: 'hotel',
+		title: { en: 'Hospitality Communications', ar: 'اتصالات الضيافة' },
 		description: {
-			en: 'Wireless networks incorporating microwave transmission systems, with documented references including Mini Link E, Mini Link Traffic Node, and Marconi Long Haul.',
-			ar: 'شبكات لاسلكية تشمل أنظمة الإرسال بالموجات الدقيقة، مع مراجع موثقة مثل Mini Link E وMini Link Traffic Node وMarconi Long Haul.',
+			en: 'Guestroom telephony, hospitality software, and communication systems for hotels — designed, supplied, installed, and supported end to end.',
+			ar: 'هواتف غرف النزلاء وبرمجيات الضيافة وأنظمة الاتصال للفنادق — تصميمًا وتوريدًا وتركيبًا ودعمًا من البداية إلى النهاية.',
 		},
 	},
 	{
