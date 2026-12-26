@@ -66,6 +66,7 @@ export const ENTERPRISE = {
 		{ en: 'IP, analogue, and hybrid migration paths', ar: 'مسارات الانتقال نحو الهاتف الشبكي والهجين' } satisfies L,
 		{ en: 'Contact centre and call recording capability', ar: 'قدرات مراكز الاتصال وتسجيل المكالمات' } satisfies L,
 		{ en: 'SIP trunking to the public network', ar: 'ربط SIP بالشبكة العامة' } satisfies L,
+		{ en: 'Call accounting, live dashboards, and emergency alerting on existing PBX infrastructure', ar: 'فوترة المكالمات واللوحات اللحظية وتنبيهات الطوارئ على أنظمة PBX القائمة' } satisfies L,
 		{ en: 'Conferencing and collaboration tools', ar: 'أدوات المؤتمرات والعمل الجماعي' } satisfies L,
 		{ en: 'Engineering, installation, training, and after-sales support', ar: 'الهندسة والتركيب والتدريب ودعم ما بعد البيع' } satisfies L,
 	] as L[],

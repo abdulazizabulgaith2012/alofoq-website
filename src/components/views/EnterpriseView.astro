@@ -14,6 +14,7 @@ interface Props {
 const { info } = Astro.props;
 const mitel = SOLUTIONS.find((s) => s.slug === 'mitel-enterprise-communications')!;
 const conferencing = SOLUTIONS.find((s) => s.slug === 'video-conferencing')!;
+const evoa = SOLUTIONS.find((s) => s.slug === 'meeraapps-evoa-voice-operations')!;
 ---
 
 <PageHero
@@ -41,7 +42,7 @@ const conferencing = SOLUTIONS.find((s) => s.slug === 'video-conferencing')!;
 		</div>
 		<div class="grid gap-5 self-start">
 			{
-				[mitel, conferencing].map((solution) => (
+				[mitel, evoa, conferencing].map((solution) => (
 					<a
 						href={localize(info, `/solutions/${solution.slug}`)}
 						class="card card-aura group flex items-start gap-4 p-6 transition-all hover:-translate-y-0.5"
