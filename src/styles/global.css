@@ -309,6 +309,16 @@ body::after {
 	opacity: var(--wash-deep, 0);
 }
 
+/* Fluid-smoke background running (html.smoke-on is added by
+   src/scripts/smoke-bg.ts on its first rendered frame): fade the static wash
+   layers out. If smoke can't run (reduced motion, no WebGL, error) the class
+   never lands and the wash stays — built-in fallback, no config needed. */
+html.smoke-on body::before,
+html.smoke-on body::after {
+	opacity: 0;
+	transition: opacity 0.9s ease;
+}
+
 main > section:not(.bg-navy) {
 	background-color: transparent;
 }
