@@ -224,6 +224,11 @@
 			radial-gradient(48rem 26rem at -8% 108%, rgb(0 114 206 / 0.13), transparent 60%),
 			linear-gradient(180deg, #f2f8fe 0%, #ffffff 78%);
 	}
+
+	/* Footer depth: navy settles into near-black for a grounded close */
+	.footer-depth {
+		background-image: linear-gradient(180deg, #0a1e46 0%, #071531 55%, #050e24 100%);
+	}
 }
 
 /* Sticky header picks up a soft shadow once the page is scrolled */

@@ -7,6 +7,11 @@ export const HOME = {
 			en: 'Connecting businesses through trusted communication solutions',
 			ar: 'نربط الأعمال بحلول اتصالات موثوقة',
 		} satisfies L,
+		// Phrase rendered in the royal-blue accent within `title` (two-tone headline).
+		titleAccent: {
+			en: 'trusted communication',
+			ar: 'اتصالات موثوقة',
+		} satisfies L,
 		subtitle: {
 			en: 'Since 1990, ALOFOQ CCTS has delivered telecommunications and communications solutions across Saudi Arabia — through engineering, implementation, and dedicated customer support.',
 			ar: 'منذ عام 1990، تقدم شركة الأفق للاتصالات حلول اتصالات متكاملة في جميع أنحاء المملكة العربية السعودية، عبر الهندسة والتنفيذ ودعم العملاء المستمر.',
