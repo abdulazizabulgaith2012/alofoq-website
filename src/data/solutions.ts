@@ -13,6 +13,8 @@ export type SolutionCategory = {
 	note?: L;
 	/** Relevance to hospitality operations, when applicable. */
 	hospitality?: L;
+	/** Optional vendor-hosted demo CTA (external link, opens in a new tab). */
+	demo?: { url: string; title: L; body: L; cta: L };
 };
 
 export const SOLUTIONS: SolutionCategory[] = [
@@ -197,6 +199,15 @@ export const SOLUTIONS: SolutionCategory[] = [
 		hospitality: {
 			en: 'In hotels, the Hospitality Portal turns every guest’s phone into a room phone over the property’s existing Mitel system, the Wake-Up Logger proves each morning that guest wake-ups actually happened, and EVOA call accounting posts accurate charges for checkout — all on the Mitel backbone ALOFOQ installs and supports.',
 			ar: 'في الفنادق، تحول بوابة الضيافة هاتف كل نزيل إلى هاتف غرفة عبر نظام Mitel الموجود في المنشأة، ويثبت مسجّل الاستيقاظ كل صباح أن تنبيهات النزلاء تمت فعلًا، وتحمل فوترة المكالمات في EVOA رسومًا دقيقة عند المغادرة — وذلك كله على بنية Mitel التي تركّبها الأفق وتدعمها.',
+		},
+		demo: {
+			url: 'https://meeraapps.com/demo-request/',
+			title: { en: 'See EVOA in action', ar: 'شاهد EVOA وهو يعمل' },
+			body: {
+				en: 'Request a live demo on the MeeraApps website — or contact ALOFOQ and we will arrange one for your property or organisation.',
+				ar: 'اطلب عرضًا توضيحيًا مباشرًا عبر موقع MeeraApps — أو تواصل مع الأفق وسنرتّبه لمنشأتك أو مؤسستك.',
+			},
+			cta: { en: 'Request a demo', ar: 'اطلب عرضًا توضيحيًا' },
 		},
 	},
 	{
