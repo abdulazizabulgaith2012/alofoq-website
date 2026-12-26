@@ -146,6 +146,60 @@ export const SOLUTIONS: SolutionCategory[] = [
 		},
 	},
 	{
+		slug: 'meeraapps-evoa-voice-operations',
+		icon: 'monitor',
+		title: { en: 'MeeraApps EVOA Voice Operations', ar: 'منصة MeeraApps EVOA لعمليات الصوت' },
+		tagline: {
+			en: 'Unified voice operations on Mitel infrastructure: call accounting, real-time wallboards, emergency alerts, and QR guest services — implemented and supported by ALOFOQ.',
+			ar: 'عمليات صوت موحدة على بنية Mitel: فوترة المكالمات، ولوحات مراقبة لحظية، وتنبيهات طوارئ، وخدمات نزلاء عبر رمز QR — التنفيذ والدعم من الأفق.',
+		},
+		intro: {
+			en: 'MeeraApps Technology builds EVOA, a unified voice-operations platform that runs on the Mitel infrastructure ALOFOQ installs and supports: call accounting across 14 PBX systems, real-time supervisor wallboards streamed from Mitel CX, SNMP emergency alerts fanned out in under a second, phone display for Mitel 6900 handsets, and QR-based guest services for hotels. The platform runs on-premise on Windows Server and supports eight languages, including first-class Arabic RTL. ALOFOQ implements, integrates, and supports these systems as part of your communication infrastructure.',
+			ar: 'تبني شركة MeeraApps Technology منصة EVOA الموحدة لتشغيل الصوت، وتعمل المنصة على بنية Mitel التي تركّبها الأفق وتدعمها: فوترة المكالمات عبر 14 نظام PBX، ولوحات إشراف لحظية تُبث من Mitel CX، وتنبيهات طوارئ عبر SNMP تُوجَّه في أقل من ثانية، وعرض على هواتف Mitel 6900، وخدمات نزلاء قائمة على رمز QR. وتعمل المنصة محليًا على خوادم Windows وتدعم ثماني لغات، بينها العربية بدعم أصلي من اليمين إلى اليسار. وتقوم الأفق بتطبيق هذه الأنظمة ودمجها ودعمها ضمن البنية الاتصالية لديك.',
+		},
+		items: [
+			{
+				name: { en: 'Call Accounting & Reporting', ar: 'فوترة المكالمات والتقارير' },
+				description: {
+					en: 'Every call from every PBX in one searchable grid: automatic costing with configurable tariffs, allocation to departments and cost centres, per-property branding on PDF and Excel reports, and scheduled delivery.',
+					ar: 'كل مكالمة من كل نظام PBX في جدول واحد قابل للبحث: تسعير آلي بتعريفات قابلة للضبط، وتوزيع على الأقسام ومراكز التكلفة، وهوية خاصة لكل منشأة على تقارير PDF وExcel، وإرسال مجدول.',
+				},
+			},
+			{
+				name: { en: 'Real-Time Wallboards (Mitel CX)', ar: 'لوحات المراقبة اللحظية (Mitel CX)' },
+				description: {
+					en: 'Live supervisor dashboards streamed from Mitel CX over SignalR — calls waiting in queue, per-agent presence, and a full-screen TV kiosk mode for the operations centre. True push, not polling.',
+					ar: 'لوحات إشراف لحظية تُبث من Mitel CX عبر SignalR — المكالمات المنتظرة في الطوابير، وحالة كل وكيل، ووضع شاشة تلفزيونية كاملة لمركز التشغيل. دفع لحقيقي، وليس تحديثًا دوريًا.',
+				},
+			},
+			{
+				name: { en: 'Emergency Alerts & Mitel 6900 Display', ar: 'تنبيهات الطوارئ وعرض هواتف Mitel 6900' },
+				description: {
+					en: 'An SNMP receiver decodes Mitel emergency-response events and fans out to handsets, a Windows desktop notifier, and email groups in under a second, with full acknowledgement. Mitel 6900 handsets show live status screens, agent state, and emergency pop-ups.',
+					ar: 'مستقبِل SNMP يقرأ أحداث الاستجابة للطوارئ من Mitel ويوجهها إلى الهواتف وتطبيق لسطح المكتب ومجموعات البريد في أقل من ثانية، مع إمكانية إقرار الاستلام بالكامل. وتعرض هواتف Mitel 6900 شاشات حالة لحظية وحالة الوكلاء ونوافذ منبثقة للطوارئ.',
+				},
+			},
+			{
+				name: { en: 'EVOA Hospitality Portal', ar: 'بوابة الضيافة من EVOA' },
+				description: {
+					en: 'The guest’s own phone becomes the room phone: scan the QR code and one tap reaches the front desk, housekeeping, or room service. Runs on the property’s existing Mitel MiVoice Business and Border Gateway — no app, no handset rollout, no dial-plan change.',
+					ar: 'هاتف النزيل نفسه يصبح هاتف الغرفة: يمسح رمز QR بضغطة واحدة فيصل إلى المكتب الأمامي أو التدبير الفندري أو خدمة الغرف. ويعمل على نظامَي Mitel MiVoice Business وBorder Gateway الموجودَين في المنشأة — دون تطبيق، ودون استبدال الهواتف، ودون تعديل في خطة الترقيم.',
+				},
+			},
+			{
+				name: { en: 'Hotel Wake-Up Logger', ar: 'مسجّل تنبيهات الاستيقاظ' },
+				description: {
+					en: 'Every wake-up call MiVoice Business places is recorded with each attempt and a plain-language outcome. The duty manager’s register is produced automatically each morning as PDF or Excel — leading with the calls that were never made at all.',
+					ar: 'تُسجَّل كل مكالمة استيقاظ يجريها نظام MiVoice Business مع كل محاولة والنتيجة بلغة واضحة. ويُحرَّر سجل مسؤول المناوبة تلقائيًا كل صباح بصيغة PDF أو Excel — يتصدره أولًا المكالمات التي لم تُجرَ أصلاً.',
+				},
+			},
+		],
+		hospitality: {
+			en: 'In hotels, the Hospitality Portal turns every guest’s phone into a room phone over the property’s existing Mitel system, the Wake-Up Logger proves each morning that guest wake-ups actually happened, and EVOA call accounting posts accurate charges for checkout — all on the Mitel backbone ALOFOQ installs and supports.',
+			ar: 'في الفنادق، تحول بوابة الضيافة هاتف كل نزيل إلى هاتف غرفة عبر نظام Mitel الموجود في المنشأة، ويثبت مسجّل الاستيقاظ كل صباح أن تنبيهات النزلاء تمت فعلًا، وتحمل فوترة المكالمات في EVOA رسومًا دقيقة عند المغادرة — وذلك كله على بنية Mitel التي تركّبها الأفق وتدعمها.',
+		},
+	},
+	{
 		slug: 'telematrix-hospitality-telephones',
 		icon: 'phone-classic',
 		title: { en: 'TeleMatrix Hospitality Telephones', ar: 'هواتف TeleMatrix للضيافة' },

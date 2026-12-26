@@ -65,6 +65,15 @@ industry and successfully implementing state-of-the-art technologies.
 - Mini Link E · Mini Link Traffic Node · Marconi Long Haul
 - ⚠️ Presented on the website as **historical references**, not as currently available products.
 
+### 5.5 MeeraApps EVOA (added on client instruction 2026-12-26; not in the profile PDF)
+
+- **Partner:** MeeraApps Technology (Saudi communications-software vendor — meeraapps.com, +966 57 351 6885). Client-confirmed partnership; no partner tier is claimed on the site.
+- **Products implemented/supported by ALOFOQ:**
+  - **EVOA — Enterprise Voice Operations & Analytics** (vendor v1.12.0): call accounting across 14 PBX systems (Mitel, Avaya, Cisco, Alcatel-Lucent); real-time supervisor wallboards from Mitel CX via SignalR; SNMP emergency alerts fanned out to phones/desktop/email in under a second; Mitel 6900 phone display; Windows desktop notifier. On-premise on Windows Server (.NET 10, PostgreSQL); eight languages incl. first-class Arabic RTL.
+  - **EVOA Hospitality Portal** (vendor v1.2.5): QR-code guest services (front desk / housekeeping / room service) running on the property's existing Mitel MiVoice Business + Mitel Border Gateway; no app, no handset rollout, no dial-plan change.
+  - **EVOA Hotel Wake-Up Logger** (vendor v1.0.0): read-only recording of every MiVoice Business wake-up call with a plain-language outcome per attempt; automatic duty-manager register each morning (PDF/Excel).
+- **Source of website claims:** the vendor's own website and official product brochures (EVOA Sept 2026; Hospitality Portal & Wake-Up Logger Dec 2026). Site copy is limited to vendor-published facts — no invented statistics, client counts, or certifications.
+
 ## 6. Customer support & services — p.7
 
 - System installation and network integration

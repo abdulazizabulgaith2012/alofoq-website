@@ -13,7 +13,7 @@ interface Props {
 	info: LocaleInfo;
 }
 const { info } = Astro.props;
-const hospitalitySlugs = ['mitel-enterprise-communications', 'tiger-tms-hospitality-software', 'telematrix-hospitality-telephones'];
+const hospitalitySlugs = ['mitel-enterprise-communications', 'tiger-tms-hospitality-software', 'meeraapps-evoa-voice-operations', 'telematrix-hospitality-telephones'];
 const products = SOLUTIONS.filter((s) => hospitalitySlugs.includes(s.slug));
 ---
 
@@ -56,7 +56,7 @@ const products = SOLUTIONS.filter((s) => hospitalitySlugs.includes(s.slug));
 <section class="section border-t border-line bg-surface/60">
 	<div class="shell">
 		<SectionHeading title={pick(HOSPITALITY.productsTitle, info.locale)} />
-		<div class="mt-10 grid gap-5 md:grid-cols-3">
+		<div class="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
 			{
 				products.map((solution) => (
 					<a
