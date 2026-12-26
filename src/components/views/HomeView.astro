@@ -39,42 +39,30 @@ const heroSegments = (() => {
 ---
 
 <!-- Hero -->
-<section class="hero-wash relative overflow-hidden">
-	<svg
-		class="pointer-events-none absolute end-0 top-0 h-full w-1/2 opacity-[0.12]"
-		viewBox="0 0 400 400"
-		fill="none"
-		aria-hidden="true"
-	>
-		<path d="M-20 320 L120 180 L260 260 L420 60" stroke="#0072CE" stroke-width="2" />
-		<path d="M-20 380 L160 240 L300 320 L420 160" stroke="#00A0E8" stroke-width="2" />
-		<circle cx="120" cy="180" r="6" fill="#0072CE" />
-		<circle cx="260" cy="260" r="6" fill="#0072CE" />
-		<circle cx="160" cy="240" r="5" fill="#00A0E8" />
-		<circle cx="300" cy="320" r="5" fill="#00A0E8" />
-		<circle cx="40" cy="120" r="4" fill="#0072CE" />
-		<circle cx="340" cy="90" r="4" fill="#00A0E8" />
-	</svg>
+<section class="band-page band-dots relative overflow-hidden bg-navy">
+	<div data-vanta-hero class="absolute inset-0" aria-hidden="true"></div>
+	<!-- Navy scrim: keeps the lit wave facets in the #0A1E46 range and lifts text contrast -->
+	<div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy/50 via-navy/45 to-navy/70" aria-hidden="true"></div>
 
-	<div class="shell relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2">
+	<div class="shell relative z-10 grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2">
 		<div>
 			<p class="pill hero-in" style="animation-delay:0ms">
 				<span>EST. {1990}</span>
 				<span class="text-primary/40" aria-hidden="true">•</span>
 				<span>{pick({ en: 'Jeddah, Saudi Arabia', ar: 'جدة، المملكة العربية السعودية' }, info.locale)}</span>
 			</p>
-			<h1 class="hero-in mt-5 text-balance text-3xl font-display font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.7rem]" style="animation-delay:90ms">
-				{heroSegments.map((seg) => (seg.em ? <span class="text-primary">{seg.t}</span> : seg.t))}
+			<h1 class="hero-in mt-5 text-balance text-3xl font-display font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.7rem]" style="animation-delay:90ms">
+				{heroSegments.map((seg) => (seg.em ? <span class="text-accent">{seg.t}</span> : seg.t))}
 			</h1>
-			<p class="hero-in mt-6 max-w-xl text-base leading-relaxed text-body sm:text-lg" style="animation-delay:180ms">
+			<p class="hero-in mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg" style="animation-delay:180ms">
 				{pick(HOME.hero.subtitle, info.locale)}
 			</p>
 			<div class="hero-in mt-8 flex flex-wrap gap-3" style="animation-delay:260ms">
-				<a href={localize(info, '/contact')} class="btn-primary">
+				<a href={localize(info, '/contact')} class="btn-light">
 					{pick(UI.requestConsultation, info.locale)}
 					<Icon name="arrow-right" size={16} class="rtl:-scale-x-100" />
 				</a>
-				<a href={localize(info, '/solutions')} class="btn-secondary">
+				<a href={localize(info, '/solutions')} class="btn-ghost-light">
 					{pick(UI.exploreSolutions, info.locale)}
 				</a>
 			</div>
@@ -375,3 +363,24 @@ const heroSegments = (() => {
 </section>
 
 <CTABand info={info} />
+
+<script>
+	import '../../scripts/vanta-hero.ts';
+</script>
+
+<style is:global>
+	/* Vanta hero canvas fades in once the lazy-initialized scene is ready */
+	[data-vanta-hero] canvas {
+		animation: vanta-hero-in 0.9s ease-out both;
+	}
+	@keyframes vanta-hero-in {
+		from {
+			opacity: 0;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		[data-vanta-hero] canvas {
+			animation: none;
+		}
+	}
+</style>
