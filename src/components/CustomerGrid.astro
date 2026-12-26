@@ -12,9 +12,11 @@ const list = limit ? CUSTOMERS.slice(0, limit) : CUSTOMERS;
 
 <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
 	{
-		list.map((customer) => (
+		list.map((customer, i) => (
 			<li
-				class="card-aura flex min-h-24 items-center justify-center rounded-xl border border-line bg-white px-4 py-5 shadow-[var(--shadow-card)] transition-all"
+				data-reveal
+				style={`--reveal-delay: ${(i % 4) * 60}ms`}
+				class="card-aura flex min-h-24 items-center justify-center rounded-xl border border-line bg-white px-4 py-5 shadow-[var(--shadow-card)]"
 			>
 				{customer.logo ? (
 					<img

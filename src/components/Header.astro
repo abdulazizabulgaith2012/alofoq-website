@@ -50,10 +50,10 @@ const logoAlt = pick({ en: 'ALOFOQ CCTS — home', ar: 'شركة الأفق لل
 									aria-haspopup="true"
 								>
 									{pick(item.label, info.locale)}
-									<Icon name="chevron-down" size={14} class="opacity-60 transition-transform group-hover:rotate-180" />
+									<Icon name="chevron-down" size={14} class="opacity-60 transition-transform ease-[var(--ease-soft)] group-hover:rotate-180" />
 								</button>
 								<div
-									class="invisible absolute start-0 top-full z-50 pt-2 opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
+									class="nav-dropdown invisible absolute start-0 top-full z-50 -translate-y-1 pt-2 opacity-0 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"
 								>
 									<ul class="min-w-72 rounded-xl border border-line bg-white p-2 shadow-[var(--shadow-lift)]">
 										{item.children.map((child) => (
@@ -137,7 +137,7 @@ const logoAlt = pick({ en: 'ALOFOQ CCTS — home', ar: 'شركة الأفق لل
 								<details class="group/details">
 									<summary class="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2.5 text-[1.125rem] font-medium text-ink hover:bg-surface [&::-webkit-details-marker]:hidden">
 										{pick(item.label, info.locale)}
-										<Icon name="chevron-down" size={16} class="opacity-50 transition-transform group-open/details:rotate-180" />
+										<Icon name="chevron-down" size={16} class="opacity-50 transition-transform ease-[var(--ease-soft)] group-open/details:rotate-180" />
 									</summary>
 									<ul class="mt-1 space-y-1 border-s-2 border-line ps-3 ms-3">
 										{item.children.map((child) => (

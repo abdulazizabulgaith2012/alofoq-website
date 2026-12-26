@@ -58,8 +58,12 @@ const { info } = Astro.props;
 		/>
 		<div class="mt-10 grid gap-5 sm:grid-cols-2">
 			{
-				BUSINESS_AREAS.map((area) => (
-					<div class="card flex gap-4 p-6">
+				BUSINESS_AREAS.map((area, i) => (
+					<div
+						data-reveal
+						style={`--reveal-delay: ${Math.min(i * 70, 420)}ms`}
+						class="card flex gap-4 p-6"
+					>
 						<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
 							<Icon name={area.icon} size={22} />
 						</span>

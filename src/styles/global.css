@@ -57,6 +57,21 @@
 	--shadow-glow-lg: 0 16px 38px -12px rgb(0 114 206 / 0.6);
 }
 
+/*
+  Motion tokens — the single timing + easing vocabulary for all site motion.
+  Declared on :root (not @theme) so they never collide with Tailwind's
+  `ease-*` / `duration-*` utility namespaces.
+*/
+:root {
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* reveals, hero, dropdown */
+	--ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* hovers, header, crossfade */
+	--ease-soft: cubic-bezier(0.25, 0.1, 0.25, 1); /* micro color shifts */
+	--dur-micro: 150ms;
+	--dur-standard: 300ms;
+	--dur-reveal: 600ms;
+	--dur-hero: 650ms;
+}
+
 @layer base {
 	html {
 		scroll-behavior: smooth;
@@ -120,6 +135,8 @@
 		@apply btn bg-primary text-white hover:bg-primary-dark;
 		box-shadow: var(--shadow-glow), inset 0 1px 0 rgb(255 255 255 / 0.18);
 		transition-property: background-color, box-shadow, transform, border-color, color;
+		transition-duration: var(--dur-micro);
+		transition-timing-function: var(--ease-soft);
 	}
 	.btn-primary:hover {
 		box-shadow: var(--shadow-glow-lg), inset 0 1px 0 rgb(255 255 255 / 0.18);
@@ -132,6 +149,8 @@
 		@apply btn bg-white text-primary-deep hover:bg-primary-soft;
 		box-shadow: 0 10px 26px -12px rgb(0 0 0 / 0.45);
 		transition-property: background-color, box-shadow, transform, border-color, color;
+		transition-duration: var(--dur-micro);
+		transition-timing-function: var(--ease-soft);
 	}
 	.btn-light:hover {
 		transform: translateY(-1px);
@@ -151,6 +170,18 @@
 	}
 
 	/* Light-blue hover aura — replaces the neutral lift shadow on cards. */
+	.card-aura {
+		transition:
+			opacity var(--dur-standard) var(--ease-standard),
+			transform var(--dur-standard) var(--ease-standard),
+			translate var(--dur-standard) var(--ease-standard),
+			scale var(--dur-standard) var(--ease-standard),
+			rotate var(--dur-standard) var(--ease-standard),
+			border-color var(--dur-standard) var(--ease-standard),
+			box-shadow var(--dur-standard) var(--ease-standard),
+			background-color var(--dur-micro) var(--ease-soft),
+			color var(--dur-micro) var(--ease-soft);
+	}
 	.card-aura:hover,
 	.card-aura:focus-within {
 		border-color: rgb(0 160 232 / 0.45);
@@ -233,7 +264,7 @@
 
 /* Sticky header picks up a soft shadow once the page is scrolled */
 .site-header {
-	transition: box-shadow 0.3s ease;
+	transition: box-shadow var(--dur-standard) var(--ease-standard);
 }
 html.scrolled .site-header {
 	box-shadow: 0 10px 30px -18px rgb(10 30 70 / 0.28);
@@ -283,4 +314,60 @@ main > section:not(.bg-navy) {
 
 main > section.bg-gradient-to-b {
 	background-image: none;
+}
+
+/* ------------------------------------------------------------------
+   Motion layer — progressive enhancement.
+   The static, fully-visible DOM is shipped; the hidden-then-reveal state
+   below only exists when BOTH JavaScript is available (html.js) and motion
+   is permitted (no-preference). If JS fails or reduced motion is on, every
+   element stays visible with zero animation.
+
+   Reveal uses `transition` (compositor-friendly opacity + transform only
+   for the rise), with the card hover properties (translate / border-color /
+   box-shadow / …) merged in so a revealed card keeps its snappy hover.
+   ------------------------------------------------------------------ */
+@keyframes hero-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.js [data-reveal] {
+		opacity: 0;
+		transform: translateY(16px);
+		transition:
+			opacity var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0ms),
+			transform var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0ms),
+			translate var(--dur-standard) var(--ease-standard),
+			scale var(--dur-standard) var(--ease-standard),
+			rotate var(--dur-standard) var(--ease-standard),
+			border-color var(--dur-standard) var(--ease-standard),
+			box-shadow var(--dur-standard) var(--ease-standard),
+			background-color var(--dur-micro) var(--ease-soft),
+			color var(--dur-micro) var(--ease-soft);
+	}
+	.js [data-reveal].is-revealed {
+		opacity: 1;
+		transform: none;
+	}
+
+	.hero-in {
+		animation: hero-in var(--dur-hero) var(--ease-out) both;
+	}
+}
+
+/* Desktop nav dropdown: rises 4px into place on a soft settle. Visibility
+   stays instant (discretely toggled by group-hover / group-focus-within) so
+   keyboard focus and pointer both reveal it without a hide delay. */
+.nav-dropdown {
+	transition:
+		opacity var(--dur-standard) var(--ease-out),
+		translate var(--dur-standard) var(--ease-out);
 }

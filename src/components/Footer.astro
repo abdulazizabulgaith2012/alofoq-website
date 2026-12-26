@@ -17,7 +17,7 @@ const quickLinks = NAV.filter((item) => item.href);
 <footer class="footer-depth bg-navy text-slate-300">
 	<div class="h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" aria-hidden="true"></div>
 	<div class="shell grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-		<div class="lg:col-span-4">
+		<div data-reveal class="lg:col-span-4">
 			<div class="inline-block rounded-xl bg-white p-3">
 				<img
 					src={info.isArabic ? '/assets/branding/logo-arabic.png' : '/assets/branding/logo-english.png'}
@@ -38,7 +38,7 @@ const quickLinks = NAV.filter((item) => item.href);
 			</p>
 		</div>
 
-		<nav class="lg:col-span-2" aria-label={pick(UI.quickLinks, info.locale)}>
+		<nav data-reveal style="--reveal-delay: 60ms" class="lg:col-span-2" aria-label={pick(UI.quickLinks, info.locale)}>
 			<h2 class="text-sm font-semibold tracking-wide text-white uppercase">{pick(UI.quickLinks, info.locale)}</h2>
 			<ul class="mt-4 space-y-2.5 text-sm">
 				<li><a href={localize(info, '/')} class="text-slate-300 hover:text-white">{pick(UI.home, info.locale)}</a></li>
@@ -54,7 +54,7 @@ const quickLinks = NAV.filter((item) => item.href);
 			</ul>
 		</nav>
 
-		<nav class="lg:col-span-3" aria-label={pick(UI.ourSolutions, info.locale)}>
+		<nav data-reveal style="--reveal-delay: 120ms" class="lg:col-span-3" aria-label={pick(UI.ourSolutions, info.locale)}>
 			<h2 class="text-sm font-semibold tracking-wide text-white uppercase">{pick(UI.ourSolutions, info.locale)}</h2>
 			<ul class="mt-4 space-y-2.5 text-sm">
 				{
@@ -72,7 +72,7 @@ const quickLinks = NAV.filter((item) => item.href);
 			</ul>
 		</nav>
 
-		<div class="lg:col-span-3">
+		<div data-reveal style="--reveal-delay: 180ms" class="lg:col-span-3">
 			<h2 class="text-sm font-semibold tracking-wide text-white uppercase">{pick(UI.getInTouch, info.locale)}</h2>
 			<ul class="mt-4 space-y-3 text-sm text-slate-300">
 				<li class="flex items-start gap-3">

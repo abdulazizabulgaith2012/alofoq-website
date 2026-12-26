@@ -42,10 +42,12 @@ const evoa = SOLUTIONS.find((s) => s.slug === 'meeraapps-evoa-voice-operations')
 		</div>
 		<div class="grid gap-5 self-start">
 			{
-				[mitel, evoa, conferencing].map((solution) => (
+				[mitel, evoa, conferencing].map((solution, i) => (
 					<a
 						href={localize(info, `/solutions/${solution.slug}`)}
-						class="card card-aura group flex items-start gap-4 p-6 transition-all hover:-translate-y-0.5"
+						data-reveal
+						style={`--reveal-delay: ${Math.min(i * 70, 420)}ms`}
+						class="card card-aura group flex items-start gap-4 p-6 hover:-translate-y-0.5"
 					>
 						<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
 							<Icon name={solution.icon} size={22} />

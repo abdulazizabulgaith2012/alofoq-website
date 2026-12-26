@@ -29,13 +29,13 @@ const others = SOLUTIONS.filter((s) => s.slug !== solution.slug).slice(0, 3);
 
 <section class="section">
 	<div class="shell">
-		<p class="max-w-3xl text-base leading-relaxed text-body sm:text-lg">
+		<p data-reveal class="max-w-3xl text-base leading-relaxed text-body sm:text-lg">
 			{pick(solution.intro, info.locale)}
 		</p>
 
 		{
 			solution.note && (
-				<div class="mt-8 flex max-w-3xl gap-3 rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm leading-relaxed text-amber-900">
+				<div data-reveal class="mt-8 flex max-w-3xl gap-3 rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm leading-relaxed text-amber-900">
 					<Icon name="shield" size={20} class="mt-0.5 shrink-0" />
 					<p>{pick(solution.note, info.locale)}</p>
 				</div>
@@ -49,8 +49,12 @@ const others = SOLUTIONS.filter((s) => s.slug !== solution.slug).slice(0, 3);
 		<SectionHeading title={pick({ en: 'What the offering covers', ar: 'ما يغطيه العرض' }, info.locale)} />
 		<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 			{
-				solution.items.map((item) => (
-					<div class="card p-6">
+				solution.items.map((item, i) => (
+					<div
+						data-reveal
+						style={`--reveal-delay: ${Math.min(i * 70, 420)}ms`}
+						class="card p-6"
+					>
 						<span class="flex size-9 items-center justify-center rounded-lg bg-primary-soft text-primary">
 							<Icon name="check" size={18} strokeWidth={2.25} />
 						</span>

@@ -14,7 +14,7 @@ const { info, title, subtitle, crumbs = [] } = Astro.props;
 	<div class="shell relative py-16 md:py-24">
 		{
 			crumbs.length > 0 && (
-				<nav aria-label="Breadcrumb" class="mb-6">
+				<nav aria-label="Breadcrumb" class="hero-in mb-6" style="animation-delay:0ms">
 					<ol class="flex flex-wrap items-center gap-1.5 text-sm text-slate-400">
 						{crumbs.map((crumb, i) => (
 							<li class="flex items-center gap-1.5">
@@ -34,10 +34,10 @@ const { info, title, subtitle, crumbs = [] } = Astro.props;
 				</nav>
 			)
 		}
-		<span class="block h-1 w-14 rounded-full bg-gradient-to-r from-accent to-primary" aria-hidden="true"></span>
-		<h1 class="mt-5 max-w-3xl text-4xl font-display font-extrabold tracking-tight text-white sm:text-5xl">
+		<span class="hero-in block h-1 w-14 rounded-full bg-gradient-to-r from-accent to-primary" style="animation-delay:70ms" aria-hidden="true"></span>
+		<h1 class="hero-in mt-5 max-w-3xl text-4xl font-display font-extrabold tracking-tight text-white sm:text-5xl" style="animation-delay:140ms">
 			{title}
 		</h1>
-		{subtitle && <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">{subtitle}</p>}
+		{subtitle && <p class="hero-in mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg" style="animation-delay:200ms">{subtitle}</p>}
 	</div>
 </section>

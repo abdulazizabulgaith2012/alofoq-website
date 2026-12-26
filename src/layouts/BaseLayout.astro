@@ -55,6 +55,7 @@ const jsonLd = {
 <!doctype html>
 <html lang={info.locale} dir={info.dir}>
 	<head>
+		<script is:inline>document.documentElement.classList.add('js');</script>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
@@ -98,6 +99,9 @@ const jsonLd = {
 			<slot />
 		</main>
 		<Footer info={info} />
+		<script>
+			import '../scripts/motion.ts';
+		</script>
 		<script>
 			// Scroll state for the light-blue backdrop, plus scroll-depth intensity:
 			// --wash-deep ramps 0 → 0.85 as the reader travels down the page.
