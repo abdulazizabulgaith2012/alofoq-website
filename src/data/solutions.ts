@@ -232,46 +232,6 @@ export const SOLUTIONS: SolutionCategory[] = [
 			ar: 'يظل هاتف الغرفة بجوار السرير ومكتبه الجهاز الأكثر استخدامًا من النزيل. وتحافظ الهواتف المصممة للقطاع الفندقي على هذه التجربة موثوقة ومألوفة وسهلة التشغيل.' },
 	},
 	{
-		slug: 'wireless-microwave-networks',
-		icon: 'antenna',
-		title: { en: 'Wireless & Microwave Networks', ar: 'الشبكات اللاسلكية والموجات الدقيقة' },
-		tagline: {
-			en: 'Documented experience with microwave transmission systems.',
-			ar: 'خبرة موثقة في أنظمة الإرسال بالموجات الدقيقة.',
-		},
-		intro: {
-			en: 'ALOFOQ’s documented portfolio includes microwave transmission references. Current availability and support for any specific system is confirmed case by case — contact us about your network requirements.',
-			ar: 'تتضمن الحلول الموثقة لدى الأفق مراجع لأنظمة الإرسال بالموجات الدقيقة. وتُأكد حالة التوفر والدعم لكل نظام على حدة — تواصل معنا بشأن متطلبات شبكتك.',
-		},
-		note: {
-			en: 'The systems below are historical references taken from the company profile. They are not presented as currently available products.',
-			ar: 'الأنظمة المذكورة أدناه مراجع تاريخية من ملف الشركة، ولا تُقدَّم على أنها منتجات متاحة حالياً.',
-		},
-		items: [
-			{
-				name: { en: 'Mini Link E', ar: 'Mini Link E' },
-				description: {
-					en: 'Microwave transmission reference documented in the ALOFOQ company profile.',
-					ar: 'مرجع إرسال بالموجات الدقيقة ورد في ملف شركة الأفق.',
-				},
-			},
-			{
-				name: { en: 'Mini Link Traffic Node', ar: 'Mini Link Traffic Node' },
-				description: {
-					en: 'Microwave transmission reference documented in the ALOFOQ company profile.',
-					ar: 'مرجع إرسال بالموجات الدقيقة ورد في ملف شركة الأفق.',
-				},
-			},
-			{
-				name: { en: 'Marconi Long Haul', ar: 'Marconi Long Haul' },
-				description: {
-					en: 'Microwave long-haul transmission reference documented in the ALOFOQ company profile.',
-					ar: 'مرجع إرسال بعيد المدى بالموجات الدقيقة ورد في ملف شركة الأفق.',
-				},
-			},
-		],
-	},
-	{
 		slug: 'video-conferencing',
 		icon: 'video',
 		title: { en: 'Video Conferencing Systems', ar: 'أنظمة مؤتمرات الفيديو' },

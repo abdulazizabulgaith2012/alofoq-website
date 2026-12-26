@@ -49,12 +49,12 @@ export const NAV: NavItem[] = [
 				href: '/solutions/tiger-tms-hospitality-software',
 			},
 			{
-				label: { en: 'TeleMatrix Hospitality Telephones', ar: 'هواتف TeleMatrix للضيافة' },
-				href: '/solutions/telematrix-hospitality-telephones',
+				label: { en: 'MeeraApps EVOA Voice Operations', ar: 'منصة MeeraApps EVOA لعمليات الصوت' },
+				href: '/solutions/meeraapps-evoa-voice-operations',
 			},
 			{
-				label: { en: 'Wireless & Microwave Networks', ar: 'الشبكات اللاسلكية والموجات الدقيقة' },
-				href: '/solutions/wireless-microwave-networks',
+				label: { en: 'TeleMatrix Hospitality Telephones', ar: 'هواتف TeleMatrix للضيافة' },
+				href: '/solutions/telematrix-hospitality-telephones',
 			},
 			{
 				label: { en: 'Video Conferencing Systems', ar: 'أنظمة مؤتمرات الفيديو' },
