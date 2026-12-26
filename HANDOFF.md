@@ -67,6 +67,7 @@ public/assets/       images/{products,clients,branding}, certifications
 
 | Date | Change |
 |---|---|
+| 2026-12-26 | **Full-site QA sweep + polish**: visually verified all page templates (solutions index/detail, services, customers, contact, industries, 404 — EN + AR); carousel image padding tightened so products fill their cards; 404 page upgraded (search glyph replaces placeholder dot, extrabold display heading) |
 | 2026-12-26 | **Royal-depth visual refresh** (pre-redesign state tagged `pre-redesign-2026-12-26` + zip backup on Desktop): navy band system (`.band-page` / `.band-cta` / `.band-dots`), layered radial-glow hero wash, gradient number badges + CTA tile in LifecycleStrip (now 8 cells, no grid hole), navy PageHero + CTA band with dot texture, glow-shadow primary buttons, stronger secondary/ghost button borders, pill hero kicker, Inter-extrabold display headings site-wide, footer text contrast lifted, header scroll shadow, hero headline retuned to 3.7rem, credential chip offset; fixed invisible mobile hamburger in dark-scheme (`dark:hidden` removed) |
 | 2026-12-20 | Logo sizes bumped (EN 54/66px, AR 72/88px); header bar raised to `h-20`/`lg:h-24` |
 | 2026-12-20 | Top-nav links bold (`font-bold`); nav label synced to "TigerTMS" |
