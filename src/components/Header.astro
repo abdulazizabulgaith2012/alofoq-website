@@ -93,13 +93,13 @@ const logoAlt = pick({ en: 'ALOFOQ CCTS — home', ar: 'شركة الأفق لل
 		<div class="flex items-center gap-2 sm:gap-3">
 			<a
 				href={`tel:${CONTACT.phoneMobile}`}
-				class="hidden items-center gap-2 whitespace-nowrap rounded-md px-2 py-1.5 text-sm font-semibold text-ink hover:text-primary xl:flex"
+				class="hidden items-center gap-2 whitespace-nowrap rounded-md px-2 py-1.5 text-sm font-semibold text-ink hover:text-primary md:flex"
 			>
 				<Icon name="phone" size={16} class="text-primary" />
 				<span dir="ltr">{CONTACT.phoneMobileDisplay}</span>
 			</a>
 
-			<a href={localize(info, '/contact')} class="btn-primary hidden whitespace-nowrap !px-4 !py-2.5 md:inline-flex">
+			<a href={localize(info, '/contact')} class="btn-primary hidden whitespace-nowrap !px-4 !py-2.5 sm:inline-flex">
 				{pick(UI.requestConsultation, info.locale)}
 			</a>
 

@@ -14,9 +14,9 @@
 */
 @theme {
 	--font-sans:
-		'Calibri', 'Inter Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+		'Inter Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-	/* Display face for headings: Inter Variable carries weights beyond Calibri's 700 cap. */
+	/* Display face for headings: Inter Variable carries the full weight range. */
 	--font-display: 'Inter Variable', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
 	/* Fluid type scale: every size bumped by 20% (site-wide +20%).

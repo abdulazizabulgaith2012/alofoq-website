@@ -12,11 +12,35 @@
 	const submitBtn = form.querySelector('[data-submit]');
 	const configured = form.dataset.configured === 'true';
 
+	// Ensure every error paragraph has an id so controls can reference it via aria-describedby.
+	form.querySelectorAll('[data-error-for]').forEach((errorEl) => {
+		if (!errorEl.id) errorEl.id = `cf-err-${errorEl.dataset.errorFor}`;
+	});
+
+	// Controls currently failing validation, in DOM order.
+	const invalidFields = [];
+
 	const setError = (fieldId, message) => {
 		const errorEl = form.querySelector(`[data-error-for="${fieldId}"]`);
-		if (errorEl) {
-			errorEl.textContent = message || '';
-			errorEl.hidden = !message;
+		if (!errorEl) return;
+		const field = form.elements.namedItem(fieldId);
+		if (message) {
+			errorEl.textContent = message;
+			errorEl.hidden = false;
+			if (field) {
+				field.setAttribute('aria-invalid', 'true');
+				field.setAttribute('aria-describedby', errorEl.id);
+				if (!invalidFields.includes(field)) invalidFields.push(field);
+			}
+		} else {
+			errorEl.textContent = '';
+			errorEl.hidden = true;
+			if (field) {
+				field.removeAttribute('aria-invalid');
+				field.removeAttribute('aria-describedby');
+				const at = invalidFields.indexOf(field);
+				if (at !== -1) invalidFields.splice(at, 1);
+			}
 		}
 	};
 
@@ -51,7 +75,11 @@
 
 	form.addEventListener('submit', async (event) => {
 		event.preventDefault();
-		if (!validate()) return;
+		if (!validate()) {
+			const firstInvalid = Array.from(form.elements).find((el) => invalidFields.includes(el));
+			if (firstInvalid) firstInvalid.focus();
+			return;
+		}
 
 		if (!configured) {
 			statusEl.textContent = MESSAGES.notConfigured;

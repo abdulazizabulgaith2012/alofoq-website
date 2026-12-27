@@ -49,17 +49,17 @@ const { info, slides, label = { en: 'Product photos', ar: 'صور المنتج' 
 						type="button"
 						data-prev
 						aria-label={pick({ en: 'Previous photo', ar: 'الصورة السابقة' }, info.locale)}
-						class="absolute left-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/90 text-ink shadow-sm backdrop-blur-sm transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
+						class="absolute start-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/90 text-ink shadow-sm backdrop-blur-sm transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
 					>
-						<Icon name="chevron-left" size={20} strokeWidth={2} />
+						<Icon name="chevron-left" size={20} strokeWidth={2} class="rtl:-scale-x-100" />
 					</button>
 					<button
 						type="button"
 						data-next
 						aria-label={pick({ en: 'Next photo', ar: 'الصورة التالية' }, info.locale)}
-						class="absolute right-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/90 text-ink shadow-sm backdrop-blur-sm transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
+						class="absolute end-3 top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white/90 text-ink shadow-sm backdrop-blur-sm transition-colors hover:border-primary/40 hover:bg-primary-soft hover:text-primary"
 					>
-						<Icon name="chevron-right" size={20} strokeWidth={2} />
+						<Icon name="chevron-right" size={20} strokeWidth={2} class="rtl:-scale-x-100" />
 					</button>
 					<div class="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-2.5">
 						{slides.map((_, i) => (
@@ -124,8 +124,11 @@ const { info, slides, label = { en: 'Product photos', ar: 'صور المنتج' 
 		carousel.querySelector('[data-next]')?.addEventListener('click', () => render(index + 1));
 		dots.forEach((dot, i) => dot.addEventListener('click', () => render(i)));
 		carousel.addEventListener('keydown', (event) => {
-			if (event.key === 'ArrowRight') render(index + 1);
-			if (event.key === 'ArrowLeft') render(index - 1);
+			const rtl = document.documentElement.dir === 'rtl';
+			const nextKey = rtl ? 'ArrowLeft' : 'ArrowRight';
+			const prevKey = rtl ? 'ArrowRight' : 'ArrowLeft';
+			if (event.key === nextKey) render(index + 1);
+			if (event.key === prevKey) render(index - 1);
 		});
 
 		render(0);
