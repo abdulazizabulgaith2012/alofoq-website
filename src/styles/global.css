@@ -49,9 +49,18 @@
 	--radius-card: 0.75rem;
 	--radius-btn: 0.5rem;
 
+	/* 3D card depth — layered contact/near/mid/far shadows (deepened 2026-12-27).
+	   Far/mid layers use a near-black navy tint so elevation still reads on the
+	   dark navy bands, where the brand-navy tint would be invisible. */
 	--shadow-card:
-		0 2px 6px -1px rgb(10 30 70 / 0.08), 0 12px 28px -12px rgb(10 30 70 / 0.18);
-	--shadow-lift: 0 2px 4px rgb(10 30 70 / 0.06), 0 16px 40px -16px rgb(10 30 70 / 0.22);
+		0 1px 2px rgb(10 30 70 / 0.12),
+		0 4px 8px -2px rgb(10 30 70 / 0.12),
+		0 12px 24px -6px rgb(6 18 44 / 0.22),
+		0 32px 56px -20px rgb(4 12 32 / 0.38);
+	--shadow-lift:
+		0 2px 6px rgb(10 30 70 / 0.08),
+		0 12px 24px -8px rgb(6 18 44 / 0.18),
+		0 32px 64px -24px rgb(4 12 32 / 0.4);
 	/* Royal-blue glow used by primary actions and dark-band accents */
 	--shadow-glow: 0 10px 24px -10px rgb(0 114 206 / 0.55);
 	--shadow-glow-lg: 0 16px 38px -12px rgb(0 114 206 / 0.6);
@@ -187,9 +196,9 @@
 	.card-aura:focus-within {
 		border-color: rgb(0 160 232 / 0.45);
 		box-shadow:
-			0 0 0 1px rgb(0 160 232 / 0.16),
-			0 8px 28px -8px rgb(0 160 232 / 0.38),
-			0 16px 48px -16px rgb(0 114 206 / 0.28);
+			0 0 0 1px rgb(0 160 232 / 0.2),
+			0 12px 32px -8px rgb(0 160 232 / 0.45),
+			0 28px 64px -20px rgb(0 114 206 / 0.38);
 	}
 
 	/* Kicker: small brand label used sparingly */
