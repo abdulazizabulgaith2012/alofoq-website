@@ -105,6 +105,7 @@ public/assets/       images/{products,clients,branding}, certifications
 
 ## 7. Known open items / suggestions
 
+- **Contact-form backend intentionally deferred** (client decision, 2026-12-27): the form shows its honest "not configured" warning above the submit button, with phone/email fallbacks beside it. Client will revisit after choosing a hosting/form provider. Code is already wired for Web3Forms — setting `PUBLIC_WEB3FORMS_ACCESS_KEY` in `.env` at build time is the only step needed then; do not "fix" the warning in the meantime.
 - **Deploy-size cleanup option**: original raster images (~1.4 MB) still ship in `dist/` alongside the WebP versions (originals kept as source). They remain in git history, so deleting them from `public/assets/images/{products,clients}/` post-launch would shrink the deploy artifact ~40% with no repo loss — decide after go-live.
 - Two client SVG logos are path-heavy (`doubletree.svg` 94 KB, `anjum-hotel.svg` 41 KB); a designer-simplified redraw would cut ~130 KB from the homepage.
 - **Imagery licensing**: Mitel & TeleMatrix product photos were sourced from reseller sites. ALOFOQ is a Mitel Golden Partner — swapping in official partner-portal renders would remove any rights question.
