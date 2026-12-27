@@ -35,7 +35,7 @@ export const HOSPITALITY = {
 				en: 'Guest voice mail and scheduled wake-up calls, operated through the hotel’s telephone system.',
 				ar: 'البريد الصوتي للنزيل وتنبيهات الاستيقاظ المجدولة، تعمل عبر نظام هاتف الفندق.',
 			} satisfies L,
-			solution: { en: 'TiGER TMS innLine', ar: 'TiGER TMS innLine' } satisfies L,
+			solution: { en: 'TigerTMS innLine', ar: 'TigerTMS innLine' } satisfies L,
 		},
 		{
 			step: { en: 'Billing & checkout', ar: 'الفوترة والمغادرة' } satisfies L,
@@ -43,7 +43,7 @@ export const HOSPITALITY = {
 				en: 'Call charges recorded from guest rooms and distributed accurately into the hotel billing process.',
 				ar: 'تسجيل رسوم المكالمات الصادرة من غرف النزلاء وتوزيعها بدقة في عملية فوترة الفندق.',
 			} satisfies L,
-			solution: { en: 'TiGER TMS iCharge', ar: 'TiGER TMS iCharge' } satisfies L,
+			solution: { en: 'TigerTMS iCharge', ar: 'TigerTMS iCharge' } satisfies L,
 		},
 	] as { step: L; body: L; solution: L }[],
 	productsTitle: { en: 'Products for the hospitality environment', ar: 'منتجات لبيئة الضيافة' } satisfies L,
