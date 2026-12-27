@@ -194,11 +194,11 @@
 	}
 	.card-aura:hover,
 	.card-aura:focus-within {
-		border-color: rgb(0 160 232 / 0.45);
+		border-color: rgb(0 160 232 / 0.54);
 		box-shadow:
-			0 0 0 1px rgb(0 160 232 / 0.2),
-			0 12px 32px -8px rgb(0 160 232 / 0.45),
-			0 28px 64px -20px rgb(0 114 206 / 0.38);
+			0 0 0 1px rgb(0 160 232 / 0.24),
+			0 14px 38px -8px rgb(0 160 232 / 0.54),
+			0 32px 72px -20px rgb(0 114 206 / 0.46);
 	}
 
 	/* Kicker: small brand label used sparingly */
