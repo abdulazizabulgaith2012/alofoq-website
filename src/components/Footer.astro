@@ -11,7 +11,10 @@ interface Props {
 const { info } = Astro.props;
 const year = new Date().getFullYear();
 
-const quickLinks = NAV.filter((item) => item.href);
+// Top-level pages AND pure dropdown groups (no href of their own, e.g. Industries)
+// — the latter render as a label + indented child links. Items with an href
+// (Solutions) render just the page link; their children live in "Our Solutions".
+const quickLinks = NAV.filter((item) => item.href || item.children);
 ---
 
 <footer class="footer-depth bg-navy text-slate-300">
@@ -41,13 +44,26 @@ const quickLinks = NAV.filter((item) => item.href);
 			<ul class="mt-4 space-y-1 text-sm">
 				<li><a href={localize(info, '/')} class="inline-block py-1 text-slate-300 hover:text-white">{pick(UI.home, info.locale)}</a></li>
 				{
-					quickLinks.map((item) => (
-						<li>
-							<a href={localize(info, item.href ?? '/')} class="inline-block py-1 text-slate-300 hover:text-white">
-								{pick(item.label, info.locale)}
-							</a>
-						</li>
-					))
+					quickLinks.map((item) =>
+						item.href ? (
+							<li>
+								<a href={localize(info, item.href)} class="inline-block py-1 text-slate-300 hover:text-white">
+									{pick(item.label, info.locale)}
+								</a>
+							</li>
+						) : (
+							<li>
+								<span class="block pt-2 text-xs font-semibold tracking-wide text-slate-400 uppercase">
+									{pick(item.label, info.locale)}
+								</span>
+								{item.children?.map((child) => (
+									<a href={localize(info, child.href)} class="block py-1 ps-3 text-slate-300 hover:text-white">
+										{pick(child.label, info.locale)}
+									</a>
+								))}
+							</li>
+						)
+					)
 				}
 			</ul>
 		</nav>
