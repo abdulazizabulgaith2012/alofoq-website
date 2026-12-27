@@ -4,8 +4,10 @@ import type { L } from '@/lib/locale';
 export const SITE = {
 	name: 'ALOFOQ CCTS',
 	established: 1990,
-	/** TODO: replace with the production domain when known (single source for canonical/OG/sitemap). */
-	url: 'https://www.alofoqccts.com',
+	/** Canonical origin (single source for canonical/OG/JSON-LD). Currently the live
+	 *  Vercel test deployment; switch to 'https://www.alofoqccts.com' together with
+	 *  `site` in astro.config.mjs once the custom domain is purchased and pointed here. */
+	url: 'https://alofoq-website1.vercel.app',
 	defaultLocale: 'en' as const,
 	tagline: {
 		en: 'Telecommunications and communications solutions since 1990',

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.alofoqccts.com/sitemap-index.xml
+Sitemap: https://alofoq-website1.vercel.app/sitemap-index.xml

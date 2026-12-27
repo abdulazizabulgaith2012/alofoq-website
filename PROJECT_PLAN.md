@@ -14,7 +14,7 @@ decided and why.
 | Logo | Official transparent PNGs from `Downloads\ALOFOQ logo` (4 variants) |
 | Contacts | Waseem only: waseem@alofoqccts.com / +966 50 926 2394 / +966 12 683 6126 |
 | Credential | Mitel Golden Partnership letter scan published (About page + hero badge) |
-| Domain | Placeholder `https://www.alofoqccts.com` (one-line swap in `astro.config.mjs` + `src/data/site.ts`) |
+| Domain | Canonical origin: `https://alofoq-website1.vercel.app` (test deployment). Custom domain `alofoqccts.com` planned for later — swap `astro.config.mjs` + `src/data/site.ts` + `public/robots.txt` when purchased |
 
 ## Phase outcomes
 
