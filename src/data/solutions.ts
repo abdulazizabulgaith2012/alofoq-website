@@ -131,7 +131,7 @@ export const SOLUTIONS: SolutionCategory[] = [
 				name: { en: 'innLine Voice Mail & Guest Wake-up', ar: 'خدمات innLine للبريد الصوتي والاستيقاظ' },
 				description: {
 					en: 'Feature-rich voice messaging and guest wake-up calls — now extended by AskTiger’s AI voice for automated, multilingual service.',
-					ar: 'خدمات البريد الصوتي وتنبيهات الاستيقاظ النزلاء — توسعتها الآن صوت AskTiger الذكي لخدمة آلية متعددة اللغات.',
+					ar: 'خدمات البريد الصوتي وتنبيهات استيقاظ النزلاء — ويعززها الآن صوت AskTiger الذكي لخدمة آلية متعددة اللغات.',
 				},
 			},
 			{
@@ -171,7 +171,7 @@ export const SOLUTIONS: SolutionCategory[] = [
 				name: { en: 'Real-Time Wallboards (Mitel CX)', ar: 'لوحات المراقبة اللحظية (Mitel CX)' },
 				description: {
 					en: 'Live supervisor dashboards streamed from Mitel CX over SignalR — calls waiting in queue, per-agent presence, and a full-screen TV kiosk mode for the operations centre. True push, not polling.',
-					ar: 'لوحات إشراف لحظية تُبث من Mitel CX عبر SignalR — المكالمات المنتظرة في الطوابير، وحالة كل وكيل، ووضع شاشة تلفزيونية كاملة لمركز التشغيل. دفع لحقيقي، وليس تحديثًا دوريًا.',
+					ar: 'لوحات إشراف لحظية تُبث من Mitel CX عبر SignalR — المكالمات المنتظرة في الطوابير، وحالة كل وكيل، ووضع شاشة تلفزيونية كاملة لمركز التشغيل. بث فوري حقيقي، وليس تحديثًا دوريًا.',
 				},
 			},
 			{
@@ -185,7 +185,7 @@ export const SOLUTIONS: SolutionCategory[] = [
 				name: { en: 'EVOA Hospitality Portal', ar: 'بوابة الضيافة من EVOA' },
 				description: {
 					en: 'The guest’s own phone becomes the room phone: scan the QR code and one tap reaches the front desk, housekeeping, or room service. Runs on the property’s existing Mitel MiVoice Business and Border Gateway — no app, no handset rollout, no dial-plan change.',
-					ar: 'هاتف النزيل نفسه يصبح هاتف الغرفة: يمسح رمز QR بضغطة واحدة فيصل إلى المكتب الأمامي أو التدبير الفندري أو خدمة الغرف. ويعمل على نظامَي Mitel MiVoice Business وBorder Gateway الموجودَين في المنشأة — دون تطبيق، ودون استبدال الهواتف، ودون تعديل في خطة الترقيم.',
+					ar: 'هاتف النزيل نفسه يصبح هاتف الغرفة: يمسح رمز QR بضغطة واحدة فيصل إلى المكتب الأمامي أو التدبير الفندقي أو خدمة الغرف. ويعمل على نظامَي Mitel MiVoice Business وBorder Gateway الموجودَين في المنشأة — دون تطبيق، ودون استبدال الهواتف، ودون تعديل في خطة الترقيم.',
 				},
 			},
 			{
@@ -222,19 +222,34 @@ export const SOLUTIONS: SolutionCategory[] = [
 			en: 'TeleMatrix supplies hospitality analogue telephones and accessories. ALOFOQ provides them as part of guestroom communication packages, backed by our installation and after-sales service.',
 			ar: 'توفر TeleMatrix هواتف تناظرية وإكسسوارات مخصصة للقطاع الفندقي. وتقدمها الأفق ضمن حلول غرف النزلاء، مدعومة بخدمات التركيب وما بعد البيع لدينا.',
 		},
+		// Facts from the TeleMatrix 3300 Series page: telematrix.net/3300-series.html
 		items: [
 			{
-				name: { en: 'Hospitality Analogue Phones', ar: 'الهواتف التناظرية للضيافة' },
+				name: { en: '3300 Series Guestroom Phones', ar: 'هواتف غرف النزلاء من سلسلة 3300' },
 				description: {
-					en: 'Analogue guestroom telephones built for the everyday demands of hotel operations — simple, robust interfaces suited to guestrooms.',
-					ar: 'هواتف تناظرية لغرف النزلاء مصممة لتحمل الاستخدام اليومي في تشغيل الفنادق، بواجهات بسيطة ومتينة.',
+					en: 'Single and two-line desk phones with 5 or 10 one-touch keys for services such as the front desk and room service, a speakerphone, and a message light for one-touch voicemail. They sit on a desk or mount on the wall.',
+					ar: 'هواتف مكتبية بخط واحد أو خطين، مع 5 أو 10 أزرار سريعة لخدمات مثل مكتب الاستقبال وخدمة الغرف، ومكبر صوت، وضوء رسائل للوصول إلى البريد الصوتي بلمسة واحدة. توضع على المكتب أو تُثبَّت على الجدار.',
 				},
 			},
 			{
-				name: { en: 'Accessories', ar: 'الإكسسوارات' },
+				name: { en: '3300 Lobby Phones', ar: 'هواتف الردهة 3300' },
 				description: {
-					en: 'Accessories that complete a guestroom telephone installation.',
-					ar: 'إكسسوارات مكملة لتركيب هواتف غرف النزلاء.',
+					en: 'Courtesy phones without a keypad for lobbies and shared areas, on a desk or on the wall.',
+					ar: 'هواتف خدمة دون لوحة أرقام للردهات والمناطق المشتركة، على المكتب أو على الجدار.',
+				},
+			},
+			{
+				name: { en: '3300TRM Trimline Phones', ar: 'هواتف 3300TRM النحيفة' },
+				description: {
+					en: 'Slim matching phones for bathrooms and common areas, with the dial keys on the handset and a message waiting light.',
+					ar: 'هواتف نحيفة متناسقة لدورات المياه والمناطق المشتركة، بأزرار اتصال على السماعة وضوء تنبيه للرسائل.',
+				},
+			},
+			{
+				name: { en: 'Faceplates & Accessories', ar: 'واجهات الهواتف والإكسسوارات' },
+				description: {
+					en: 'The full-length faceplate can be customised for the property, with seven standard handset accent colours to choose from, plus the accessories that complete a guestroom installation.',
+					ar: 'يمكن تخصيص الواجهة الكاملة للهاتف بما يناسب المنشأة، مع سبعة ألوان قياسية للسماعة، إضافة إلى الإكسسوارات المكملة لتركيب هواتف غرف النزلاء.',
 				},
 			},
 		],

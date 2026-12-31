@@ -1,0 +1,322 @@
+---
+import { EVOA_DEMO as D } from '@/data/evoa';
+import { pick, type L, type LocaleInfo } from '@/lib/locale';
+
+/** Interactive EVOA alert: one button drives calm -> alert -> acknowledged on four surfaces. */
+interface Props {
+	info: LocaleInfo;
+}
+const { info } = Astro.props;
+const t = (v: L) => pick(v, info.locale);
+const steps = Object.fromEntries(
+	Object.entries(D.steps).map(([key, s]) => [key, { button: t(s.button), status: t(s.status) }])
+);
+---
+
+<div class="evoa" data-evoa data-state="calm" data-steps={JSON.stringify(steps)} role="group" aria-label={t(D.label)}>
+	<div class="controls">
+		<button type="button" class="btn">{t(D.steps.calm.button)}</button>
+		<p role="status">{t(D.steps.calm.status)}</p>
+	</div>
+
+	<div class="scene" aria-hidden="true">
+		<figure class="board" style="--d:0ms">
+			<div class="screen">
+				<dl>{D.board.map((x) => <div><dt>{t(x.label)}</dt><dd dir="ltr">{x.value}</dd></div>)}</dl>
+				<p class="layer alert"><b>{t(D.emergency)}</b><span>{t(D.place)}</span></p>
+				<p class="layer ack"><b>{t(D.acknowledged)}</b><span>{t(D.responder)}</span></p>
+			</div>
+			<figcaption>{t(D.surfaces.board)}</figcaption>
+		</figure>
+
+		<figure class="desktop" style="--d:260ms">
+			<div class="screen">
+				<h4>{t(D.records)}</h4>
+				<table dir="ltr">
+					<tbody>{D.calls.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}</tbody>
+				</table>
+				<p class="layer alert"><b>{t(D.emergency)}</b><span>{t(D.room)}</span></p>
+				<p class="layer ack"><b>{t(D.acknowledged)}</b><span>{t(D.responder)}</span></p>
+			</div>
+			<figcaption>{t(D.surfaces.desktop)}</figcaption>
+		</figure>
+
+		<figure class="handset" style="--d:130ms">
+			<!-- Overlay corners match the display in the 600x600 product photo. -->
+			<svg viewBox="20 84 542 440">
+				<image href="/assets/images/products/mitel/mitel-6940.webp" width="600" height="600"></image>
+				{
+					[
+						['alert', D.emergency, D.room],
+						['ack', D.acknowledged, D.room],
+					].map(([state, title, line]) => (
+						<g class={`glow ${state}`}>
+							<polygon points="209.5,153.5 462,161.5 500,296 239,303.5" />
+							<g transform="matrix(1 0 0.24 1 353 229)" text-anchor="middle">
+								<text class="big" y="-4">{t(title as L)}</text>
+								<text y="30">{t(line as L)}</text>
+							</g>
+						</g>
+					))
+				}
+			</svg>
+			<figcaption>{t(D.surfaces.phone)}</figcaption>
+		</figure>
+
+		<figure class="mail" style="--d:390ms">
+			<div class="screen">
+				<p><b>{t(D.mail)}</b><span>{t(D.mailCalm)}</span></p>
+				<p class="layer alert"><b>{t(D.emergency)}</b><span>{t(D.place)}</span></p>
+				<p class="layer ack"><b>{t(D.acknowledged)}</b><span>{t(D.responder)}</span></p>
+			</div>
+			<figcaption>{t(D.surfaces.mail)}</figcaption>
+		</figure>
+	</div>
+	<p class="note">{t(D.note)}</p>
+</div>
+
+<script>
+	const demo = document.querySelector<HTMLElement>('[data-evoa]');
+	if (demo) {
+		const button = demo.querySelector('button')!;
+		const status = demo.querySelector('[role="status"]')!;
+		const steps = JSON.parse(demo.dataset.steps!);
+		const next: Record<string, string> = { calm: 'alert', alert: 'ack', ack: 'calm' };
+		button.addEventListener('click', () => {
+			const state = next[demo.dataset.state!];
+			demo.dataset.state = state;
+			button.textContent = steps[state].button;
+			status.textContent = steps[state].status;
+		});
+	}
+</script>
+
+<style>
+	.evoa {
+		--alert: #c62f22;
+		padding: clamp(20px, 3vw, 44px);
+		background: var(--color-sky);
+		border-radius: var(--r);
+	}
+	.controls {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 24px;
+		margin-bottom: 28px;
+	}
+	.controls .btn {
+		min-width: 15.5rem;
+	}
+	.controls p {
+		flex: 1 1 14rem;
+		color: var(--color-ink);
+		line-height: 1.5;
+	}
+	:global(html:not(.js)) .controls {
+		display: none;
+	}
+	.scene {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: auto auto 1fr;
+		gap: 20px clamp(20px, 2.4vw, 36px);
+	}
+	.board {
+		grid-column: 1 / -1;
+	}
+	.handset {
+		grid-area: 2 / 2 / 4 / 3;
+	}
+	figcaption {
+		margin-top: 8px;
+	}
+	.screen {
+		position: relative;
+		overflow: hidden;
+		background: #fff;
+		border-radius: var(--r);
+		line-height: 1.4;
+	}
+	b {
+		display: block;
+		font-weight: 500;
+	}
+	span {
+		display: block;
+	}
+
+	.board .screen {
+		background: var(--color-navy);
+		color: #b9c9e2;
+	}
+	.board dl {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 16px;
+		padding: clamp(16px, 2vw, 28px);
+	}
+	.board dl > div {
+		display: flex;
+		flex-direction: column-reverse;
+		justify-content: flex-end;
+	}
+	.board dt {
+		font-size: 1rem;
+	}
+	.board dd {
+		color: #fff;
+		font-size: clamp(2rem, 3.4vw, 3.25rem);
+		font-weight: 500;
+		line-height: 1.2;
+		text-align: start;
+	}
+	:global([lang='ar']) .board dd {
+		text-align: right;
+	}
+	.board .layer b {
+		font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+	}
+	.board .layer {
+		font-size: clamp(1rem, 1.3vw, 1.25rem);
+	}
+
+	.desktop .screen {
+		padding: 16px 20px;
+	}
+	h4 {
+		color: var(--color-ink);
+		font-weight: 500;
+	}
+	table {
+		width: 100%;
+		margin-top: 6px;
+		font-size: 1rem;
+	}
+	td {
+		padding: 6px 0;
+		border-top: 1px solid var(--color-line);
+	}
+	td:last-child {
+		text-align: end;
+	}
+	.mail .screen {
+		padding: 14px 20px;
+	}
+	.mail p:first-child b {
+		color: var(--color-ink);
+	}
+
+	/* Alert and acknowledged layers cover the calm screen */
+	.layer {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding-inline: 20px;
+		color: #fff;
+		visibility: hidden;
+		clip-path: inset(0 0 100% 0);
+	}
+	.board .layer {
+		padding-inline: clamp(16px, 2vw, 28px);
+	}
+	.desktop .layer b {
+		font-size: 1.375rem;
+	}
+	.layer.alert {
+		background: var(--alert);
+	}
+	.layer.ack {
+		background: var(--color-primary);
+	}
+	[data-state='alert'] .layer.alert,
+	[data-state='ack'] .layer {
+		visibility: visible;
+		clip-path: inset(0);
+		transition: clip-path 0.45s var(--ease) var(--d);
+	}
+
+	/* Blend the whole drawing, not the image inside it: animating the svg would isolate the image and show its white background. */
+	.handset svg {
+		width: 100%;
+		mix-blend-mode: multiply;
+	}
+	.handset figcaption {
+		text-align: center;
+	}
+	.glow {
+		opacity: 0;
+	}
+	.glow.alert polygon {
+		fill: var(--alert);
+	}
+	.glow.ack polygon {
+		fill: var(--color-primary);
+	}
+	.glow text {
+		fill: #fff;
+		font-size: 21px;
+	}
+	.glow .big {
+		font-size: 30px;
+		font-weight: 500;
+	}
+	[data-state='alert'] .glow.alert,
+	[data-state='ack'] .glow {
+		opacity: 1;
+		transition: opacity 0.25s ease var(--d);
+	}
+	.note {
+		margin-top: 20px;
+		font-size: 0.9375rem;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		/* The phone rings for a moment when the alert lands. */
+		[data-state='alert'] .handset svg {
+			animation: ring 0.5s ease-in-out 0.25s 2;
+		}
+	}
+	@keyframes ring {
+		20%,
+		60% {
+			rotate: -1.6deg;
+		}
+		40%,
+		80% {
+			rotate: 1.6deg;
+		}
+	}
+	@media (max-width: 560px) {
+		.controls {
+			margin-bottom: 20px;
+		}
+		.controls .btn {
+			width: 100%;
+		}
+		.controls p {
+			min-height: 3em;
+		}
+		.scene {
+			grid-template-columns: 1fr;
+			grid-template-rows: none;
+			gap: 14px;
+		}
+		.handset {
+			grid-area: auto;
+			width: 74%;
+			margin-inline: auto;
+		}
+		.board dl {
+			gap: 10px;
+		}
+		.board dt {
+			font-size: 0.9375rem;
+		}
+		.desktop tr:last-child {
+			display: none;
+		}
+	}
+</style>

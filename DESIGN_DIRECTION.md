@@ -15,6 +15,7 @@ in the client's preferred light blue and white. Replaces the earlier navy/card/V
 ## Components
 
 `PageHero`, `Items` (text lists and link rows), `Process`, `HotelViewer`, `CustomerGrid` (logo wall),
+`FeatureCards` (solution features with small pictures, data in `feature-visuals.ts`), `EvoaDemo`,
 `CTABand`, `Header`, `Footer`. Homepage-only styles live in `HomeView.astro`.
 
 ## Imagery

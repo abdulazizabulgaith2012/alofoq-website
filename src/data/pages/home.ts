@@ -70,7 +70,7 @@ export const HOME = {
 			{ en: 'Voicemail & wake-up calls', ar: 'البريد الصوتي وتنبيهات الاستيقاظ' },
 		] as L[],
 		link: { en: 'Hospitality solutions', ar: 'حلول الضيافة' },
-		phone: { en: 'TeleMatrix 3500 guestroom phone', ar: 'هاتف TeleMatrix 3500 لغرف النزلاء' },
+		phone: { en: 'TeleMatrix 3300 Series guestroom phone', ar: 'هاتف TeleMatrix 3300 لغرف النزلاء' },
 	},
 	lifecycleTitle: { en: '*One team*, from engineering to commissioning', ar: '*فريق واحد*، من الهندسة إلى التشغيل' },
 	partner: {

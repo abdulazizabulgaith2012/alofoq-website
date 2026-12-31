@@ -4,6 +4,10 @@ import { pick, localize, type L, type LocaleInfo } from '@/lib/locale';
 import Icon from '@/components/Icon.astro';
 import PageHero from '@/components/PageHero.astro';
 import Items from '@/components/Items.astro';
+import FeatureCards from '@/components/FeatureCards.astro';
+import { FEATURE_VISUALS } from '@/data/feature-visuals';
+import EvoaDemo from '@/components/EvoaDemo.astro';
+import { EVOA_DEMO } from '@/data/evoa';
 import Accent from '@/components/Accent.astro';
 import CTABand from '@/components/CTABand.astro';
 
@@ -18,15 +22,16 @@ const others = SOLUTIONS.filter((s) => s.slug !== solution.slug).slice(0, 3);
 const products: Record<string, { file: string; alt: L }> = {
 	'mitel-enterprise-communications': { file: 'mitel/mitel-6940.webp', alt: { en: 'Mitel 6940 IP phone', ar: 'هاتف Mitel 6940' } },
 	'telematrix-hospitality-telephones': {
-		file: 'telematrix-3500.webp',
-		alt: { en: 'TeleMatrix 3500 guestroom phone', ar: 'هاتف TeleMatrix 3500 لغرف النزلاء' },
+		file: 'telematrix-3300mwd-black.webp',
+		alt: { en: 'TeleMatrix 3300 Series guestroom phone', ar: 'هاتف TeleMatrix 3300 لغرف النزلاء' },
 	},
 	'video-conferencing': {
-		file: 'mitel/mitel-6970-conference.webp',
+		file: 'mitel/mitel-6970.webp',
 		alt: { en: 'Mitel 6970 IP conference phone', ar: 'هاتف Mitel 6970 للمؤتمرات' },
 	},
 };
 const product = products[solution.slug];
+const visuals = FEATURE_VISUALS[solution.slug];
 ---
 
 <PageHero
@@ -42,9 +47,27 @@ const product = products[solution.slug];
 	{solution.note && <p class="note">{t(solution.note)}</p>}
 </section>
 
-<section class="wrap section split">
+{
+	solution.slug === 'meeraapps-evoa-voice-operations' && (
+		<section class="wrap section split">
+			<div>
+				<h2><Accent text={t(EVOA_DEMO.title)} /></h2>
+				<p class="demo-text">{t(EVOA_DEMO.body)}</p>
+			</div>
+			<EvoaDemo info={info} />
+		</section>
+	)
+}
+
+<section class:list={['wrap section', { split: !visuals }]}>
 	<h2><Accent text={t({ en: 'What the *offering* covers', ar: 'ما يغطيه *العرض*' })} /></h2>
-	<Items info={info} items={solution.items.map((item) => ({ title: item.name, text: item.description }))} />
+	{
+		visuals ? (
+			<FeatureCards info={info} items={solution.items} visuals={visuals} />
+		) : (
+			<Items info={info} items={solution.items.map((item) => ({ title: item.name, text: item.description }))} />
+		)
+	}
 </section>
 
 {
@@ -94,6 +117,10 @@ const product = products[solution.slug];
 	.note {
 		max-width: 48em;
 		margin-top: 28px;
+	}
+	.demo-text {
+		max-width: 32em;
+		margin-top: 22px;
 	}
 	.demo .btn {
 		margin: 28px 0 14px;

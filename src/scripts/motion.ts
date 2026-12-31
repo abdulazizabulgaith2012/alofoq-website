@@ -9,7 +9,7 @@ onScroll();
 if (!calm) {
 	// Only content still below the screen is hidden, so nothing visible ever blinks out.
 	const targets = document.querySelectorAll<HTMLElement>(
-		'main h2, main section:not(.hero, .page-hero) .lead, .prose p, .items li, .rows li, .logos li, .journey li, .points li, .stage, .copy, .pair figure, .room figure, .partner > img, .credential > a, .cta .phone, .cta .btn'
+		'main h2, main section:not(.hero, .page-hero) .lead, .prose p, .items li, .cards > li, .rows li, .logos li, .journey li, .points li, .stage, .evoa, .copy, .pair figure, .room figure, .partner > img, .credential > a, .cta .phone, .cta .btn'
 	);
 	const observer = new IntersectionObserver(
 		(entries) => {

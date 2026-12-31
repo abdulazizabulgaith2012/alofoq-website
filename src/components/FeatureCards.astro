@@ -1,0 +1,646 @@
+---
+import type { SolutionItem } from '@/data/solutions';
+import type { Visual } from '@/data/feature-visuals';
+import { pick, type L, type LocaleInfo } from '@/lib/locale';
+
+/** Solution features, each with a small picture of what it does. The first two are large, the rest sit three to a row (four items: two by two). */
+interface Props {
+	info: LocaleInfo;
+	items: SolutionItem[];
+	visuals: Visual[];
+}
+const { info, items, visuals } = Astro.props;
+const t = (v: L | string) => (typeof v === 'string' ? v : pick(v, info.locale));
+const k = (i: number) => `--k:${i}`;
+
+// Decorative QR-style pattern: three corner squares plus scattered cells. Not scannable.
+const N = 17;
+const corner = (x: number, y: number) => (x < 6 && y < 6) || (x > N - 7 && y < 6) || (x < 6 && y > N - 7);
+const qr = Array.from({ length: N * N }, (_, i) => [i % N, Math.floor(i / N)])
+	.filter(([x, y]) => !corner(x, y) && (x * 7 + y * 11 + x * y * 3) % 5 < 2)
+	.map(([x, y]) => `M${x} ${y}h1v1h-1z`)
+	.join('');
+const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37))));
+---
+
+<ul class:list={['cards', { even: items.length === 4 }]}>
+	{
+		items.map((item, index) => {
+			const v = visuals[index];
+			return (
+				<li>
+					<div class={`visual ${v.kind}`} aria-hidden="true">
+						{v.kind === 'rows' && (
+							<div class="sheet">
+								<b>{t(v.title)}</b>
+								{v.rows.map((row, i) => (
+									<p class:list={['pop', row.tone]} style={k(i)}>
+										{row.cells.map((cell) => (
+											<span>
+												<bdi>{t(cell)}</bdi>
+											</span>
+										))}
+									</p>
+								))}
+							</div>
+						)}
+						{v.kind === 'board' && (
+							<div class="sheet">
+								<div class="stats">
+									{v.stats.map((s, i) => (
+										<p class="pop" style={k(i)}>
+											<strong>{s.value}</strong>
+											{t(s.label)}
+										</p>
+									))}
+								</div>
+								{v.agents.map((a, i) => (
+									<p class:list={['agent pop', { free: a.free }]} style={k(i + 2)}>
+										<span>{t(a.name)}</span>
+										<span>{t(a.state)}</span>
+									</p>
+								))}
+							</div>
+						)}
+						{v.kind === 'alert' && (
+							<svg viewBox="20 84 542 440">
+								<image href="/assets/images/products/mitel/mitel-6940.webp" width="600" height="600" />
+								<g class="flash">
+									<polygon points="209.5,153.5 462,161.5 500,296 239,303.5" />
+									<g transform="matrix(1 0 0.24 1 353 229)" text-anchor="middle">
+										<text class="big" y="-4">
+											{t(v.title)}
+										</text>
+										<text y="30">{t(v.line)}</text>
+									</g>
+								</g>
+							</svg>
+						)}
+						{v.kind === 'mobile' && (
+							<>
+								<svg class="qr" viewBox="-1.5 -1.5 20 20">
+									<path d={qr} />
+									{[
+										[0, 0],
+										[12, 0],
+										[0, 12],
+									].map(([x, y]) => (
+										<path fill-rule="evenodd" d={`M${x} ${y}h5v5h-5zm1 1v3h3v-3zm1 1h1v1h-1z`} />
+									))}
+								</svg>
+								<div class="handset">
+									<b>{t(v.title)}</b>
+									{v.actions.map((a, i) => (
+										<span class="pop" style={k(i + 1)}>
+											{t(a)}
+										</span>
+									))}
+								</div>
+							</>
+						)}
+						{v.kind === 'chat' && (
+							<div class="talk">
+								{v.lines.map((line, i) => (
+									<p class:list={['pop', { mine: line.mine }]} style={k(i * 3)}>
+										{t(line.text)}
+									</p>
+								))}
+							</div>
+						)}
+						{v.kind === 'hub' && (
+							<div class="map">
+								<b>{t(v.centre)}</b>
+								<svg viewBox="0 0 100 100" preserveAspectRatio="none">
+									{v.nodes.map((_, i) => {
+										const y = ((i + 0.5) * 100) / v.nodes.length;
+										return <path d={`M0 50 C55 50 45 ${y} 100 ${y}`} vector-effect="non-scaling-stroke" />;
+									})}
+								</svg>
+								<div>
+									{v.nodes.map((node, i) => (
+										<span class="pop" style={k(i + 3)}>
+											{t(node)}
+										</span>
+									))}
+								</div>
+							</div>
+						)}
+						{v.kind === 'wave' && (
+							<div class="sheet">
+								<p>
+									<b>{t(v.title)}</b>
+									<span>{v.time}</span>
+								</p>
+								<div class="bars">
+									{bars.map((h, i) => (
+										<i style={`height:${h}%;${k(i)}`} />
+									))}
+								</div>
+							</div>
+						)}
+						{v.kind === 'wake' && (
+							<div class="sheet">
+								<strong>{v.time}</strong>
+								<p class="pop" style={k(2)}>
+									<b>{t(v.title)}</b>
+									{t(v.line)}
+								</p>
+							</div>
+						)}
+						{v.kind === 'photos' &&
+							v.photos.map((p, i) => (
+								<div class="photo">
+									<img class="pop" style={k(i * 2)} src={`/assets/images/products/${p.file}`} alt="" loading="lazy" />
+									{p.label && <span>{t(p.label)}</span>}
+								</div>
+							))}
+						{v.kind === 'video' && (
+							<div class="calls">
+								{v.places.map((place, i) => (
+									<div class="pop" style={k(i)}>
+										<svg viewBox="0 0 60 34">
+											<path d="M10 34v-3a7 7 0 0 1 14 0v3zM23 34v-5a7 7 0 0 1 14 0v5zM36 34v-3a7 7 0 0 1 14 0v3z" />
+											<circle cx="17" cy="18" r="4" />
+											<circle cx="30" cy="15" r="4.4" />
+											<circle cx="43" cy="18" r="4" />
+										</svg>
+										<span>{t(place)}</span>
+									</div>
+								))}
+							</div>
+						)}
+						{v.kind === 'steps' && (
+							<div class="sheet">
+								{v.steps.map((step, i) => (
+									<p class="pop" style={k(i * 2)}>
+										<svg viewBox="0 0 20 20">
+											<path d="M4 10.5l4 4 8-9" />
+										</svg>
+										{t(step)}
+									</p>
+								))}
+							</div>
+						)}
+					</div>
+					<h3>{t(item.name)}</h3>
+					<p class="text">{t(item.description)}</p>
+				</li>
+			);
+		})
+	}
+</ul>
+{visuals.some((v) => v.kind !== 'photos') && <p class="example">{t({ en: 'Pictures use example data.', ar: 'الصور التوضيحية ببيانات افتراضية.' })}</p>}
+
+<script>
+	// Pointing at a card plays its picture again.
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+		document.querySelectorAll('.cards > li').forEach((card) =>
+			card.addEventListener('pointerenter', (event) => {
+				if ((event as PointerEvent).pointerType !== 'mouse') return;
+				const running = card.querySelector('.visual')!.getAnimations({ subtree: true });
+				if (running.some((a) => a.playState === 'running')) return;
+				for (const animation of running) {
+					animation.currentTime = 300;
+					animation.play();
+				}
+			})
+		);
+</script>
+
+<style>
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(6, 1fr);
+		gap: clamp(44px, 4.4vw, 72px) clamp(20px, 2vw, 32px);
+		margin-top: clamp(36px, 4vw, 60px);
+	}
+	.cards > li {
+		grid-column: span 2;
+	}
+	.cards > li:nth-child(-n + 2),
+	.even > li {
+		grid-column: span 3;
+	}
+	h3 {
+		margin-top: 24px;
+		font-size: 1.375rem;
+		letter-spacing: 0;
+		line-height: 1.35;
+	}
+	.text {
+		max-width: 36em;
+		margin-top: 8px;
+	}
+	.example {
+		margin-top: 40px;
+		font-size: 0.9375rem;
+	}
+
+	.visual {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 24px;
+		height: 280px;
+		padding: 24px;
+		overflow: hidden;
+		background: var(--color-sky);
+		border-radius: var(--r);
+		font-size: 1rem;
+		line-height: 1.45;
+	}
+	li:nth-child(-n + 2) > .visual,
+	.even .visual {
+		height: clamp(300px, 27vw, 400px);
+		font-size: clamp(1rem, 1.3vw, 1.25rem);
+	}
+	b,
+	strong {
+		color: var(--color-ink);
+		font-weight: 500;
+	}
+	.sheet {
+		width: min(100%, 25em);
+		padding: 1.1em 1.3em;
+		background: #fff;
+		border-radius: var(--r);
+	}
+
+	/* Table */
+	.rows .sheet p {
+		display: flex;
+		justify-content: space-between;
+		gap: 1em;
+		padding: 0.6em 0;
+		border-top: 1px solid var(--color-line);
+	}
+	.rows .sheet b {
+		display: block;
+		padding-bottom: 0.6em;
+	}
+	.rows .sheet p:last-child {
+		padding-bottom: 0;
+	}
+	.rows span {
+		white-space: nowrap;
+	}
+	.rows span:first-child {
+		flex: 1;
+	}
+	.rows span:nth-child(3) {
+		min-width: 5.6em;
+	}
+	.rows span:last-child {
+		text-align: end;
+	}
+	.rows .good span:last-child {
+		color: var(--color-primary);
+	}
+	.rows .bad span {
+		color: #b23525;
+		font-weight: 500;
+	}
+
+	/* Wallboard */
+	.board .sheet {
+		background: var(--color-navy);
+		color: #b9c9e2;
+	}
+	.stats {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1em;
+		padding-bottom: 1em;
+	}
+	.stats strong {
+		display: block;
+		color: #fff;
+		font-size: 2.75em;
+		line-height: 1.15;
+	}
+	.agent {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.55em 0;
+		border-top: 1px solid #2b426f;
+		color: #fff;
+	}
+	.agent span:last-child {
+		color: #b9c9e2;
+	}
+	.agent.free span:last-child {
+		color: #5ab6f5;
+	}
+
+	/* Emergency on the phone */
+	.alert svg {
+		height: 100%;
+		max-width: 100%;
+		mix-blend-mode: multiply;
+	}
+	.alert polygon {
+		fill: #c62f22;
+	}
+	.alert text {
+		fill: #fff;
+		font-size: 21px;
+	}
+	.alert .big {
+		font-size: 30px;
+		font-weight: 500;
+	}
+
+	/* Guest phone */
+	.qr {
+		flex-shrink: 0;
+		width: 7em;
+		background: #fff;
+		border-radius: var(--r);
+		fill: var(--color-ink);
+	}
+	.handset {
+		display: grid;
+		align-content: start;
+		gap: 8px;
+		width: 11.5em;
+		min-height: 14em;
+		padding: 1.1em 0.8em;
+		background: #fff;
+		border: 5px solid var(--color-navy);
+		border-radius: 22px;
+		text-align: center;
+	}
+	.handset b {
+		padding-bottom: 4px;
+	}
+	.handset span {
+		padding: 0.55em 0.4em;
+		background: var(--color-primary);
+		border-radius: var(--r);
+		color: #fff;
+	}
+
+	/* Messages */
+	.talk {
+		display: grid;
+		gap: 12px;
+		width: min(100%, 25em);
+	}
+	.talk p {
+		justify-self: start;
+		max-width: 88%;
+		padding: 0.65em 1em;
+		background: #fff;
+		border-radius: 14px;
+		border-end-start-radius: 2px;
+		color: var(--color-ink);
+	}
+	.talk .mine {
+		justify-self: end;
+		background: var(--color-primary);
+		border-radius: 14px;
+		border-end-end-radius: 2px;
+		color: #fff;
+	}
+
+	/* Connections */
+	.map {
+		display: grid;
+		grid-template-columns: auto minmax(36px, 1fr) auto;
+		align-items: center;
+		width: min(100%, 27em);
+	}
+	.map b {
+		max-width: 8.5em;
+		padding: 0.8em 1em;
+		background: var(--color-primary);
+		border-radius: var(--r);
+		color: #fff;
+		text-align: center;
+	}
+	/* Zero height plus min-height: the lines take the labels' height instead of setting it. */
+	.map svg {
+		width: 100%;
+		height: 0;
+		min-height: 100%;
+	}
+	:global([dir='rtl']) .map svg {
+		scale: -1 1;
+	}
+	.map path {
+		fill: none;
+		stroke: #7fb6e3;
+		stroke-width: 1.5;
+	}
+	.map div {
+		display: grid;
+		gap: 12px;
+	}
+	.map span {
+		padding: 0.5em 0.9em;
+		background: #fff;
+		border-radius: var(--r);
+		color: var(--color-ink);
+	}
+
+	/* Recording */
+	.wave .sheet p {
+		display: flex;
+		justify-content: space-between;
+	}
+	.bars {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		height: 84px;
+		margin-top: 14px;
+	}
+	.bars i {
+		flex: 1;
+		background: var(--color-primary);
+		border-radius: 2px;
+	}
+
+	/* Wake-up */
+	.wake .sheet {
+		width: auto;
+		padding: 1.4em 2.6em;
+		text-align: center;
+	}
+	.wake strong {
+		display: block;
+		font-size: 3.75rem;
+		line-height: 1.2;
+	}
+	.wake b {
+		display: block;
+	}
+
+	/* Product photos */
+	.photos {
+		gap: 4%;
+	}
+	.photo {
+		display: grid;
+		grid-template-rows: minmax(0, 1fr) auto;
+		justify-items: center;
+		flex: 0 1 46%;
+		min-width: 0;
+		height: 100%;
+	}
+	.photo:only-child {
+		flex-basis: 100%;
+	}
+	.photo img {
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+		object-fit: contain;
+		mix-blend-mode: multiply;
+	}
+	.photo span {
+		padding-top: 10px;
+		color: var(--color-ink);
+	}
+
+	/* Video call */
+	.calls {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px;
+		width: min(100%, 27em);
+	}
+	.calls div {
+		position: relative;
+		padding-top: 1.6em;
+		background: var(--color-navy);
+		border-radius: var(--r);
+		overflow: hidden;
+	}
+	.calls svg {
+		display: block;
+		width: 72%;
+		margin-inline: auto;
+		fill: #5ab6f5;
+	}
+	.calls span {
+		position: absolute;
+		top: 0.4em;
+		inset-inline-start: 0.7em;
+		color: #fff;
+		font-size: 0.9em;
+	}
+
+	/* Service steps */
+	.steps .sheet {
+		width: min(100%, 17em);
+	}
+	.steps p {
+		display: flex;
+		align-items: center;
+		gap: 0.8em;
+		padding: 0.5em 0;
+		color: var(--color-ink);
+	}
+	.steps svg {
+		width: 1.3em;
+		fill: none;
+		stroke: var(--color-primary);
+		stroke-width: 2.2;
+	}
+
+	@media (max-width: 1000px) {
+		.cards > li,
+		.cards > li:nth-child(-n + 2) {
+			grid-column: span 3;
+		}
+		.cards > li:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (max-width: 640px) {
+		.cards > li:nth-child(n) {
+			grid-column: 1 / -1;
+		}
+		.visual,
+		li:nth-child(-n + 2) > .visual,
+		.even .visual {
+			height: 264px;
+			padding: 18px;
+			gap: 18px;
+		}
+		.sheet {
+			padding: 1em;
+		}
+		.rows .sheet p {
+			gap: 0.5em;
+		}
+		.stats strong {
+			font-size: 2.25em;
+		}
+		.qr {
+			width: 5.5em;
+		}
+		.handset {
+			min-height: 0;
+			white-space: nowrap;
+		}
+	}
+
+	/* Each picture builds once when it comes into view, then again on hover. */
+	@media (prefers-reduced-motion: no-preference) {
+		.pop {
+			animation: feature-pop 0.5s var(--ease) calc(0.35s + var(--k) * 0.13s) both;
+		}
+		.flash {
+			animation: feature-flash 0.3s ease 0.7s both;
+		}
+		.alert svg {
+			animation: feature-ring 0.5s ease-in-out 0.8s 2 both;
+		}
+		.map svg {
+			animation: feature-draw 0.8s var(--ease) 0.35s both;
+		}
+		.bars i {
+			animation: feature-bar 0.45s var(--ease) calc(0.35s + var(--k) * 0.03s) both;
+		}
+		:global(.reveal:not(.in)) :is(.pop, .flash, .bars i, .alert svg, .map svg) {
+			animation-play-state: paused;
+		}
+	}
+	@keyframes feature-pop {
+		from {
+			opacity: 0;
+			translate: 0 12px;
+		}
+	}
+	@keyframes feature-flash {
+		from {
+			opacity: 0;
+		}
+	}
+	@keyframes feature-draw {
+		from {
+			clip-path: inset(0 100% 0 0);
+		}
+		to {
+			clip-path: inset(0);
+		}
+	}
+	@keyframes feature-bar {
+		from {
+			transform: scaleY(0.08);
+		}
+	}
+	@keyframes feature-ring {
+		20%,
+		60% {
+			rotate: -1.6deg;
+		}
+		40%,
+		80% {
+			rotate: 1.6deg;
+		}
+	}
+</style>
