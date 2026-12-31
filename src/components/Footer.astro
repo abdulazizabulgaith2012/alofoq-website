@@ -1,54 +1,180 @@
 ---
 import { NAV, SITE, CONTACT } from '@/data/site';
 import { PHOTO_CREDITS } from '@/data/customers';
-import { SOLUTIONS } from '@/data/solutions';
 import { UI } from '@/data/ui';
-import { pick, localize, type LocaleInfo } from '@/lib/locale';
+import { pick, localize, type L, type LocaleInfo } from '@/lib/locale';
 
 interface Props {
 	info: LocaleInfo;
 }
 const { info } = Astro.props;
-const t = (v: { en: string; ar: string }) => pick(v, info.locale);
+const t = (v: L) => pick(v, info.locale);
 
-// Solutions have their own column, so only the Solutions page itself is listed here.
-const pages = NAV.flatMap((item) => (item.href ? [{ label: item.label, href: item.href }] : (item.children ?? [])));
+const children = (id: string) => NAV.find((item) => item.id === id)!.children!;
+// Solutions have their own column.
+const company = [
+	...NAV.filter((item) => item.href && !item.children).map((item) => ({ label: item.label, href: item.href! })),
+	...children('industries'),
+];
+const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Al Ghafari Plaza, Jeddah, Saudi Arabia')}`;
 ---
 
-<footer class="wrap foot">
-	<div>
-		<a class="brand" href={localize(info, '/')}>
-			<img
-				src={`/assets/branding/logo-${info.isArabic ? 'arabic' : 'english'}.png`}
-				alt={SITE.name}
-				width={info.isArabic ? 427 : 422}
-				height={info.isArabic ? 142 : 116}
-				loading="lazy"
-			/>
-		</a>
-		<p>{t(CONTACT.address)}</p>
-	</div>
-	<nav aria-label={t(UI.quickLinks)}>
-		<h2>{t(UI.quickLinks)}</h2>
-		<ul>{pages.map((page) => <li><a href={localize(info, page.href)}>{t(page.label)}</a></li>)}</ul>
-	</nav>
-	<nav aria-label={t(UI.ourSolutions)}>
-		<h2>{t(UI.ourSolutions)}</h2>
-		<ul>{SOLUTIONS.map((s) => <li><a href={localize(info, `/solutions/${s.slug}`)}>{t(s.title)}</a></li>)}</ul>
-	</nav>
-	<div>
-		<h2>{t(UI.getInTouch)}</h2>
-		<ul>
-			<li><a href={`tel:${CONTACT.phoneMobile}`} dir="ltr">{CONTACT.phoneMobileDisplay}</a></li>
-			<li><a href={`tel:${CONTACT.phoneOffice}`} dir="ltr">{CONTACT.phoneOfficeDisplay}</a></li>
-			<li><a href={`mailto:${CONTACT.email}`} dir="ltr">{CONTACT.email}</a></li>
-		</ul>
-	</div>
-	<div class="legal">
-		<p>© {new Date().getFullYear()} {SITE.name}. {t(UI.copyright)} {t(UI.trademarkNote)}</p>
-		<details>
-			<summary>{t({ en: 'Photo credits', ar: 'حقوق الصور' })}</summary>
-			<p dir="ltr" set:html={PHOTO_CREDITS} />
-		</details>
+<footer class="foot">
+	<div class="wrap">
+		<div class="cols">
+			<div class="about">
+				<a href={localize(info, '/')}>
+					<img
+						src={`/assets/branding/logo-${info.isArabic ? 'arabic' : 'english'}-footer.png`}
+						alt={SITE.name}
+						width={info.isArabic ? 427 : 422}
+						height={info.isArabic ? 142 : 116}
+						loading="lazy"
+					/>
+				</a>
+				<p>{t(CONTACT.address)}</p>
+				<a class="map" href={map} target="_blank" rel="noopener noreferrer">{t(UI.openMap)}</a>
+			</div>
+			<nav aria-label={t(UI.company)}>
+				<h2>{t(UI.company)}</h2>
+				<ul>{company.map((page) => <li><a href={localize(info, page.href)}>{t(page.label)}</a></li>)}</ul>
+			</nav>
+			<nav aria-label={t(UI.ourSolutions)}>
+				<h2>{t(UI.ourSolutions)}</h2>
+				<ul>{children('solutions').map((page) => <li><a href={localize(info, page.href)}>{t(page.label)}</a></li>)}</ul>
+			</nav>
+			<div class="reach">
+				<h2>{t(UI.getInTouch)}</h2>
+				<ul>
+					<li><a href={`tel:${CONTACT.phoneMobile}`} dir="ltr">{CONTACT.phoneMobileDisplay}</a></li>
+					<li><a href={`tel:${CONTACT.phoneOffice}`} dir="ltr">{CONTACT.phoneOfficeDisplay}</a></li>
+					<li><a href={`mailto:${CONTACT.email}`} dir="ltr">{CONTACT.email}</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="legal">
+			<p>© {new Date().getFullYear()} {SITE.name}. {t(UI.copyright)} {t(UI.trademarkNote)}</p>
+			<details>
+				<summary>{t({ en: 'Photo credits', ar: 'حقوق الصور' })}</summary>
+				<p dir="ltr" set:html={PHOTO_CREDITS} />
+			</details>
+		</div>
 	</div>
 </footer>
+
+<style>
+	.foot {
+		padding-block: 48px 22px;
+		background: var(--color-navy);
+		color: #b9c9e2;
+		font-size: 1rem;
+		line-height: 1.6;
+	}
+	.foot :focus-visible {
+		outline-color: #fff;
+	}
+	a {
+		transition: color 0.2s;
+	}
+	a:hover,
+	summary:hover {
+		color: #fff;
+	}
+	.cols {
+		display: grid;
+		grid-template-columns: 4fr 2fr 4fr auto;
+		gap: 36px clamp(28px, 4vw, 72px);
+	}
+	h2 {
+		margin-bottom: 6px;
+		color: #fff;
+		font-size: 1rem;
+		letter-spacing: 0;
+		line-height: 1.6;
+	}
+	li a {
+		display: inline-block;
+		padding: 3px 0;
+	}
+	.about img {
+		width: auto;
+		height: 52px;
+	}
+	:global([lang='ar']) .about img {
+		height: 64px;
+	}
+	.about p {
+		max-width: 20em;
+		margin-top: 14px;
+	}
+	.map {
+		display: inline-block;
+		padding: 4px 0;
+		color: #5ab6f5;
+		text-decoration: underline;
+		text-underline-offset: 5px;
+	}
+	.reach li a {
+		color: #fff;
+		font-size: 1.125rem;
+		font-weight: 450;
+	}
+	.reach li a:hover {
+		color: #5ab6f5;
+	}
+
+	.legal {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 4px 32px;
+		margin-top: 32px;
+		padding-top: 16px;
+		border-top: 1px solid #2b426f;
+		font-size: 0.9375rem;
+	}
+	summary {
+		width: fit-content;
+		cursor: pointer;
+	}
+	details[open] {
+		flex-basis: 100%;
+	}
+	details p {
+		max-width: 60em;
+		margin-top: 6px;
+	}
+	details :global(a) {
+		text-decoration: underline;
+	}
+
+	@media (max-width: 1100px) {
+		.cols {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	@media (max-width: 560px) {
+		.foot {
+			padding-top: 40px;
+		}
+		.cols {
+			grid-template-columns: 2fr 3fr;
+			gap: 28px 20px;
+		}
+		.about,
+		.reach {
+			grid-column: 1 / -1;
+		}
+		/* Phone numbers come straight after the logo. */
+		.reach {
+			order: 1;
+		}
+		nav {
+			order: 2;
+		}
+		li a {
+			padding: 6px 0;
+		}
+	}
+</style>

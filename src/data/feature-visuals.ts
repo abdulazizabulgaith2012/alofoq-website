@@ -3,17 +3,24 @@ import type { L } from '@/lib/locale';
 /**
  * Small pictures for the feature cards on solution pages, in the same order as the
  * solution's `items`. Each one shows what the item's description says; rooms, names,
- * times and prices are example data. A page without an entry here shows plain text items.
+ * times and prices are example data. TigerTMS pictures follow the guest, EVOA pictures follow
+ * the operations team; keep the two pages visually distinct. A page without an entry here shows plain text items.
  */
 export type Visual =
-	| { kind: 'rows'; title: L; rows: { cells: (L | string)[]; tone?: 'good' | 'bad' }[] }
+	| { kind: 'rows'; title: L; rows: { cells: (L | string)[] }[] }
 	| { kind: 'board'; stats: { value: string; label: L }[]; agents: { name: L; state: L; free: boolean }[] }
 	| { kind: 'alert'; title: L; line: L }
-	| { kind: 'mobile'; title: L; actions: L[] }
+	| { kind: 'voice'; greetings: { lang: string; text: string }[] }
+	| { kind: 'bridge'; centre: string; before: L[]; after: L[] }
+	| { kind: 'bill'; title: L; lines: { label: L; value: string }[]; total: { label: L; value: string } }
+	| { kind: 'alarm'; message: L }
+	| { kind: 'services'; title: L; services: { icon: 'towels' | 'dining' | 'bed' | 'car'; label: L }[] }
+	| { kind: 'qrcall'; scan: L; place: L; to: L; status: L; time: string }
+	| { kind: 'spend'; title: L; rows: { label: L; value: string; share: number }[] }
+	| { kind: 'attempts'; hours: string[]; rows: { room: L; /** Position on the time line, 0-100. */ tries: number[]; result: L; missed?: boolean }[] }
 	| { kind: 'chat'; lines: { mine?: boolean; text: L }[] }
 	| { kind: 'hub'; centre: L; nodes: L[] }
 	| { kind: 'wave'; title: L; time: string }
-	| { kind: 'wake'; time: string; title: L; line: L }
 	| { kind: 'photos'; photos: { file: string; label?: L }[] }
 	| { kind: 'video'; places: L[] }
 	| { kind: 'steps'; steps: L[] };
@@ -21,8 +28,6 @@ export type Visual =
 const room = (n: number): L => ({ en: `Room ${n}`, ar: `الغرفة ${n}` });
 const same = (v: string): L => ({ en: v, ar: v });
 const frontDesk: L = { en: 'Front desk', ar: 'مكتب الاستقبال' };
-const housekeeping: L = { en: 'Housekeeping', ar: 'التدبير الفندقي' };
-const roomService: L = { en: 'Room service', ar: 'خدمة الغرف' };
 const reservations: L = { en: 'Reservations', ar: 'الحجوزات' };
 
 export const FEATURE_VISUALS: Record<string, Visual[]> = {
@@ -70,43 +75,56 @@ export const FEATURE_VISUALS: Record<string, Visual[]> = {
 	],
 	'tiger-tms-hospitality-software': [
 		{
-			kind: 'chat',
-			lines: [
-				{ text: { en: 'Could I have two extra towels?', ar: 'هل يمكنني الحصول على منشفتين إضافيتين؟' } },
-				{ mine: true, text: { en: 'Of course. Housekeeping is on the way.', ar: 'بالتأكيد. فريق التدبير الفندقي في الطريق.' } },
-				{ text: { en: 'Thank you!', ar: 'شكرًا لك!' } },
+			kind: 'voice',
+			greetings: [
+				{ lang: 'en', text: 'How can I help?' },
+				{ lang: 'ar', text: 'كيف يمكنني مساعدتك؟' },
+				{ lang: 'fr', text: 'Puis-je vous aider ?' },
 			],
 		},
 		{
-			kind: 'hub',
-			centre: same('iLink'),
-			nodes: [
+			kind: 'bridge',
+			centre: 'iLink',
+			before: [
 				{ en: 'PMS', ar: 'إدارة الفندق' },
-				{ en: 'Door locks', ar: 'أقفال الغرف' },
-				{ en: 'Wi-Fi', ar: 'واي فاي' },
+				{ en: 'PBX', ar: 'مقسم الهاتف' },
 				{ en: 'Point of sale', ar: 'نقاط البيع' },
 			],
-		},
-		{
-			kind: 'rows',
-			title: { en: 'Call charges', ar: 'رسوم المكالمات' },
-			rows: [
-				{ cells: [room(412), 'SAR 5.40'] },
-				{ cells: [room(305), 'SAR 1.85'] },
-				{ cells: [room(218), 'SAR 0.60'] },
+			after: [
+				{ en: 'Door locks', ar: 'أقفال الغرف' },
+				{ en: 'Wi-Fi', ar: 'واي فاي' },
+				same('IPTV'),
 			],
 		},
-		{ kind: 'wake', time: '06:30', title: { en: 'Wake-up call', ar: 'مكالمة استيقاظ' }, line: room(412) },
-		{ kind: 'mobile', title: { en: 'Guest services', ar: 'خدمات النزلاء' }, actions: [housekeeping, roomService] },
+		{
+			kind: 'bill',
+			title: { en: 'Room 412 phone bill', ar: 'فاتورة هاتف الغرفة 412' },
+			lines: [
+				{ label: { en: 'Local calls', ar: 'مكالمات محلية' }, value: 'SAR 1.20' },
+				{ label: { en: 'International', ar: 'مكالمات دولية' }, value: 'SAR 5.40' },
+			],
+			total: { label: { en: 'Total', ar: 'الإجمالي' }, value: 'SAR 6.60' },
+		},
+		{ kind: 'alarm', message: { en: 'Good morning! It’s half past six.', ar: 'صباح الخير! الساعة السادسة والنصف.' } },
+		{
+			kind: 'services',
+			title: { en: 'What would you like?', ar: 'ماذا تحتاج؟' },
+			services: [
+				{ icon: 'towels', label: { en: 'Towels', ar: 'مناشف' } },
+				{ icon: 'dining', label: { en: 'Dining', ar: 'طعام' } },
+				{ icon: 'bed', label: { en: 'Cleaning', ar: 'تنظيف' } },
+				{ icon: 'car', label: { en: 'Taxi', ar: 'سيارة أجرة' } },
+			],
+		},
 	],
 	'meeraapps-evoa-voice-operations': [
 		{
-			kind: 'rows',
-			title: { en: 'Call records', ar: 'سجل المكالمات' },
+			kind: 'spend',
+			title: { en: 'Call costs by department', ar: 'تكلفة المكالمات حسب القسم' },
 			rows: [
-				{ cells: [reservations, '12:05', 'SAR 5.40'] },
-				{ cells: [frontDesk, '04:12', 'SAR 1.85'] },
-				{ cells: [{ en: 'Sales', ar: 'المبيعات' }, '01:36', 'SAR 0.60'] },
+				{ label: reservations, value: 'SAR 1,240', share: 100 },
+				{ label: frontDesk, value: 'SAR 860', share: 69 },
+				{ label: { en: 'Sales', ar: 'المبيعات' }, value: 'SAR 410', share: 33 },
 			],
 		},
 		{
@@ -121,14 +139,21 @@ export const FEATURE_VISUALS: Record<string, Visual[]> = {
 			],
 		},
 		{ kind: 'alert', title: { en: 'Emergency call', ar: 'مكالمة طوارئ' }, line: room(412) },
-		{ kind: 'mobile', title: room(412), actions: [frontDesk, housekeeping, roomService] },
 		{
-			kind: 'rows',
-			title: { en: 'Wake-up calls', ar: 'مكالمات الاستيقاظ' },
+			kind: 'qrcall',
+			scan: { en: 'Scan to call', ar: 'امسح للاتصال' },
+			place: room(412),
+			to: frontDesk,
+			status: { en: 'Connected', ar: 'متصل' },
+			time: '00:08',
+		},
+		{
+			kind: 'attempts',
+			hours: ['06:00', '06:30', '07:00'],
 			rows: [
-				{ cells: [room(507), { en: 'Not made', ar: 'لم تُجرَ' }], tone: 'bad' },
-				{ cells: [room(412), { en: 'Answered', ar: 'تم الرد' }], tone: 'good' },
-				{ cells: [room(305), { en: 'Answered', ar: 'تم الرد' }], tone: 'good' },
+				{ room: room(507), tries: [50], result: { en: 'Not made', ar: 'لم تُجرَ' }, missed: true },
+				{ room: room(412), tries: [25, 42], result: { en: 'Answered', ar: 'تم الرد' } },
+				{ room: room(305), tries: [75], result: { en: 'Answered', ar: 'تم الرد' } },
 			],
 		},
 	],

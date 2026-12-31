@@ -8,8 +8,10 @@ interface Props {
 	info: LocaleInfo;
 	items: SolutionItem[];
 	visuals: Visual[];
+	/** Put the small row first, so two pages with the same number of features do not look alike. */
+	smallFirst?: boolean;
 }
-const { info, items, visuals } = Astro.props;
+const { info, items, visuals, smallFirst = false } = Astro.props;
 const t = (v: L | string) => (typeof v === 'string' ? v : pick(v, info.locale));
 const k = (i: number) => `--k:${i}`;
 
@@ -21,9 +23,16 @@ const qr = Array.from({ length: N * N }, (_, i) => [i % N, Math.floor(i / N)])
 	.map(([x, y]) => `M${x} ${y}h1v1h-1z`)
 	.join('');
 const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37))));
+
+const icons = {
+	towels: 'M5 6h14v4H5zM5 10h14v4H5zM5 14h14v4H5z',
+	dining: 'M3 17h18M5 17a7 7 0 0 1 14 0M12 10V7.500M10.500 7.500h3',
+	bed: 'M3 19V6M3 16h18M21 19v-4a4 4 0 0 0-4-4H9v5M4.500 10.500a1.700 1.700 0 1 0 3.400 0 1.700 1.700 0 1 0-3.400 0',
+	car: 'M4 16v-4l2-5h12l2 5v4zM4 12h16M6.500 16v2.500M17.500 16v2.500',
+};
 ---
 
-<ul class:list={['cards', { even: items.length === 4 }]}>
+<ul class:list={['cards', { even: items.length === 4, 'small-first': smallFirst }]}>
 	{
 		items.map((item, index) => {
 			const v = visuals[index];
@@ -34,7 +43,7 @@ const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(
 							<div class="sheet">
 								<b>{t(v.title)}</b>
 								{v.rows.map((row, i) => (
-									<p class:list={['pop', row.tone]} style={k(i)}>
+									<p class="pop" style={k(i)}>
 										{row.cells.map((cell) => (
 											<span>
 												<bdi>{t(cell)}</bdi>
@@ -76,27 +85,145 @@ const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(
 								</g>
 							</svg>
 						)}
-						{v.kind === 'mobile' && (
+						{v.kind === 'voice' && (
 							<>
-								<svg class="qr" viewBox="-1.5 -1.5 20 20">
-									<path d={qr} />
-									{[
-										[0, 0],
-										[12, 0],
-										[0, 12],
-									].map(([x, y]) => (
-										<path fill-rule="evenodd" d={`M${x} ${y}h5v5h-5zm1 1v3h3v-3zm1 1h1v1h-1z`} />
+								<div class="speaker">
+									{[34, 62, 100, 70, 40].map((h, i) => (
+										<i style={`height:${h}%;${k(i)}`} />
 									))}
-								</svg>
-								<div class="handset">
-									<b>{t(v.title)}</b>
-									{v.actions.map((a, i) => (
-										<span class="pop" style={k(i + 1)}>
-											{t(a)}
-										</span>
+								</div>
+								<div class="greetings">
+									{v.greetings.map((g, i) => (
+										<p class="pop" style={k(i * 3 + 2)}>
+											<bdi lang={g.lang}>{g.text}</bdi>
+										</p>
 									))}
 								</div>
 							</>
+						)}
+						{v.kind === 'bridge' && (
+							<div class="span">
+								{[v.before, v.after].map((side, s) => (
+									<>
+										<div class="side">
+											{side.map((node, i) => (
+												<span class="pop" style={k(i + s * 3)}>
+													{t(node)}
+												</span>
+											))}
+										</div>
+										<svg class={s ? 'out' : 'in'} viewBox="0 0 100 100" preserveAspectRatio="none">
+											{side.map((_, i) => {
+												const y = ((i + 0.5) * 100) / side.length;
+												return <path d={`M0 ${y} C55 ${y} 45 50 100 50`} vector-effect="non-scaling-stroke" />;
+											})}
+										</svg>
+									</>
+								))}
+								<b>{v.centre}</b>
+							</div>
+						)}
+						{v.kind === 'bill' && (
+							<div class="paper">
+								<b>{t(v.title)}</b>
+								{[...v.lines, v.total].map((line, i) => (
+									<p class="pop" style={k(i * 2)}>
+										<span>{t(line.label)}</span>
+										<bdi>{line.value}</bdi>
+									</p>
+								))}
+							</div>
+						)}
+						{v.kind === 'alarm' && (
+							<>
+								<svg class="clock" viewBox="0 0 120 128">
+									<path class="legs" d="M34 108l-10 14M86 108l10 14" />
+									<path class="bells" d="M14 40a20 20 0 0 1 30-24zM106 40a20 20 0 0 0-30-24z" />
+									<circle cx="60" cy="68" r="48" />
+									<path class="ticks" d="M60 28v7M60 101v7M20 68h7M93 68h7" />
+									<path class="hands" d="M60 68v28M60 68l-6 18" />
+								</svg>
+								<p class="bubble pop" style={k(4)}>
+									{t(v.message)}
+								</p>
+							</>
+						)}
+						{v.kind === 'services' && (
+							<div class="guest">
+								<b>{t(v.title)}</b>
+								<div>
+									{v.services.map((item, i) => (
+										<span class="pop" style={k(i * 2)}>
+											<svg viewBox="0 0 24 24">
+												<path d={icons[item.icon]} />
+											</svg>
+											{t(item.label)}
+										</span>
+									))}
+								</div>
+							</div>
+						)}
+						{v.kind === 'qrcall' && (
+							<>
+								<div class="card">
+									<svg class="qr" viewBox="-0.5 -0.5 18 18">
+										<path d={qr} />
+										{[
+											[0, 0],
+											[12, 0],
+											[0, 12],
+										].map(([x, y]) => (
+											<path fill-rule="evenodd" d={`M${x} ${y}h5v5h-5zm1 1v3h3v-3zm1 1h1v1h-1z`} />
+										))}
+									</svg>
+									<b>{t(v.scan)}</b>
+									<span>{t(v.place)}</span>
+								</div>
+								<div class="handset">
+									<b>{t(v.to)}</b>
+									<span class="pop" style={k(3)}>
+										{t(v.status)} <bdi>{v.time}</bdi>
+									</span>
+									<svg class="end" viewBox="0 0 48 48">
+										<circle cx="24" cy="24" r="24" />
+										<path d="M12 27c7-7 17-7 24 0l-3 4-6-2v-4a14 14 0 0 0-6 0v4l-6 2z" />
+									</svg>
+								</div>
+							</>
+						)}
+						{v.kind === 'spend' && (
+							<div class="sheet">
+								<b>{t(v.title)}</b>
+								{v.rows.map((row, i) => (
+									<div class="dept">
+										<p>
+											<span>{t(row.label)}</span>
+											<bdi>{row.value}</bdi>
+										</p>
+										<i style={`width:${row.share}%;${k(i * 2)}`} />
+									</div>
+								))}
+							</div>
+						)}
+						{v.kind === 'attempts' && (
+							<div class="sheet">
+								<p class="hours">
+									{v.hours.map((hour) => (
+										<span>{hour}</span>
+									))}
+								</p>
+								{v.rows.map((row, i) => (
+									<div class:list={['log', { missed: row.missed }]}>
+										<span>{t(row.room)}</span>
+										<div>
+											{row.tries.map((at, n) => (
+												<i class:list={['pop', { last: n === row.tries.length - 1 }]} style={`inset-inline-start:${at}%;${k(i * 2 + n * 2)}`} />
+											))}
+										</div>
+										<span>{t(row.result)}</span>
+									</div>
+								))}
+							</div>
 						)}
 						{v.kind === 'chat' && (
 							<div class="talk">
@@ -136,15 +263,6 @@ const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(
 										<i style={`height:${h}%;${k(i)}`} />
 									))}
 								</div>
-							</div>
-						)}
-						{v.kind === 'wake' && (
-							<div class="sheet">
-								<strong>{v.time}</strong>
-								<p class="pop" style={k(2)}>
-									<b>{t(v.title)}</b>
-									{t(v.line)}
-								</p>
 							</div>
 						)}
 						{v.kind === 'photos' &&
@@ -221,6 +339,12 @@ const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(
 	.even > li {
 		grid-column: span 3;
 	}
+	.small-first > li:nth-child(-n + 3) {
+		grid-column: span 2;
+	}
+	.small-first > li:nth-child(n + 4) {
+		grid-column: span 3;
+	}
 	h3 {
 		margin-top: 24px;
 		font-size: 1.375rem;
@@ -250,9 +374,14 @@ const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(
 		line-height: 1.45;
 	}
 	li:nth-child(-n + 2) > .visual,
-	.even .visual {
+	.even .visual,
+	.small-first > li:nth-child(n + 4) > .visual {
 		height: clamp(300px, 27vw, 400px);
 		font-size: clamp(1rem, 1.3vw, 1.25rem);
+	}
+	.small-first > li:nth-child(-n + 3) > .visual {
+		height: 280px;
+		font-size: 1rem;
 	}
 	b,
 	strong {
@@ -292,13 +421,6 @@ const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(
 	}
 	.rows span:last-child {
 		text-align: end;
-	}
-	.rows .good span:last-child {
-		color: var(--color-primary);
-	}
-	.rows .bad span {
-		color: #b23525;
-		font-weight: 500;
 	}
 
 	/* Wallboard */
@@ -351,34 +473,312 @@ const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(
 		font-weight: 500;
 	}
 
-	/* Guest phone */
-	.qr {
+	/* TigerTMS: voice agent */
+	.voice {
+		gap: 2.2em;
+	}
+	.speaker {
+		display: flex;
 		flex-shrink: 0;
-		width: 7em;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4em;
+		width: 7.5em;
+		height: 7.5em;
+		padding: 2.1em 0;
+		background: var(--color-primary);
+		border-radius: 50%;
+		box-shadow:
+			0 0 0 0.8em #d3e7f8,
+			0 0 0 1.7em #e2eff9;
+	}
+	.speaker i {
+		width: 0.4em;
+		background: #fff;
+		border-radius: 1em;
+	}
+	.greetings {
+		display: grid;
+		gap: 0.7em;
+	}
+	.greetings p {
+		width: fit-content;
+		padding: 0.6em 1em;
+		background: #fff;
+		border-radius: 2em;
+		color: var(--color-ink);
+		white-space: nowrap;
+	}
+	.greetings p:nth-child(2) {
+		margin-inline-start: 1.6em;
+	}
+
+	/* TigerTMS: systems on both sides of iLink */
+	.span {
+		display: grid;
+		grid-template-columns: auto minmax(20px, 1fr) auto minmax(20px, 1fr) auto;
+		align-items: center;
+		width: min(100%, 31em);
+	}
+	.span > * {
+		grid-row: 1;
+	}
+	.span > b {
+		grid-column: 3;
+		display: grid;
+		place-items: center;
+		width: 5em;
+		height: 5em;
+		background: var(--color-primary);
+		border-radius: 50%;
+		color: #fff;
+	}
+	.side {
+		display: grid;
+		grid-column: 1;
+		gap: 12px;
+	}
+	.in ~ .side {
+		grid-column: 5;
+	}
+	.side span {
+		padding: 0.5em 0.8em;
 		background: #fff;
 		border-radius: var(--r);
+		color: var(--color-ink);
+		text-align: center;
+		white-space: nowrap;
+	}
+	.span svg {
+		grid-column: 2;
+		width: 100%;
+		height: 0;
+		min-height: 100%;
+	}
+	.span .out {
+		grid-column: 4;
+		scale: -1 1;
+	}
+	:global([dir='rtl']) .span .in {
+		scale: -1 1;
+	}
+	:global([dir='rtl']) .span .out {
+		scale: 1 1;
+	}
+	.span path {
+		fill: none;
+		stroke: #7fb6e3;
+		stroke-width: 1.5;
+	}
+
+	/* TigerTMS: guest bill with a torn edge */
+	.paper {
+		width: min(100%, 17em);
+		padding: 1.3em 1.4em 1.9em;
+		background: #fff;
+		mask:
+			conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 7px repeat-x,
+			linear-gradient(#000 0 0) top / 100% calc(100% - 7px) no-repeat;
+	}
+	.paper b {
+		display: block;
+		padding-bottom: 0.5em;
+	}
+	.paper p {
+		display: flex;
+		justify-content: space-between;
+		padding: 0.35em 0;
+	}
+	.paper p:last-child {
+		margin-top: 0.4em;
+		padding-top: 0.7em;
+		border-top: 1px dashed #a9bbcf;
+		color: var(--color-ink);
+		font-size: 1.2em;
+		font-weight: 500;
+	}
+
+	/* TigerTMS: wake-up */
+	.clock {
+		flex-shrink: 0;
+		width: 8.5em;
+		fill: none;
+		stroke: var(--color-ink);
+		stroke-linecap: round;
+		stroke-width: 5;
+	}
+	.clock circle {
+		fill: #fff;
+	}
+	.clock .bells {
+		fill: var(--color-primary);
+		stroke: none;
+	}
+	.clock .ticks {
+		stroke: #a9bbcf;
+		stroke-width: 3;
+	}
+	.bubble {
+		max-width: 11em;
+		padding: 0.8em 1.1em;
+		background: var(--color-primary);
+		border-radius: 14px;
+		border-end-start-radius: 2px;
+		color: #fff;
+	}
+
+	/* TigerTMS: guest app, cropped by the panel */
+	.guest {
+		align-self: start;
+		width: min(100%, 17em);
+		min-height: 24em;
+		padding: 1.5em 1.1em;
+		background: #fff;
+		border: 6px solid var(--color-ink);
+		border-radius: 28px;
+		text-align: center;
+	}
+	.guest > div {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.7em;
+		margin-top: 1em;
+	}
+	.guest span {
+		padding: 0.7em 0.3em;
+		background: var(--color-sky);
+		border-radius: 10px;
+		color: var(--color-ink);
+	}
+	.guest svg {
+		display: block;
+		width: 2em;
+		margin: 0 auto 0.3em;
+		fill: none;
+		stroke: var(--color-primary);
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.5;
+	}
+
+	/* EVOA: scan the room card, talk to the front desk */
+	.qrcall {
+		gap: 2.4em;
+	}
+	.card {
+		display: grid;
+		justify-items: center;
+		padding: 1.2em;
+		background: #fff;
+		border-radius: var(--r);
+	}
+	.qr {
+		width: 8em;
+		margin-bottom: 0.8em;
 		fill: var(--color-ink);
 	}
 	.handset {
-		display: grid;
-		align-content: start;
-		gap: 8px;
-		width: 11.5em;
-		min-height: 14em;
-		padding: 1.1em 0.8em;
-		background: #fff;
-		border: 5px solid var(--color-navy);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 10em;
+		height: 15.5em;
+		padding: 2.6em 0.6em 1.4em;
+		background: var(--color-navy);
 		border-radius: 22px;
+		color: #b9c9e2;
 		text-align: center;
 	}
 	.handset b {
-		padding-bottom: 4px;
-	}
-	.handset span {
-		padding: 0.55em 0.4em;
-		background: var(--color-primary);
-		border-radius: var(--r);
 		color: #fff;
+		font-size: 1.15em;
+	}
+	.end {
+		width: 3.2em;
+		margin-top: auto;
+		fill: #fff;
+	}
+	.end circle {
+		fill: #c62f22;
+	}
+
+	/* EVOA: cost per department */
+	.spend .sheet > b {
+		display: block;
+		padding-bottom: 0.4em;
+	}
+	.dept {
+		padding-top: 0.7em;
+	}
+	.dept p {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.6em;
+		white-space: nowrap;
+	}
+	.dept i {
+		display: block;
+		height: 0.7em;
+		margin-top: 0.35em;
+		background: var(--color-primary);
+		border-radius: 2px;
+		transform-origin: left;
+	}
+	:global([dir='rtl']) .dept i {
+		transform-origin: right;
+	}
+
+	/* EVOA: every wake-up attempt on a time line */
+	.attempts .sheet {
+		width: min(100%, 29em);
+	}
+	.hours {
+		display: flex;
+		justify-content: space-between;
+		margin-inline: 5.2em 5.6em;
+		padding-bottom: 0.4em;
+		font-size: 0.9375rem;
+	}
+	.log {
+		display: grid;
+		grid-template-columns: 5.2em 1fr 5.6em;
+		align-items: center;
+		padding: 0.7em 0;
+		border-top: 1px solid var(--color-line);
+		white-space: nowrap;
+	}
+	.log:last-child {
+		padding-bottom: 0;
+	}
+	.log > span:last-child {
+		color: var(--color-primary);
+		text-align: end;
+	}
+	.log div {
+		position: relative;
+		height: 2px;
+		background: var(--color-line);
+	}
+	.log i {
+		position: absolute;
+		top: -0.45em;
+		width: 1em;
+		height: 1em;
+		margin-inline-start: -0.5em;
+		background: #fff;
+		border: 2px solid var(--color-primary);
+		border-radius: 50%;
+	}
+	.log i.last {
+		background: var(--color-primary);
+	}
+	.log.missed > span {
+		color: #b23525;
+		font-weight: 500;
+	}
+	.log.missed i {
+		background: #fff;
+		border: 2px dashed #b23525;
 	}
 
 	/* Messages */
@@ -462,21 +862,6 @@ const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(
 		border-radius: 2px;
 	}
 
-	/* Wake-up */
-	.wake .sheet {
-		width: auto;
-		padding: 1.4em 2.6em;
-		text-align: center;
-	}
-	.wake strong {
-		display: block;
-		font-size: 3.75rem;
-		line-height: 1.2;
-	}
-	.wake b {
-		display: block;
-	}
-
 	/* Product photos */
 	.photos {
 		gap: 4%;
@@ -551,25 +936,15 @@ const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(
 	}
 
 	@media (max-width: 1000px) {
-		.cards > li,
-		.cards > li:nth-child(-n + 2) {
+		.cards > li:nth-child(n) {
 			grid-column: span 3;
 		}
 		.cards > li:last-child:nth-child(odd) {
 			grid-column: 1 / -1;
 		}
 	}
-	@media (max-width: 640px) {
-		.cards > li:nth-child(n) {
-			grid-column: 1 / -1;
-		}
-		.visual,
-		li:nth-child(-n + 2) > .visual,
-		.even .visual {
-			height: 264px;
-			padding: 18px;
-			gap: 18px;
-		}
+	/* Narrow cards: tighter pictures */
+	@media (max-width: 1240px) {
 		.sheet {
 			padding: 1em;
 		}
@@ -579,12 +954,68 @@ const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(
 		.stats strong {
 			font-size: 2.25em;
 		}
+		.voice,
+		.qrcall {
+			gap: 1.8em;
+		}
+		.speaker {
+			width: 4.6em;
+			height: 4.6em;
+			padding: 1.3em 0;
+			gap: 0.25em;
+			box-shadow: 0 0 0 0.6em #d3e7f8;
+		}
+		.speaker i {
+			width: 0.25em;
+		}
+		.greetings p {
+			padding: 0.5em 0.8em;
+			font-size: 0.9375rem;
+		}
+		.greetings p:nth-child(2) {
+			margin-inline-start: 0;
+		}
+		.side span {
+			padding-inline: 0.5em;
+			font-size: 0.9375rem;
+		}
+		.span > b {
+			width: 3.6em;
+			height: 3.6em;
+		}
+		.clock {
+			width: 7em;
+		}
 		.qr {
-			width: 5.5em;
+			width: 6.5em;
 		}
 		.handset {
-			min-height: 0;
-			white-space: nowrap;
+			width: 8.5em;
+			height: 14em;
+		}
+		.log {
+			grid-template-columns: 4.8em 1fr 4.9em;
+			font-size: 0.9375rem;
+		}
+		.hours {
+			margin-inline: 4.6em 4.7em;
+			font-size: 0.8125rem;
+		}
+	}
+	@media (max-width: 640px) {
+		.cards > li:nth-child(n) {
+			grid-column: 1 / -1;
+		}
+		.cards > li:nth-child(n) > .visual {
+			height: 264px;
+			padding: 18px;
+			gap: 18px;
+		}
+	}
+
+	@media (max-width: 380px) {
+		.cards > li:nth-child(n) > .visual {
+			padding: 12px;
 		}
 	}
 
@@ -599,13 +1030,19 @@ const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(
 		.alert svg {
 			animation: feature-ring 0.5s ease-in-out 0.8s 2 both;
 		}
-		.map svg {
+		.dept i {
+			animation: feature-grow 0.8s var(--ease) calc(0.35s + var(--k) * 0.1s) both;
+		}
+		.clock {
+			animation: feature-ring 0.5s ease-in-out 0.5s 2 both;
+		}
+		:is(.map, .span) svg {
 			animation: feature-draw 0.8s var(--ease) 0.35s both;
 		}
-		.bars i {
+		:is(.bars, .speaker) i {
 			animation: feature-bar 0.45s var(--ease) calc(0.35s + var(--k) * 0.03s) both;
 		}
-		:global(.reveal:not(.in)) :is(.pop, .flash, .bars i, .alert svg, .map svg) {
+		:global(.reveal:not(.in)) :is(.pop, .flash, .bars i, .speaker i, .dept i, .clock, .alert svg, .map svg, .span svg) {
 			animation-play-state: paused;
 		}
 	}
@@ -631,6 +1068,11 @@ const bars = Array.from({ length: 34 }, (_, i) => Math.round(18 + 70 * Math.abs(
 	@keyframes feature-bar {
 		from {
 			transform: scaleY(0.08);
+		}
+	}
+	@keyframes feature-grow {
+		from {
+			transform: scaleX(0);
 		}
 	}
 	@keyframes feature-ring {

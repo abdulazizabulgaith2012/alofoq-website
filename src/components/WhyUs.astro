@@ -1,0 +1,237 @@
+---
+import { SUPPORT } from '@/data/support';
+import { VALUES } from '@/data/company';
+import { CONTACT } from '@/data/site';
+import { pick, type L, type LocaleInfo } from '@/lib/locale';
+import Accent from './Accent.astro';
+
+/** Why customers choose us: a support band that leads, then the other strengths. */
+interface Props {
+	info: LocaleInfo;
+	title: string;
+	link?: { href: string; label: string };
+}
+const { info, title, link } = Astro.props;
+const t = (v: L) => pick(v, info.locale);
+---
+
+{/* Kept first: the page's section spacing relies on the next section directly following this one. */}
+<script>
+	const line = document.querySelector('.support ol');
+	if (line)
+		new IntersectionObserver(
+			([entry], observer) => {
+				if (!entry.isIntersecting) return;
+				line.classList.add('drawn');
+				observer.disconnect();
+			},
+			{ threshold: 0.3 }
+		).observe(line);
+</script>
+
+<section class="support">
+	<div class="wrap">
+		<div class="top">
+			<h2><Accent text={t(SUPPORT.title)} /></h2>
+			<div>
+				<p class="lead">{t(SUPPORT.lead)}</p>
+				<a class="call" href={`tel:${CONTACT.phoneMobile}`}>
+					<span>{t(SUPPORT.call)}</span>
+					<bdi dir="ltr">{CONTACT.phoneMobileDisplay}</bdi>
+				</a>
+			</div>
+		</div>
+		<ol>
+			{
+				[SUPPORT.start, ...SUPPORT.moments].map((step, i) => (
+					<li style={`--n:${i}`}>
+						<h3>{t(step.title)}</h3>
+						<p>{t(step.text)}</p>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<section class="wrap section">
+	<h2><Accent text={title} /></h2>
+	<ul class="items three">
+		{
+			VALUES.map((v) => (
+				<li>
+					<h3>{t(v.title)}</h3>
+					<p>{t(v.description)}</p>
+				</li>
+			))
+		}
+	</ul>
+	{link && <a class="more" href={link.href}>{link.label}</a>}
+</section>
+
+<style>
+	.support {
+		--edge: max(var(--pad), (100vw - var(--max)) / 2);
+		margin-top: var(--gap);
+		padding-block: clamp(80px, 8vw, 136px);
+		overflow: clip;
+		background: var(--color-primary);
+		color: #fff;
+	}
+	.top {
+		display: grid;
+		grid-template-columns: 7fr 5fr;
+		gap: 32px var(--col-gap);
+		align-items: end;
+	}
+	.support :is(h2, h3) {
+		color: #fff;
+	}
+	.support h2 {
+		font-size: clamp(2.75rem, 6.4vw, 6.75rem);
+		line-height: 1.02;
+	}
+	:global([lang='ar']) .support h2 {
+		line-height: 1.3;
+	}
+	.call {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 2px 14px;
+		margin-top: 28px;
+		padding: 14px 26px;
+		background: #fff;
+		border-radius: var(--r);
+		color: var(--color-primary);
+		transition: background 0.2s;
+	}
+	.call bdi {
+		color: var(--color-ink);
+		font-size: 1.375rem;
+		font-weight: 500;
+	}
+	.call:hover {
+		background: #dcedfb;
+	}
+	.support :focus-visible {
+		outline-color: #fff;
+	}
+
+	/* The line starts at handover and runs off the page. */
+	ol {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		gap: 32px;
+		margin-top: clamp(64px, 7vw, 116px);
+	}
+	ol::before {
+		content: '';
+		position: absolute;
+		top: 9px;
+		inset-inline: 0 calc(var(--edge) * -1);
+		height: 6px;
+		background: #fff;
+		transform-origin: left;
+	}
+	:global([dir='rtl']) .support ol::before {
+		transform-origin: right;
+	}
+	ol li {
+		position: relative;
+		padding-top: 52px;
+	}
+	ol li::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		inset-inline-start: 0;
+		width: 24px;
+		height: 24px;
+		background: var(--color-primary);
+		border: 6px solid #fff;
+		border-radius: 50%;
+	}
+	ol li:first-child::before {
+		background: #fff;
+	}
+	ol h3 {
+		font-size: 1.3125rem;
+		letter-spacing: 0;
+		line-height: 1.35;
+	}
+	ol p {
+		max-width: 22em;
+		margin-top: 10px;
+		line-height: 1.6;
+	}
+
+	.three {
+		grid-template-columns: repeat(3, 1fr);
+		margin-top: 40px;
+	}
+	.items + .more {
+		margin-top: 28px;
+	}
+
+	@media (max-width: 1100px) {
+		ol {
+			grid-template-columns: 1fr;
+			gap: 30px;
+		}
+		ol::before {
+			inset-block: 14px calc(clamp(80px, 8vw, 136px) * -1);
+			inset-inline: 9px auto;
+			width: 6px;
+			height: auto;
+			transform-origin: top !important;
+		}
+		ol li {
+			padding: 0;
+			padding-inline-start: 52px;
+		}
+		ol li::before {
+			top: 3px;
+		}
+	}
+	@media (max-width: 800px) {
+		.top,
+		.three {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.js) .support ol::before {
+			transform: scaleX(0);
+			transition: transform 1.8s var(--ease) 0.1s;
+		}
+		:global(.js) .support ol li::before {
+			scale: 0;
+			transition: scale 0.45s var(--ease) calc(var(--n) * 170ms + 0.1s);
+		}
+		:global(.js) .support ol li > * {
+			opacity: 0;
+			translate: 0 14px;
+			transition:
+				opacity 0.5s ease calc(var(--n) * 170ms + 0.25s),
+				translate 0.6s var(--ease) calc(var(--n) * 170ms + 0.25s);
+		}
+		:global(.js) .support ol.drawn::before {
+			transform: none;
+		}
+		:global(.js) .support ol.drawn li::before {
+			scale: 1;
+		}
+		:global(.js) .support ol.drawn li > * {
+			opacity: 1;
+			translate: 0 0;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) and (max-width: 1100px) {
+		:global(.js) .support ol:not(.drawn)::before {
+			transform: scaleY(0);
+		}
+	}
+</style>

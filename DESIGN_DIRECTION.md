@@ -5,8 +5,9 @@ in the client's preferred light blue and white. Replaces the earlier navy/card/V
 
 ## Foundations (`src/styles/global.css`)
 
-- **Colour:** white base; `--color-sky` is the only tint; `--color-navy` is used for one band, the
-  delivery process; `--color-primary` (logo blue) marks actions and the selected state.
+- **Colour:** white base; `--color-sky` is the only tint; `--color-navy` is used for the
+  delivery process band and the footer; `--color-primary` (logo blue) marks actions, the selected state,
+  and one full band: support (`WhyUs.astro`), the company's main strength.
 - **Type:** Readex Pro for English and Arabic, self-hosted in `public/assets/fonts` (OFL).
   Medium-weight headings, no uppercase labels.
 - **Layout:** `.wrap` (max 1520 px), `.section` (vertical rhythm), `.split` (heading / content).

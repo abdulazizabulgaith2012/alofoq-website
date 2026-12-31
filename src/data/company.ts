@@ -24,6 +24,7 @@ export const MISSION: L = {
 
 export type Value = { title: L; description: L; icon: string };
 
+/** Strengths listed after the support band (WhyUs.astro); service itself lives in data/support.ts. */
 export const VALUES: Value[] = [
 	{
 		icon: 'users',
@@ -39,14 +40,6 @@ export const VALUES: Value[] = [
 		description: {
 			en: 'Applying suitable, current technology to improve the effectiveness of every solution delivered.',
 			ar: 'استخدام تقنيات مناسبة وحديثة لتحسين فعالية كل حل يتم تقديمه.',
-		},
-	},
-	{
-		icon: 'heart',
-		title: { en: 'Best Service', ar: 'أفضل خدمة' },
-		description: {
-			en: 'A focus on customer satisfaction with a personal approach — individual attention is a company-wide priority.',
-			ar: 'التركيز على رضا العملاء باقتراب شخصي؛ فكل عميل يستحق رعاية فردية.',
 		},
 	},
 	{

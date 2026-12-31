@@ -63,7 +63,7 @@ const visuals = FEATURE_VISUALS[solution.slug];
 	<h2><Accent text={t({ en: 'What the *offering* covers', ar: 'ما يغطيه *العرض*' })} /></h2>
 	{
 		visuals ? (
-			<FeatureCards info={info} items={solution.items} visuals={visuals} />
+			<FeatureCards info={info} items={solution.items} visuals={visuals} smallFirst={solution.slug.startsWith('meeraapps')} />
 		) : (
 			<Items info={info} items={solution.items.map((item) => ({ title: item.name, text: item.description }))} />
 		)

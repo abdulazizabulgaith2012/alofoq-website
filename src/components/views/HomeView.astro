@@ -1,7 +1,6 @@
 ---
 import { HOME } from '@/data/pages/home';
 import { EVOA_DEMO } from '@/data/evoa';
-import { VALUES } from '@/data/company';
 import { getSolution } from '@/data/solutions';
 import { UI } from '@/data/ui';
 import { pick, localize, type L, type LocaleInfo } from '@/lib/locale';
@@ -12,6 +11,7 @@ import EvoaDemo from '@/components/EvoaDemo.astro';
 import HotelViewer from '@/components/HotelViewer.astro';
 import Items from '@/components/Items.astro';
 import Process from '@/components/Process.astro';
+import WhyUs from '@/components/WhyUs.astro';
 
 interface Props {
 	info: LocaleInfo;
@@ -168,13 +168,7 @@ const hotels = '/assets/images/hotels';
 	</div>
 </section>
 
-<section class="wrap section split">
-	<div>
-		<h2><Accent text={t(HOME.valuesTitle)} /></h2>
-		<a class="more" href={to('/about')}>{t({ en: 'About us', ar: 'من نحن' })}</a>
-	</div>
-	<Items info={info} items={VALUES.map((v) => ({ title: v.title, text: v.description }))} />
-</section>
+<WhyUs info={info} title={t(HOME.valuesTitle)} link={{ href: to('/about'), label: t({ en: 'About us', ar: 'من نحن' }) }} />
 
 <CTABand info={info} />
 

@@ -12,11 +12,8 @@ export const UI = {
 	contactUs: { en: 'Contact us', ar: 'اتصل بنا' } satisfies L,
 	viewAll: { en: 'View all', ar: 'عرض الكل' } satisfies L,
 	callUs: { en: 'Call us', ar: 'اتصل بنا' } satisfies L,
-	footerBlurb: {
-		en: 'ALOFOQ CCTS — a Saudi supplier of telecommunications and communications solutions since 1990. Engineering, supply, installation, and support for enterprise and hospitality environments.',
-		ar: 'شركة الأفق للاتصالات — مورد سعودي لحلول الاتصالات منذ عام 1990. هندسة وتوريد وتركيب ودعم لبيئات الأعمال والقطاع الفندقي.',
-	} satisfies L,
-	quickLinks: { en: 'Quick links', ar: 'روابط سريعة' } satisfies L,
+	company: { en: 'Company', ar: 'الشركة' } satisfies L,
+	openMap: { en: 'Open in Google Maps', ar: 'افتح في خرائط Google' } satisfies L,
 	ourSolutions: { en: 'Our solutions', ar: 'حلولنا' } satisfies L,
 	getInTouch: { en: 'Get in touch', ar: 'تواصل معنا' } satisfies L,
 	copyright: { en: 'All rights reserved.', ar: 'جميع الحقوق محفوظة.' } satisfies L,

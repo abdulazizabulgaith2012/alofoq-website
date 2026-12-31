@@ -56,6 +56,9 @@
 	.process .reveal.in .accent {
 		color: #5ab6f5;
 	}
+	.support .reveal.in .accent {
+		color: #b5dcfb;
+	}
 
 	/* Hotel viewer: the new photo wipes up over the last one. */
 	.panel.is-current {

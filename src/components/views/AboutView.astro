@@ -1,11 +1,12 @@
 ---
 import { ABOUT } from '@/data/pages/about';
-import { STORY, MISSION, BUSINESS_AREAS, CREDENTIAL, VALUES } from '@/data/company';
+import { STORY, MISSION, BUSINESS_AREAS, CREDENTIAL } from '@/data/company';
 import { pick, type L, type LocaleInfo } from '@/lib/locale';
 import PageHero from '@/components/PageHero.astro';
 import Items from '@/components/Items.astro';
 import Process from '@/components/Process.astro';
 import Accent from '@/components/Accent.astro';
+import WhyUs from '@/components/WhyUs.astro';
 import CTABand from '@/components/CTABand.astro';
 
 interface Props {
@@ -51,10 +52,7 @@ const asItems = (list: { title: L; description: L }[]) => list.map((x) => ({ tit
 	</a>
 </section>
 
-<section class="wrap section split">
-	<h2><Accent text={t({ en: 'Why organisations *choose us*', ar: 'لماذا *تختارنا* المؤسسات' })} /></h2>
-	<Items info={info} items={asItems(VALUES)} />
-</section>
+<WhyUs info={info} title={t({ en: 'Why organisations *choose us*', ar: 'لماذا *تختارنا* المؤسسات' })} />
 
 <CTABand info={info} />
 
