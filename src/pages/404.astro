@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { UI } from '@/data/ui';
 import { getLocaleInfo, pick } from '@/lib/locale';
-import Icon from '@/components/Icon.astro';
 
 const info = getLocaleInfo(Astro.url.pathname);
 ---
@@ -12,17 +11,9 @@ const info = getLocaleInfo(Astro.url.pathname);
 	description={pick(UI.notFound.message, info.locale)}
 	{info}
 >
-	<section class="shell flex min-h-[50vh] flex-col items-center justify-center py-24 text-center">
-		<span class="flex size-14 items-center justify-center rounded-2xl bg-primary-soft text-primary">
-			<Icon name="search" size={26} />
-		</span>
-		<h1 class="text-shadow-soft mt-6 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-			{pick(UI.notFound.title, info.locale)}
-		</h1>
-		<p class="mt-3 max-w-md text-muted">{pick(UI.notFound.message, info.locale)}</p>
-		<a href={info.base || '/'} class="btn-primary mt-8">
-			{pick(UI.home, info.locale)}
-			<Icon name="arrow-right" size={16} class="rtl:-scale-x-100" />
-		</a>
+	<section class="wrap grid min-h-[60vh] content-center justify-items-start gap-6 py-24">
+		<h1>{pick(UI.notFound.title, info.locale)}</h1>
+		<p class="lead">{pick(UI.notFound.message, info.locale)}</p>
+		<a href={info.base || '/'} class="btn">{pick(UI.home, info.locale)}</a>
 	</section>
 </BaseLayout>

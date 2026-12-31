@@ -1,70 +1,46 @@
 ---
 import { ENTERPRISE } from '@/data/pages/industries';
 import { SOLUTIONS } from '@/data/solutions';
-import { UI } from '@/data/ui';
-import { pick, localize, type LocaleInfo } from '@/lib/locale';
-import Icon from '@/components/Icon.astro';
+import { pick, type L, type LocaleInfo } from '@/lib/locale';
 import PageHero from '@/components/PageHero.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
+import Items from '@/components/Items.astro';
+import Accent from '@/components/Accent.astro';
 import CTABand from '@/components/CTABand.astro';
 
 interface Props {
 	info: LocaleInfo;
 }
 const { info } = Astro.props;
-const mitel = SOLUTIONS.find((s) => s.slug === 'mitel-enterprise-communications')!;
-const conferencing = SOLUTIONS.find((s) => s.slug === 'video-conferencing')!;
-const evoa = SOLUTIONS.find((s) => s.slug === 'meeraapps-evoa-voice-operations')!;
+const t = (v: L) => pick(v, info.locale);
+const slugs = ['mitel-enterprise-communications', 'meeraapps-evoa-voice-operations', 'video-conferencing'];
+const solutions = SOLUTIONS.filter((s) => slugs.includes(s.slug));
 ---
 
 <PageHero
 	info={info}
-	title={pick(ENTERPRISE.title, info.locale)}
-	subtitle={pick(ENTERPRISE.subtitle, info.locale)}
+	title={t(ENTERPRISE.title)}
+	subtitle={t(ENTERPRISE.subtitle)}
+	image={{ kind: 'product', src: '/assets/images/products/mitel/mitel-6920.webp', alt: 'Mitel 6920' }}
 />
 
-<section class="section">
-	<div class="shell grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-		<div>
-			<SectionHeading title={pick(ENTERPRISE.pointsTitle, info.locale)} />
-			<ul class="mt-8 space-y-4">
-				{
-					ENTERPRISE.points.map((point) => (
-						<li class="flex items-start gap-3">
-							<span class="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
-								<Icon name="check" size={14} strokeWidth={2.5} />
-							</span>
-							<span class="text-[1.125rem] leading-relaxed text-body">{pick(point, info.locale)}</span>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-		<div class="grid gap-5 self-start">
-			{
-				[mitel, evoa, conferencing].map((solution, i) => (
-					<a
-						href={localize(info, `/solutions/${solution.slug}`)}
-						data-reveal
-						style={`--reveal-delay: ${Math.min(i * 70, 420)}ms`}
-						class="card card-aura group flex items-start gap-4 p-6 hover:-translate-y-0.5"
-					>
-						<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-							<Icon name={solution.icon} size={22} />
-						</span>
-						<span>
-							<span class="block text-base font-semibold text-ink group-hover:text-primary">
-								{pick(solution.title, info.locale)}
-							</span>
-							<span class="mt-1.5 block text-sm leading-relaxed text-muted">
-								{pick(solution.tagline, info.locale)}
-							</span>
-						</span>
-					</a>
-				))
-			}
-		</div>
-	</div>
+<section class="wrap section split">
+	<h2><Accent text={t(ENTERPRISE.pointsTitle)} /></h2>
+	<ul class="points">{ENTERPRISE.points.map((point) => <li>{t(point)}</li>)}</ul>
+</section>
+
+<section class="wrap section">
+	<Items info={info} level={2} items={solutions.map((s) => ({ title: s.title, text: s.tagline, href: `/solutions/${s.slug}` }))} />
 </section>
 
 <CTABand info={info} />
+
+<style>
+	.points {
+		color: var(--color-ink);
+		font-size: clamp(1.125rem, 1.3vw, 1.375rem);
+		line-height: 1.6;
+	}
+	.points li {
+		padding: 9px 0;
+	}
+</style>

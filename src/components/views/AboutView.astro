@@ -1,139 +1,73 @@
 ---
 import { ABOUT } from '@/data/pages/about';
-import { STORY, MISSION, BUSINESS_AREAS, CREDENTIAL } from '@/data/company';
-import { UI } from '@/data/ui';
-import { pick, type LocaleInfo } from '@/lib/locale';
-import Icon from '@/components/Icon.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
+import { STORY, MISSION, BUSINESS_AREAS, CREDENTIAL, VALUES } from '@/data/company';
+import { pick, type L, type LocaleInfo } from '@/lib/locale';
 import PageHero from '@/components/PageHero.astro';
-import LifecycleStrip from '@/components/LifecycleStrip.astro';
-import ValueGrid from '@/components/ValueGrid.astro';
+import Items from '@/components/Items.astro';
+import Process from '@/components/Process.astro';
+import Accent from '@/components/Accent.astro';
 import CTABand from '@/components/CTABand.astro';
 
 interface Props {
 	info: LocaleInfo;
 }
 const { info } = Astro.props;
+const t = (v: L) => pick(v, info.locale);
+const asItems = (list: { title: L; description: L }[]) => list.map((x) => ({ title: x.title, text: x.description }));
 ---
 
-<PageHero
-	info={info}
-	title={pick(ABOUT.title, info.locale)}
-	subtitle={pick(ABOUT.subtitle, info.locale)}
-/>
+<PageHero info={info} title={t(ABOUT.title)} subtitle={t(ABOUT.subtitle)} />
 
-<!-- Story -->
-<section class="section">
-	<div class="shell grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-		<div>
-			<SectionHeading title={pick({ en: 'Our story', ar: 'قصتنا' }, info.locale)} />
-			<div class="mt-6 space-y-4 text-[1.125rem] font-bold leading-relaxed text-body">
-				{STORY.map((paragraph) => <p>{pick(paragraph, info.locale)}</p>)}
-			</div>
-		</div>
-		<div class="rounded-2xl bg-gradient-to-br from-navy via-navy-soft to-primary p-8 text-white sm:p-10">
-			<span class="flex size-11 items-center justify-center rounded-xl bg-white/10 text-accent">
-				<Icon name="target" size={22} />
-			</span>
-			<h2 class="text-shadow-deep mt-5 font-display text-2xl font-extrabold tracking-tight text-white sm:text-[1.75rem]">
-				{pick({ en: 'Our mission', ar: 'رسالتنا' }, info.locale)}
-			</h2>
-			<p class="mt-4 text-lg leading-relaxed text-slate-200 sm:text-xl">{pick(MISSION, info.locale)}</p>
-		</div>
-	</div>
+<section class="wrap section split">
+	<h2><Accent text={t({ en: 'Our *story*', ar: '*قصتنا*' })} /></h2>
+	<div class="prose">{STORY.map((paragraph) => <p>{t(paragraph)}</p>)}</div>
 </section>
 
-<!-- Business areas -->
-<section class="section bg-surface/60">
-	<div class="shell">
-		<SectionHeading
-			title={pick({ en: 'Four business areas', ar: 'أربعة مجالات أعمال' }, info.locale)}
-			subtitle={pick(
-				{
-					en: 'The core areas defined in the company profile, delivered as one integrated capability.',
-					ar: 'المجالات الأساسية الأربعة المحددة في ملف الشركة، وتُقدَّم كقدرة متكاملة واحدة.',
-				},
-				info.locale,
-			)}
-		/>
-		<div class="mt-10 grid gap-5 sm:grid-cols-2">
-			{
-				BUSINESS_AREAS.map((area, i) => (
-					<div
-						data-reveal
-						style={`--reveal-delay: ${Math.min(i * 70, 420)}ms`}
-						class="card flex gap-4 p-6"
-					>
-						<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-							<Icon name={area.icon} size={22} />
-						</span>
-						<div>
-							<h3 class="text-base font-semibold text-ink">{pick(area.title, info.locale)}</h3>
-							<p class="mt-1.5 text-sm leading-relaxed text-muted">{pick(area.description, info.locale)}</p>
-						</div>
-					</div>
-				))
-			}
-		</div>
-	</div>
+<section class="wrap section split">
+	<h2><Accent text={t({ en: 'Our *mission*', ar: '*رسالتنا*' })} /></h2>
+	<p class="lead">{t(MISSION)}</p>
 </section>
 
-<!-- Delivery approach -->
-<section class="section">
-	<div class="shell">
-		<SectionHeading
-			title={pick(ABOUT.deliveryTitle, info.locale)}
-			subtitle={pick(ABOUT.deliveryBody, info.locale)}
-		/>
-		<div class="mt-10">
-			<LifecycleStrip info={info} />
-		</div>
-	</div>
+<section class="wrap section split">
+	<h2><Accent text={t({ en: '*Four* business areas', ar: '*أربعة* مجالات أعمال' })} /></h2>
+	<Items info={info} items={asItems(BUSINESS_AREAS)} />
 </section>
 
-<!-- Commitment + credential -->
-<section class="section bg-surface/60">
-	<div class="shell grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-		<div>
-			<SectionHeading title={pick(ABOUT.commitmentTitle, info.locale)} />
-			<p class="mt-6 text-[1.125rem] leading-relaxed text-body">{pick(ABOUT.commitmentBody, info.locale)}</p>
-		</div>
-		<div class="card overflow-hidden">
-			<div class="border-b border-line bg-white p-6">
-				<div class="flex items-center gap-3">
-					<span class="flex size-10 items-center justify-center rounded-full bg-primary-soft text-primary">
-						<Icon name="shield-check" size={20} />
-					</span>
-					<h3 class="text-base font-bold text-ink">{pick(CREDENTIAL.title, info.locale)}</h3>
-				</div>
-				<p class="mt-3 text-sm leading-relaxed text-muted">{pick(CREDENTIAL.summary, info.locale)}</p>
-			</div>
-			<a href={CREDENTIAL.image} class="group block bg-surface p-4" target="_blank" rel="noopener">
-				<img
-					src={CREDENTIAL.image}
-					alt={pick(CREDENTIAL.imageAlt, info.locale)}
-					width="978"
-					height="727"
-					loading="lazy"
-					class="mx-auto max-h-72 w-auto rounded-lg border border-line bg-white object-contain shadow-sm transition-transform group-hover:scale-[1.01]"
-				/>
-				<span class="mt-3 flex items-center justify-center gap-1.5 text-sm font-semibold text-primary">
-					{pick({ en: 'View the authorization letter', ar: 'عرض خطاب الاعتماد' }, info.locale)}
-					<Icon name="arrow-right" size={15} class="rtl:-scale-x-100" />
-				</span>
-			</a>
-		</div>
-	</div>
+<Process info={info} title={t(ABOUT.deliveryTitle)} body={t(ABOUT.deliveryBody)} />
+
+<section class="wrap section split">
+	<h2><Accent text={t(ABOUT.commitmentTitle)} /></h2>
+	<p class="lead">{t(ABOUT.commitmentBody)}</p>
 </section>
 
-<!-- Values -->
-<section class="section">
-	<div class="shell">
-		<SectionHeading title={pick({ en: 'Why organisations choose us', ar: 'لماذا تختارنا المؤسسات' }, info.locale)} align="center" />
-		<div class="mt-12">
-			<ValueGrid info={info} />
-		</div>
+<section class="wrap section split credential">
+	<div>
+		<h2>{t(CREDENTIAL.title)}</h2>
+		<p class="lead">{t(CREDENTIAL.summary)}</p>
 	</div>
+	<a href={CREDENTIAL.image} target="_blank" rel="noopener">
+		<img src={CREDENTIAL.image} alt={t(CREDENTIAL.imageAlt)} width="978" height="727" loading="lazy" />
+		<span class="more">{t({ en: 'View the authorization letter', ar: 'عرض خطاب الاعتماد' })}</span>
+	</a>
+</section>
+
+<section class="wrap section split">
+	<h2><Accent text={t({ en: 'Why organisations *choose us*', ar: 'لماذا *تختارنا* المؤسسات' })} /></h2>
+	<Items info={info} items={asItems(VALUES)} />
 </section>
 
 <CTABand info={info} />
+
+<style>
+	.credential {
+		align-items: center;
+	}
+	.credential .lead {
+		margin-top: 22px;
+	}
+	.credential img {
+		width: 100%;
+		border: 1px solid var(--color-line);
+		border-radius: var(--r);
+	}
+</style>

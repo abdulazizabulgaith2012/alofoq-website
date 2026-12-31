@@ -23,7 +23,7 @@ export const CONTACT = {
 	phoneOfficeDisplay: '+966 12 683 6126',
 	address: {
 		en: 'Al Ghafari Plaza, P.O. Box 53275, Jeddah, Kingdom of Saudi Arabia',
-		ar: 'ص.ب 53275، Al Ghafari Plaza، جدة، المملكة العربية السعودية',
+		ar: 'الغفاري بلازا، ص.ب 53275، جدة، المملكة العربية السعودية',
 	} satisfies L,
 	city: {
 		en: 'Jeddah, Saudi Arabia',

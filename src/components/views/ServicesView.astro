@@ -1,91 +1,43 @@
 ---
 import { SERVICES_PAGE } from '@/data/pages/misc';
 import { SERVICES, SUPPORT_COMMITMENTS } from '@/data/services';
-import { pick, type LocaleInfo } from '@/lib/locale';
-import Icon from '@/components/Icon.astro';
+import { pick, type L, type LocaleInfo } from '@/lib/locale';
 import PageHero from '@/components/PageHero.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
-import LifecycleStrip from '@/components/LifecycleStrip.astro';
+import Items from '@/components/Items.astro';
+import Process from '@/components/Process.astro';
+import Accent from '@/components/Accent.astro';
 import CTABand from '@/components/CTABand.astro';
 
 interface Props {
 	info: LocaleInfo;
 }
 const { info } = Astro.props;
+const t = (v: L) => pick(v, info.locale);
+const asItems = (list: { title: L; description: L }[]) => list.map((x) => ({ title: x.title, text: x.description }));
 ---
 
-<PageHero
-	info={info}
-	title={pick(SERVICES_PAGE.title, info.locale)}
-	subtitle={pick(SERVICES_PAGE.subtitle, info.locale)}
-/>
+<PageHero info={info} title={t(SERVICES_PAGE.title)} subtitle={t(SERVICES_PAGE.subtitle)} />
 
-<!-- Lifecycle -->
-<section class="section">
-	<div class="shell">
-		<SectionHeading
-			title={pick(SERVICES_PAGE.lifecycleTitle, info.locale)}
-			subtitle={pick(SERVICES_PAGE.lifecycleBody, info.locale)}
-		/>
-		<div class="mt-10">
-			<LifecycleStrip info={info} />
-		</div>
-	</div>
+<section class="wrap section split">
+	<h2><Accent text={t(SERVICES_PAGE.catalogueTitle)} /></h2>
+	<Items info={info} items={asItems(SERVICES)} />
 </section>
 
-<!-- Service catalogue -->
-<section class="section bg-surface/60">
-	<div class="shell">
-		<SectionHeading title={pick(SERVICES_PAGE.catalogueTitle, info.locale)} />
-		<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-			{
-				SERVICES.map((service, i) => (
-					<div
-						data-reveal
-						style={`--reveal-delay: ${Math.min(i * 70, 420)}ms`}
-						class="card p-6"
-					>
-						<span class="flex size-10 items-center justify-center rounded-lg bg-primary-soft text-primary">
-							<Icon name={service.icon} size={20} />
-						</span>
-						<h3 class="mt-4 text-[1.125rem] font-semibold text-ink">{pick(service.title, info.locale)}</h3>
-						<p class="mt-2 text-sm leading-relaxed text-muted">{pick(service.description, info.locale)}</p>
-					</div>
-				))
-			}
-		</div>
-	</div>
-</section>
+<Process info={info} title={t(SERVICES_PAGE.lifecycleTitle)} body={t(SERVICES_PAGE.lifecycleBody)} />
 
-<!-- Support commitments -->
-<section class="section">
-	<div class="shell">
-		<SectionHeading
-			title={pick(SERVICES_PAGE.commitmentsTitle, info.locale)}
-			subtitle={pick(SERVICES_PAGE.commitmentsBody, info.locale)}
-		/>
-		<div class="mt-10 grid gap-5 sm:grid-cols-2">
-			{
-				SUPPORT_COMMITMENTS.map((commitment, i) => (
-					<div
-						data-reveal
-						style={`--reveal-delay: ${Math.min(i * 70, 420)}ms`}
-						class="card flex gap-4 p-6"
-					>
-						<span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-							<Icon name={commitment.icon} size={22} />
-						</span>
-						<div>
-							<h3 class="text-base font-semibold text-ink">{pick(commitment.title, info.locale)}</h3>
-							<p class="mt-1.5 text-sm leading-relaxed text-muted">
-								{pick(commitment.description, info.locale)}
-							</p>
-						</div>
-					</div>
-				))
-			}
-		</div>
+<section class="wrap section split">
+	<div>
+		<h2><Accent text={t(SERVICES_PAGE.commitmentsTitle)} /></h2>
+		<p class="intro">{t(SERVICES_PAGE.commitmentsBody)}</p>
 	</div>
+	<Items info={info} items={asItems(SUPPORT_COMMITMENTS)} />
 </section>
 
 <CTABand info={info} />
+
+<style>
+	.intro {
+		max-width: 32em;
+		margin-top: 22px;
+	}
+</style>

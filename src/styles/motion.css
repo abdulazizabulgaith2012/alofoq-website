@@ -1,0 +1,215 @@
+/*
+  All site motion. Everything sits behind no-preference, and .reveal is only added
+  by motion.ts, so content stays visible without JavaScript or with reduced motion.
+  Effects are finite: nothing loops.
+*/
+.panel.is-current {
+	z-index: 1;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+	/* Pages cross-fade; the header stays still. */
+	@view-transition {
+		navigation: auto;
+	}
+	.site-header {
+		view-transition-name: site-header;
+		transition: box-shadow 0.3s;
+	}
+	.scrolled .site-header {
+		box-shadow: 0 12px 28px -22px rgb(10 30 70 / 0.45);
+	}
+
+	/* Headline: words rise in turn, then the marked ones turn blue. */
+	.word {
+		display: inline-block;
+		animation: rise 0.7s var(--ease) calc(var(--i) * 60ms) both;
+	}
+	.word.accent {
+		animation:
+			rise 0.7s var(--ease) calc(var(--i) * 60ms) both,
+			tint 0.7s ease calc(var(--i) * 60ms + 0.5s) both;
+	}
+	:is(.hero-copy, .hero-text) > :is(.lead, .actions) {
+		animation: rise 0.7s var(--ease) 0.4s both;
+	}
+	.hero-copy > .actions {
+		animation-delay: 0.5s;
+	}
+	.page-hero .product {
+		animation: slide 0.9s var(--ease) 0.15s both;
+	}
+
+	/* Scroll reveals */
+	.reveal:not(.in) {
+		opacity: 0;
+	}
+	.reveal.in {
+		animation: rise 0.7s var(--ease) var(--delay, 0ms) both;
+	}
+	.reveal .accent {
+		color: inherit;
+	}
+	.reveal.in .accent {
+		color: var(--color-primary);
+		transition: color 0.7s ease 0.45s;
+	}
+	.process .reveal.in .accent {
+		color: #5ab6f5;
+	}
+
+	/* Hotel viewer: the new photo wipes up over the last one. */
+	.panel.is-current {
+		animation: wipe 0.6s var(--ease);
+	}
+	.panel.is-current .shot {
+		animation: settle-photo 1s var(--ease);
+	}
+	.city button {
+		transition:
+			color 0.2s,
+			translate 0.3s var(--ease);
+	}
+	.city [aria-pressed='true'] {
+		translate: 8px 0;
+	}
+	[dir='rtl'] .city [aria-pressed='true'] {
+		translate: -8px 0;
+	}
+
+	/* Process dots light up as the line reaches them. */
+	.js .process li::before {
+		scale: 0;
+		transition: scale 0.4s var(--ease);
+		transition-delay: calc(var(--n, 0) * 160ms);
+	}
+	.js .process .drawn li::before {
+		scale: 1;
+	}
+
+	/* Link rows and buttons */
+	.rows a {
+		position: relative;
+	}
+	.rows a::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 -1px;
+		height: 2px;
+		background: var(--color-primary);
+		scale: 0 1;
+		transform-origin: left;
+		transition: scale 0.5s var(--ease);
+	}
+	[dir='rtl'] .rows a::after {
+		transform-origin: right;
+	}
+	.rows a:is(:hover, :focus-visible)::after {
+		scale: 1 1;
+	}
+	.rows :is(h2, h3) {
+		transition:
+			color 0.2s,
+			translate 0.4s var(--ease);
+	}
+	.rows a:hover :is(h2, h3) {
+		translate: 10px 0;
+	}
+	[dir='rtl'] .rows a:hover :is(h2, h3) {
+		translate: -10px 0;
+	}
+	.btn {
+		transition:
+			background 0.2s,
+			color 0.2s,
+			border-color 0.2s,
+			scale 0.15s;
+	}
+	.btn:active {
+		scale: 0.97;
+	}
+	.nav-panel {
+		translate: 0 -6px;
+		transition:
+			opacity 0.2s,
+			translate 0.3s var(--ease);
+	}
+	.nav-group:is(:hover, :focus-within) .nav-panel {
+		translate: 0 0;
+	}
+
+	/* Pointer-led depth: values set in motion.ts */
+	.hero-photo img {
+		scale: 1.05;
+		translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -10px);
+		transition: translate 0.8s var(--ease);
+	}
+	[data-phone] {
+		transform: perspective(900px) rotateY(calc(var(--px, 0) * 14deg)) rotateX(calc(var(--py, 0) * -9deg));
+		transition: transform 0.5s var(--ease);
+	}
+	[data-phone].swap {
+		animation: slide 0.5s var(--ease);
+	}
+
+	/* iLink diagram: a signal runs down each line. */
+	.ilink path.signal {
+		stroke: var(--color-primary);
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-dasharray: 12 200;
+		stroke-dashoffset: 14;
+	}
+	.ilink path.signal.run {
+		animation: signal 1.3s ease-in-out var(--delay, 0ms) var(--times, 1);
+	}
+	.ilink li {
+		transition:
+			color 0.2s,
+			translate 0.3s var(--ease);
+	}
+	.ilink li:hover {
+		color: var(--color-primary);
+		translate: 6px 0;
+	}
+	[dir='rtl'] .ilink li:hover {
+		translate: -6px 0;
+	}
+}
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+}
+@keyframes slide {
+	from {
+		opacity: 0;
+		translate: 40px 0;
+	}
+}
+@keyframes tint {
+	from {
+		color: var(--color-ink);
+	}
+}
+@keyframes wipe {
+	from {
+		clip-path: inset(100% 0 0 0);
+	}
+	to {
+		clip-path: inset(0);
+	}
+}
+@keyframes settle-photo {
+	from {
+		transform: scale(1.12);
+	}
+}
+@keyframes signal {
+	from {
+		stroke-dashoffset: 14;
+	}
+	to {
+		stroke-dashoffset: -102;
+	}
+}

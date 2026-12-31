@@ -1,9 +1,11 @@
 ---
 import '@/styles/global.css';
+import '@/styles/motion.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import { SITE } from '@/data/site';
-import { getLocaleInfo, type LocaleInfo } from '@/lib/locale';
+import { UI } from '@/data/ui';
+import { getLocaleInfo, pick, type LocaleInfo } from '@/lib/locale';
 
 interface Props {
 	/** Full page title (already localized). */
@@ -80,6 +82,7 @@ const jsonLd = {
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={new URL('/assets/branding/og-image.png', SITE.url).href} />
 
+		<link rel="preload" as="font" type="font/woff2" href={`/assets/fonts/readex-${info.isArabic ? 'arabic' : 'latin'}.woff2`} crossorigin />
 		<link rel="icon" type="image/png" sizes="32x32" href="/assets/branding/favicon-32.png" />
 		<link rel="icon" type="image/png" sizes="192x192" href="/assets/branding/favicon-192.png" />
 		<link rel="apple-touch-icon" href="/assets/branding/apple-touch-icon.png" />
@@ -90,9 +93,9 @@ const jsonLd = {
 	<body class="flex min-h-screen flex-col">
 		<a
 			href="#main"
-			class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-white"
+			class="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-3 focus:text-ink"
 		>
-			Skip to content
+			{pick(UI.skipToContent, info.locale)}
 		</a>
 		<Header info={info} />
 		<main id="main" class="flex-1">
@@ -101,30 +104,6 @@ const jsonLd = {
 		<Footer info={info} />
 		<script>
 			import '../scripts/motion.ts';
-		</script>
-		<script>
-			// Scroll state for the light-blue backdrop, plus scroll-depth intensity:
-			// --wash-deep ramps 0 → 0.85 as the reader travels down the page.
-			const root = document.documentElement;
-			let ticking = false;
-			const update = () => {
-				ticking = false;
-				const max = root.scrollHeight - window.innerHeight;
-				const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-				root.style.setProperty('--wash-deep', (progress * 0.85).toFixed(3));
-				root.classList.toggle('scrolled', window.scrollY > 60);
-			};
-			window.addEventListener(
-				'scroll',
-				() => {
-					if (!ticking) {
-						ticking = true;
-						requestAnimationFrame(update);
-					}
-				},
-				{ passive: true }
-			);
-			update();
 		</script>
 	</body>
 </html>

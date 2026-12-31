@@ -1,8 +1,7 @@
 ---
 import { CONTACT_PAGE } from '@/data/pages/contact';
 import { CONTACT } from '@/data/site';
-import { pick, type LocaleInfo } from '@/lib/locale';
-import Icon from '@/components/Icon.astro';
+import { pick, type L, type LocaleInfo } from '@/lib/locale';
 import PageHero from '@/components/PageHero.astro';
 import ContactForm from '@/components/ContactForm.astro';
 
@@ -10,94 +9,70 @@ interface Props {
 	info: LocaleInfo;
 }
 const { info } = Astro.props;
+const t = (v: L) => pick(v, info.locale);
 
 const rows = [
-	{
-		icon: 'phone',
-		label: pick(CONTACT_PAGE.mobileLabel, info.locale),
-		value: CONTACT.phoneMobileDisplay,
-		href: `tel:${CONTACT.phoneMobile}`,
-		ltr: true,
-	},
-	{
-		icon: 'phone',
-		label: pick(CONTACT_PAGE.officeLabel, info.locale),
-		value: CONTACT.phoneOfficeDisplay,
-		href: `tel:${CONTACT.phoneOffice}`,
-		ltr: true,
-	},
-	{
-		icon: 'mail',
-		label: pick(CONTACT_PAGE.emailLabel, info.locale),
-		value: CONTACT.email,
-		href: `mailto:${CONTACT.email}`,
-		ltr: true,
-	},
-	{
-		icon: 'map-pin',
-		label: pick(CONTACT_PAGE.addressLabel, info.locale),
-		value: pick(CONTACT.address, info.locale),
-	},
+	{ label: CONTACT_PAGE.mobileLabel, value: CONTACT.phoneMobileDisplay, href: `tel:${CONTACT.phoneMobile}` },
+	{ label: CONTACT_PAGE.officeLabel, value: CONTACT.phoneOfficeDisplay, href: `tel:${CONTACT.phoneOffice}` },
+	{ label: CONTACT_PAGE.emailLabel, value: CONTACT.email, href: `mailto:${CONTACT.email}` },
 ];
 ---
 
-<PageHero
-	info={info}
-	title={pick(CONTACT_PAGE.title, info.locale)}
-	subtitle={pick(CONTACT_PAGE.subtitle, info.locale)}
-/>
+<PageHero info={info} title={t(CONTACT_PAGE.title)} subtitle={t(CONTACT_PAGE.subtitle)} />
 
-<section class="section">
-	<div class="shell grid gap-10 lg:grid-cols-5">
-		<div class="min-w-0 lg:col-span-2">
-			<div class="card p-7">
-				<h2 class="text-lg font-bold text-ink">{pick(CONTACT_PAGE.infoTitle, info.locale)}</h2>
-				<ul class="mt-6 space-y-5">
-					{
-						rows.map((row) => (
-							<li class="flex items-start gap-4">
-								<span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-									<Icon name={row.icon} size={19} />
-								</span>
-								<div class="min-w-0">
-									<p class="text-xs font-semibold tracking-wide text-muted uppercase">{row.label}</p>
-									{row.href ? (
-										<a
-											href={row.href}
-											class="mt-0.5 block break-words text-[1.125rem] font-semibold text-ink hover:text-primary"
-											dir={row.ltr ? 'ltr' : undefined}
-										>
-											{row.value}
-										</a>
-									) : (
-										<p class="mt-0.5 text-[1.125rem] font-semibold text-ink">{row.value}</p>
-									)}
-								</div>
-							</li>
-						))
-					}
-				</ul>
+<section class="wrap section split">
+	<div>
+		<h2>{t(CONTACT_PAGE.infoTitle)}</h2>
+		<dl>
+			{
+				rows.map((row) => (
+					<div>
+						<dt>{t(row.label)}</dt>
+						<dd><a href={row.href} dir="ltr">{row.value}</a></dd>
+					</div>
+				))
+			}
+			<div>
+				<dt>{t(CONTACT_PAGE.addressLabel)}</dt>
+				<dd>{t(CONTACT.address)}</dd>
 			</div>
-			<div class="mt-6 rounded-xl border border-line bg-surface p-5 text-sm leading-relaxed text-muted">
-				{
-					pick(
-						{
-							en: 'Prefer to talk? Call the office during working hours, or send an enquiry and we will respond as soon as possible.',
-							ar: 'تفضل بالحديث؟ اتصل بالمكتب خلال ساعات العمل، أو أرسل استفسارًا وسنرد عليك في أقرب وقت ممكن.',
-						},
-						info.locale,
-					)
-				}
-			</div>
-		</div>
-		<div class="min-w-0 lg:col-span-3">
-			<div class="card p-7 sm:p-9">
-				<h2 class="text-lg font-bold text-ink">{pick(CONTACT_PAGE.form.title, info.locale)}</h2>
-				<p class="mt-1.5 text-sm text-muted">{pick(CONTACT_PAGE.form.intro, info.locale)}</p>
-				<div class="mt-7">
-					<ContactForm info={info} />
-				</div>
-			</div>
-		</div>
+		</dl>
+	</div>
+	<div>
+		<h2>{t(CONTACT_PAGE.form.title)}</h2>
+		<p class="intro">{t(CONTACT_PAGE.form.intro)}</p>
+		<ContactForm info={info} />
 	</div>
 </section>
+
+<style>
+	h2 {
+		font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+	}
+	dl {
+		display: grid;
+		gap: 24px;
+		margin-top: 32px;
+	}
+	dd {
+		color: var(--color-ink);
+		font-size: 1.25rem;
+		line-height: 1.5;
+		overflow-wrap: anywhere;
+	}
+	dd a {
+		display: inline-block;
+		padding: 6px 0;
+	}
+	dd a:hover {
+		color: var(--color-primary);
+	}
+	.intro {
+		margin: 12px 0 32px;
+	}
+	@media (max-width: 800px) {
+		.split {
+			gap: 64px;
+		}
+	}
+</style>

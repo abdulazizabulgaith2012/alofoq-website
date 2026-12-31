@@ -1,43 +1,37 @@
 ---
 import type { LocaleInfo } from '@/lib/locale';
+import Accent from './Accent.astro';
 
 interface Props {
 	info: LocaleInfo;
 	title: string;
 	subtitle?: string;
 	crumbs?: { label: string; href?: string }[];
+	/** Product shot (shown whole on the tint) or photo (fills its half). */
+	image?: { src: string; alt: string; kind: 'product' | 'photo' };
 }
-const { info, title, subtitle, crumbs = [] } = Astro.props;
+const { title, subtitle, crumbs = [], image } = Astro.props;
 ---
 
-<section class="band-page band-dots relative overflow-hidden bg-navy">
-	<div class="shell relative py-16 md:py-24">
-		{
-			crumbs.length > 0 && (
-				<nav aria-label="Breadcrumb" class="hero-in mb-6" style="animation-delay:0ms">
-					<ol class="flex flex-wrap items-center gap-1.5 text-sm text-slate-400">
-						{crumbs.map((crumb, i) => (
-							<li class="flex items-center gap-1.5">
-								{crumb.href ? (
-									<a href={crumb.href} class="transition-colors hover:text-white">
-										{crumb.label}
-									</a>
-								) : (
-									<span class="font-medium text-white" aria-current="page">
-										{crumb.label}
-									</span>
-								)}
-								{i < crumbs.length - 1 && <span aria-hidden="true" class="text-white/30">/</span>}
-							</li>
-						))}
-					</ol>
-				</nav>
-			)
-		}
-		<span class="hero-in block h-1 w-14 rounded-full bg-gradient-to-r from-accent to-primary" style="animation-delay:70ms" aria-hidden="true"></span>
-		<h1 class="hero-in text-shadow-deep mt-5 max-w-3xl text-balance text-3xl font-display font-extrabold tracking-tight text-white sm:text-5xl" style="animation-delay:140ms">
-			{title}
-		</h1>
-		{subtitle && <p class="hero-in mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg" style="animation-delay:200ms">{subtitle}</p>}
+<section class:list={['page-hero', image && 'has-image', image?.kind === 'photo' && 'is-photo']}>
+	<div class="wrap">
+		<div class="hero-text">
+			{
+				crumbs.length > 0 && (
+					<nav aria-label="Breadcrumb">
+						<ol class="crumbs">
+							{crumbs.map((crumb) => (
+								<li>
+									<a href={crumb.href}>{crumb.label}</a> <span aria-hidden="true">/</span>
+								</li>
+							))}
+						</ol>
+					</nav>
+				)
+			}
+			<h1><Accent text={title} words /></h1>
+			{subtitle && <p class="lead">{subtitle}</p>}
+		</div>
+		{image && <img class={image.kind} src={image.src} alt={image.alt} fetchpriority="high" />}
 	</div>
 </section>

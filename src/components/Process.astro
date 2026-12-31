@@ -1,0 +1,42 @@
+---
+import Accent from './Accent.astro';
+import { LIFECYCLE } from '@/data/services';
+import { pick, type LocaleInfo } from '@/lib/locale';
+
+interface Props {
+	info: LocaleInfo;
+	title: string;
+	body?: string;
+}
+const { info, title, body } = Astro.props;
+---
+
+<section class="process">
+	<div class="wrap">
+		<h2><Accent text={title} /></h2>
+		{body && <p class="lead">{body}</p>}
+		<ol>
+			{
+				LIFECYCLE.map((step) => (
+					<li>
+						<h3>{pick(step.title, info.locale)}</h3>
+						<p>{pick(step.description, info.locale)}</p>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<script>
+	const line = document.querySelector('.process ol');
+	if (line)
+		new IntersectionObserver(
+			([entry], observer) => {
+				if (!entry.isIntersecting) return;
+				line.classList.add('drawn');
+				observer.disconnect();
+			},
+			{ threshold: 0.25 }
+		).observe(line);
+</script>

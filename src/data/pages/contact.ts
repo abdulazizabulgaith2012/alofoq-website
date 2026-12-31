@@ -2,7 +2,7 @@ import type { L } from '@/lib/locale';
 
 /** Contact page & form copy (both locales). */
 export const CONTACT_PAGE = {
-	title: { en: 'Contact us', ar: 'اتصل بنا' } satisfies L,
+	title: { en: '*Contact* us', ar: '*اتصل* بنا' } satisfies L,
 	subtitle: {
 		en: 'Tell us about your requirement — our team responds to every enquiry.',
 		ar: 'أخبرنا باحتياجك — يرد فريقنا على كل استفسار.',

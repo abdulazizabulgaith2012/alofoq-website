@@ -1,0 +1,16 @@
+---
+/** Heading text with *marked* words in brand blue. `words` also splits it so each word can animate in. */
+interface Props {
+	text: string;
+	words?: boolean;
+}
+const { text, words = false } = Astro.props;
+let n = 0;
+const parts = text.split('*').flatMap((part, i) => {
+	const accent = i % 2 === 1;
+	const pieces = words ? part.split(/(\s+)/) : [part];
+	return pieces.filter(Boolean).map((t) => ({ t, accent, i: words && t.trim() ? n++ : undefined }));
+});
+---
+
+{parts.map((p) => (p.accent || p.i !== undefined) && p.t.trim() ? <span class:list={[p.accent && 'accent', words && 'word']} style={p.i !== undefined ? `--i:${p.i}` : undefined}>{p.t}</span> : <Fragment>{p.t}</Fragment>)}

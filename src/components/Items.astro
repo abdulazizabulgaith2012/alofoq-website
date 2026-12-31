@@ -1,0 +1,33 @@
+---
+import { pick, localize, type L, type LocaleInfo } from '@/lib/locale';
+
+/** Titled text items. Items with an href render as full-width link rows, others as a two-column list. */
+interface Props {
+	info: LocaleInfo;
+	items: { title: L; text: L; href?: string }[];
+	level?: 2 | 3;
+}
+const { info, items, level = 3 } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
+const linked = items.some((item) => item.href);
+---
+
+<ul class={linked ? 'rows' : 'items'}>
+	{
+		items.map(({ title, text, href }) => (
+			<li>
+				{href ? (
+					<a href={localize(info, href)}>
+						<Heading>{pick(title, info.locale)}</Heading>
+						<p>{pick(text, info.locale)}</p>
+					</a>
+				) : (
+					<>
+						<Heading>{pick(title, info.locale)}</Heading>
+						<p>{pick(text, info.locale)}</p>
+					</>
+				)}
+			</li>
+		))
+	}
+</ul>

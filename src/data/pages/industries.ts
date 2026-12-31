@@ -2,12 +2,12 @@ import type { L } from '@/lib/locale';
 
 /** Hospitality industry page. */
 export const HOSPITALITY = {
-	title: { en: 'Hospitality communications, end to end', ar: 'اتصالات الضيافة من البداية إلى النهاية' } satisfies L,
+	title: { en: '*Hospitality* communications, end to end', ar: 'اتصالات *الضيافة* من البداية إلى النهاية' } satisfies L,
 	subtitle: {
 		en: 'Hotels run on communication: the front desk, guestrooms, billing, and guest services. ALOFOQ supplies, installs, and supports the systems that keep them working — with more than three decades of hospitality project experience in the Kingdom.',
 		ar: 'تعتمد الفنادق على الاتصال: المكاتب الأمامية، وغرف النزلاء، والفوترة، وخدمات النزلاء. توفر الأفق وتركب وتدعم الأنظمة التي تعتمد عليها الفنادق يوميًا، بخبرة تجاوزت ثلاثة عقود في مشاريع الضيافة في المملكة.',
 	} satisfies L,
-	journeyTitle: { en: 'The guest communication cycle', ar: 'دورة اتصال النزيل' } satisfies L,
+	journeyTitle: { en: 'The *guest communication* cycle', ar: 'دورة *اتصال النزيل*' } satisfies L,
 	journeySubtitle: {
 		en: 'How documented ALOFOQ solutions map to the moments that matter in a hotel.',
 		ar: 'كيف تترجم حلول الأفق الموثقة إلى لحظات مهمة في الفندق.',
@@ -46,7 +46,7 @@ export const HOSPITALITY = {
 			solution: { en: 'TigerTMS iCharge', ar: 'TigerTMS iCharge' } satisfies L,
 		},
 	] as { step: L; body: L; solution: L }[],
-	productsTitle: { en: 'Products for the hospitality environment', ar: 'منتجات لبيئة الضيافة' } satisfies L,
+	productsTitle: { en: 'Products for the *hospitality* environment', ar: 'منتجات لبيئة *الضيافة*' } satisfies L,
 	ctaBody: {
 		en: 'Tell us about your property — we will map the right combination of telephony, software, and support to it.',
 		ar: 'أخبرنا عن منشأتك، وسنقترح مزيجًا مناسبًا من الهاتف والبرمجيات والدعم يناسبها.',
@@ -55,12 +55,12 @@ export const HOSPITALITY = {
 
 /** Enterprise industry page. */
 export const ENTERPRISE = {
-	title: { en: 'Enterprise communications that scale with your business', ar: 'اتصالات مؤسسية تتوسع مع نشاطك' } satisfies L,
+	title: { en: 'Enterprise communications that *scale with your business*', ar: 'اتصالات مؤسسية *تتوسع مع نشاطك*' } satisfies L,
 	subtitle: {
 		en: 'From a single branch to multi-site operations: ALOFOQ designs, supplies, and supports business telephony, contact centre capability, conferencing, and collaboration tools — centred on Mitel enterprise solutions.',
 		ar: 'من فرع واحد إلى عمليات متعددة المواقع: تصمم الأفق وتوريد وتدعم الهاتف المؤسسي، وقدرات مراكز الاتصال، والمؤتمرات، وأدوات العمل الجماعي — بتركيز على حلول Mitel للمؤسسات.',
 	} satisfies L,
-	pointsTitle: { en: 'What we deliver for enterprises', ar: 'ما نقدمه للمؤسسات' } satisfies L,
+	pointsTitle: { en: 'What we deliver *for enterprises*', ar: 'ما نقدمه *للمؤسسات*' } satisfies L,
 	points: [
 		{ en: 'Business telephony on Mitel MiVoice Business', ar: 'الهاتف المؤسسي على Mitel MiVoice Business' } satisfies L,
 		{ en: 'IP, analogue, and hybrid migration paths', ar: 'مسارات الانتقال نحو الهاتف الشبكي والهجين' } satisfies L,

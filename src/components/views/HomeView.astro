@@ -1,407 +1,467 @@
 ---
 import { HOME } from '@/data/pages/home';
-import { STORY, BUSINESS_AREAS, CREDENTIAL } from '@/data/company';
-import { SOLUTIONS } from '@/data/solutions';
+import { VALUES } from '@/data/company';
+import { getSolution } from '@/data/solutions';
 import { UI } from '@/data/ui';
-import { pick, localize, type LocaleInfo } from '@/lib/locale';
-import Icon from '@/components/Icon.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
-import LifecycleStrip from '@/components/LifecycleStrip.astro';
-import CustomerGrid from '@/components/CustomerGrid.astro';
-import ValueGrid from '@/components/ValueGrid.astro';
+import { pick, localize, type L, type LocaleInfo } from '@/lib/locale';
+import Accent from '@/components/Accent.astro';
 import CTABand from '@/components/CTABand.astro';
-import ProductCarousel from '@/components/ProductCarousel.astro';
+import CustomerGrid from '@/components/CustomerGrid.astro';
+import HotelViewer from '@/components/HotelViewer.astro';
+import Items from '@/components/Items.astro';
+import Process from '@/components/Process.astro';
 
 interface Props {
 	info: LocaleInfo;
 }
 const { info } = Astro.props;
+const t = (v: L) => pick(v, info.locale);
+const to = (path: string) => localize(info, path);
 
-// Two-tone hero headline: split the title around an accent phrase so the
-// emphasised words render in royal blue. Falls back to a single tone when the
-// accent phrase isn't found (keeps EN/AR safe if copy changes).
-const heroTitle = pick(HOME.hero.title, info.locale);
-const heroAccent = pick(HOME.hero.titleAccent, info.locale);
-const heroSegments = (() => {
-	if (!heroAccent || !heroTitle.includes(heroAccent)) return [{ t: heroTitle, em: false }];
-	const segs: { t: string; em: boolean }[] = [];
-	let rest = heroTitle;
-	let idx = rest.indexOf(heroAccent);
-	while (idx !== -1) {
-		if (idx > 0) segs.push({ t: rest.slice(0, idx), em: false });
-		segs.push({ t: heroAccent, em: true });
-		rest = rest.slice(idx + heroAccent.length);
-		idx = rest.indexOf(heroAccent);
+const mitel = getSolution('mitel-enterprise-communications')!;
+const tiger = getSolution('tiger-tms-hospitality-software')!;
+const otherSolutions = ['meeraapps-evoa-voice-operations', 'telematrix-hospitality-telephones', 'video-conferencing'].map(
+	(slug) => {
+		const s = getSolution(slug)!;
+		return { title: s.title, text: s.tagline, href: `/solutions/${slug}` };
 	}
-	if (rest) segs.push({ t: rest, em: false });
-	return segs;
-})();
+);
+const phones = ['6940', '6930', '6920', '6910'];
+const phoneSrc = (model: string) => `/assets/images/products/mitel/mitel-${model}.webp`;
+const hotels = '/assets/images/hotels';
 ---
 
-<!-- Hero -->
-<section class="band-page band-dots relative overflow-hidden bg-navy">
-	<div data-vanta-hero class="absolute inset-0" aria-hidden="true"></div>
-	<!-- Navy scrim: keeps the lit wave facets in the #0A1E46 range and lifts text contrast -->
-	<div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy/50 via-navy/45 to-navy/70" aria-hidden="true"></div>
-
-	<div class="shell relative z-10 grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2">
-		<div>
-			<p class="pill hero-in" style="animation-delay:0ms">
-				<span>EST. {1990}</span>
-				<span class="text-primary/40" aria-hidden="true">•</span>
-				<span>{pick({ en: 'Jeddah, Saudi Arabia', ar: 'جدة، المملكة العربية السعودية' }, info.locale)}</span>
-			</p>
-			<h1 class="hero-in hero-title mt-5 text-balance text-3xl font-display font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.7rem]" style="animation-delay:90ms">
-				{heroSegments.map((seg) => (seg.em ? <span class="hero-accent">{seg.t}</span> : seg.t))}
-			</h1>
-			<p class="hero-in hero-sub mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg" style="animation-delay:180ms">
-				{pick(HOME.hero.subtitle, info.locale)}
-			</p>
-			<div class="hero-in mt-8 flex flex-wrap gap-3" style="animation-delay:260ms">
-				<a href={localize(info, '/contact')} class="btn-light">
-					{pick(UI.requestConsultation, info.locale)}
-					<Icon name="arrow-right" size={16} class="rtl:-scale-x-100" />
-				</a>
-				<a href={localize(info, '/solutions')} class="btn-ghost-light">
-					{pick(UI.exploreSolutions, info.locale)}
-				</a>
-			</div>
-		</div>
-
-		<div class="hero-in relative" style="animation-delay:320ms">
-			<div class="overflow-hidden rounded-2xl bg-gradient-to-br from-white via-white to-primary-soft p-6 shadow-[var(--shadow-lift)] ring-1 ring-line sm:p-8">
-				<ProductCarousel
-					info={info}
-					label={{ en: 'Mitel 6900 series IP phones', ar: 'هواتف Mitel من سلسلة 6900' }}
-					slides={[
-						{
-							src: '/assets/images/products/mitel/mitel-6940.webp',
-							width: 600,
-							height: 600,
-							alt: { en: 'Mitel 6940 IP phone', ar: 'هاتف Mitel 6940' },
-						},
-						{
-							src: '/assets/images/products/mitel/mitel-6930.webp',
-							width: 600,
-							height: 600,
-							alt: { en: 'Mitel 6930 IP phone', ar: 'هاتف Mitel 6930' },
-						},
-						{
-							src: '/assets/images/products/mitel/mitel-6920.webp',
-							width: 1000,
-							height: 907,
-							alt: { en: 'Mitel 6920 IP phone', ar: 'هاتف Mitel 6920' },
-						},
-						{
-							src: '/assets/images/products/mitel/mitel-6910.webp',
-							width: 1000,
-							height: 1000,
-							alt: { en: 'Mitel 6910 IP phone', ar: 'هاتف Mitel 6910' },
-						},
-						{
-							src: '/assets/images/products/mitel/mitel-6907.webp',
-							width: 912,
-							height: 1000,
-							alt: { en: 'Mitel 6907 IP phone', ar: 'هاتف Mitel 6907' },
-						},
-						{
-							src: '/assets/images/products/mitel/mitel-6905.webp',
-							width: 1000,
-							height: 1000,
-							alt: { en: 'Mitel 6905 IP phone', ar: 'هاتف Mitel 6905' },
-						},
-						{
-							src: '/assets/images/products/mitel/mitel-6970.webp',
-							width: 500,
-							height: 500,
-							alt: { en: 'Mitel 6970 IP conference phone', ar: 'هاتف Mitel 6970 للمؤتمرات' },
-						},
-					]}
-				/>
-			</div>
-			<div class="absolute -top-6 -start-3 flex items-center gap-3 rounded-xl border border-primary/25 bg-white p-4 shadow-[var(--shadow-lift)]">
-				<span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent text-white shadow-sm">
-					<Icon name="award" size={20} />
-				</span>
-				<div>
-					<p class="text-sm font-bold text-ink">{pick(CREDENTIAL.title, info.locale)}</p>
-					<p class="text-xs text-muted">Mitel Networks Middle East · 2024</p>
-				</div>
-			</div>
+<section class="hero">
+	<div class="hero-copy">
+		<h1><Accent text={t(HOME.hero.title)} words /></h1>
+		<p class="lead">{t(HOME.hero.lead)}</p>
+		<div class="actions">
+			<a class="btn" href={to('/contact')}>{t(UI.requestConsultation)}</a>
+			<a class="btn btn-line" href={to('/solutions')}>{t(HOME.hero.solutions)}</a>
 		</div>
 	</div>
+	<figure class="hero-photo">
+		<img
+			src={`${hotels}/address-wide.webp`}
+			srcset={`${hotels}/address-wide-800.webp 800w, ${hotels}/address-wide.webp 1600w`}
+			sizes="(max-width: 800px) 100vw, 50vw"
+			alt={t(HOME.hero.photoAlt)}
+			fetchpriority="high"
+		/>
+		<figcaption>{t(HOME.hero.photoCaption)}</figcaption>
+	</figure>
 </section>
 
-<!-- Trust band -->
-<section class="bg-surface">
-	<ul class="shell grid grid-cols-1 gap-x-8 gap-y-4 py-6 sm:grid-cols-2 lg:grid-cols-4">
-		{
-			HOME.trust.map((item) => (
-				<li class="flex items-center gap-3 text-sm font-medium text-ink">
-					<span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-primary shadow-sm">
-						<Icon name={item.icon} size={18} />
-					</span>
-					{pick(item.label, info.locale)}
-				</li>
-			))
-		}
-	</ul>
+<section class="wrap customers">
+	<h2><Accent text={t(HOME.customersTitle)} /></h2>
+	<CustomerGrid info={info} />
 </section>
 
-<!-- Who we are + business areas -->
-<section class="section">
-	<div class="shell grid gap-12 lg:grid-cols-2 lg:gap-16">
-		<div>
-			<SectionHeading
-				title={pick(
-					{
-						en: 'Communications engineering for the Kingdom since 1990',
-						ar: 'هندسة الاتصالات في المملكة منذ عام 1990',
-					},
-					info.locale,
-				)}
-			/>
-			<div class="mt-6 space-y-4 text-[1.125rem] leading-relaxed text-body">
-				{STORY.slice(0, 2).map((paragraph) => <p>{pick(paragraph, info.locale)}</p>)}
-			</div>
-			<a
-				href={localize(info, '/about')}
-				class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-primary-dark"
-			>
-				{pick(UI.learnMore, info.locale)}
-				<Icon name="arrow-right" size={16} class="rtl:-scale-x-100" />
-			</a>
-		</div>
-		<div class="grid gap-4 sm:grid-cols-2">
-			{
-				BUSINESS_AREAS.map((area, i) => (
-					<div
-						data-reveal
-						style={`--reveal-delay: ${Math.min(i * 70, 420)}ms`}
-						class="card p-5"
-					>
-						<span class="flex size-10 items-center justify-center rounded-lg bg-primary-soft text-primary">
-							<Icon name={area.icon} size={20} />
-						</span>
-						<h3 class="mt-3.5 text-[1.125rem] font-semibold text-ink">{pick(area.title, info.locale)}</h3>
-						<p class="mt-1.5 text-[0.975rem] leading-relaxed text-muted">
-							{pick(area.description, info.locale)}
-						</p>
-					</div>
-				))
-			}
-		</div>
+<section class="wrap section">
+	<div class="projects-head">
+		<h2><Accent text={t(HOME.hotels.title)} /></h2>
+		<p class="lead">{t(HOME.hotels.lead)}</p>
 	</div>
+	<HotelViewer info={info} />
 </section>
 
-<!-- Solutions overview -->
-<section class="section bg-surface/60">
-	<div class="shell">
-		<div class="flex flex-wrap items-end justify-between gap-4">
-			<SectionHeading
-				title={pick({ en: 'Solutions we deliver', ar: 'الحلول التي نقدمها' }, info.locale)}
-				subtitle={pick(
-					{
-						en: 'Communications technology for enterprises and hotels — supplied, integrated, and supported end to end.',
-						ar: 'تقنيات اتصال للمؤسسات والفنادق — توريد وتركيب ودعم من البداية إلى النهاية.',
-					},
-					info.locale,
-				)}
-			/>
-			<a href={localize(info, '/solutions')} class="btn-secondary">
-				{pick(UI.viewAll, info.locale)}
-				<Icon name="arrow-right" size={16} class="rtl:-scale-x-100" />
-			</a>
-		</div>
-
-		<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-			{
-				SOLUTIONS.map((solution, i) => (
-					<a
-						href={localize(info, `/solutions/${solution.slug}`)}
-						data-reveal
-						style={`--reveal-delay: ${Math.min(i * 70, 420)}ms`}
-						class="card card-aura group flex flex-col p-6 hover:-translate-y-0.5"
-					>
-						<span class="flex size-11 items-center justify-center rounded-xl bg-primary-soft text-primary">
-							<Icon name={solution.icon} size={22} />
-						</span>
-						<h3 class="mt-4 text-base font-semibold text-ink group-hover:text-primary">
-							{pick(solution.title, info.locale)}
-						</h3>
-						<p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{pick(solution.tagline, info.locale)}</p>
-						<span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-							{pick(UI.learnMore, info.locale)}
-							<Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
-						</span>
-					</a>
-				))
-			}
-		</div>
-	</div>
-</section>
-
-<!-- Hospitality highlight -->
-<section class="section">
-	<div class="shell grid items-center gap-12 lg:grid-cols-2">
-		<div>
-			<SectionHeading title={pick(HOME.hospitality.title, info.locale)} />
-			<p class="mt-5 text-[1.125rem] leading-relaxed text-body">
-				{pick(HOME.hospitality.body, info.locale)}
-			</p>
-			<ul class="mt-6 space-y-3">
+<section class="wrap section">
+	<h2><Accent text={t(HOME.solutions.title)} /></h2>
+	<div class="feature">
+		<div class="stage">
+			<img data-phone src={phoneSrc(phones[0])} alt={`Mitel ${phones[0]}`} loading="lazy" />
+			<div class="models" role="group" aria-label={t(HOME.solutions.choosePhone)}>
 				{
-					HOME.hospitality.points.map((point) => (
-						<li class="flex items-center gap-3 text-[1.125rem] font-medium text-ink">
-							<span class="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
-								<Icon name="check" size={14} strokeWidth={2.5} />
-							</span>
-							{pick(point, info.locale)}
-						</li>
+					phones.map((model, i) => (
+						<button type="button" data-model={model} aria-pressed={i === 0 ? 'true' : 'false'}>
+							<img src={phoneSrc(model)} alt="" loading="lazy" />
+							<span>{model}</span>
+						</button>
 					))
 				}
-			</ul>
-			<a href={localize(info, '/industries/hospitality')} class="btn-primary mt-8">
-				{pick({ en: 'Hospitality solutions', ar: 'حلول الضيافة' }, info.locale)}
-				<Icon name="arrow-right" size={16} class="rtl:-scale-x-100" />
-			</a>
-		</div>
-		<div class="relative">
-			<div class="overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)]">
-				<ProductCarousel
-					info={info}
-					slides={[
-						{
-							src: '/assets/images/products/telematrix-3500.webp',
-							width: 856,
-							height: 800,
-							alt: {
-								en: 'TeleMatrix 3500 Series guestroom telephone in white with blue accents',
-								ar: 'هاتف TeleMatrix 3500 لغرف النزلاء باللونين الأبيض مع لمسات زرقاء',
-							},
-						},
-						{
-							src: '/assets/images/products/mitel/mitel-6970-conference.webp',
-							width: 1000,
-							height: 1000,
-							alt: {
-								en: 'Mitel 6970 IP conference phone',
-								ar: 'هاتف Mitel 6970 IP للمؤتمرات',
-							},
-						},
-						{
-							src: '/assets/images/products/telematrix-3500-lobby.webp',
-							width: 1600,
-							height: 777,
-							alt: {
-								en: 'TeleMatrix 3500 Series lobby telephone for common areas',
-								ar: 'هاتف TeleMatrix 3500 للمساحات المشتركة',
-							},
-						},
-						{
-							src: '/assets/images/products/telematrix-3500-trimline.webp',
-							width: 992,
-							height: 800,
-							alt: {
-								en: 'TeleMatrix 3500 Series trimline telephone for bathrooms and common areas',
-								ar: 'هاتف TeleMatrix 3500 trimline للحمامات والمناطق المشتركة',
-							},
-						},
-					]}
-				/>
-				<div class="flex flex-col gap-1 border-t border-line px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-					<p class="text-sm font-semibold text-ink">
-						{pick({ en: 'Guestroom telephony', ar: 'هاتف غرف النزلاء' }, info.locale)}
-					</p>
-					<p class="text-xs text-muted">TeleMatrix · A Cetis brand</p>
-				</div>
 			</div>
 		</div>
-	</div>
-</section>
-
-<!-- Delivery lifecycle -->
-<section class="section band-page band-dots relative overflow-hidden bg-navy">
-	<div class="shell relative">
-		<SectionHeading title={pick(HOME.lifecycleTitle, info.locale)} light />
-		<div class="mt-10">
-			<LifecycleStrip info={info} />
+		<div class="copy">
+			<h3>{t(mitel.title)}</h3>
+			<p>{t(HOME.solutions.mitelBody)}</p>
+			<ul>{mitel.items.slice(0, 6).map((item) => <li>{t(item.name)}</li>)}</ul>
+			<a class="more" href={to(`/solutions/${mitel.slug}`)}>{t(HOME.solutions.mitelLink)}</a>
 		</div>
 	</div>
-</section>
-
-<!-- Customers -->
-<section class="section">
-	<div class="shell">
-		<div class="flex flex-wrap items-end justify-between gap-4">
-			<div>
-				<SectionHeading title={pick(HOME.customersTitle, info.locale)} />
-				<p class="mt-3 max-w-xl text-sm text-muted">{pick(HOME.customersNote, info.locale)}</p>
-			</div>
-			<a href={localize(info, '/customers')} class="btn-secondary">
-				{pick({ en: 'All customers', ar: 'جميع العملاء' }, info.locale)}
-				<Icon name="arrow-right" size={16} class="rtl:-scale-x-100" />
-			</a>
+	<div class="feature flip">
+		<div class="stage ilink" role="img" aria-label={`${t(HOME.solutions.iLinkLabel)} ${HOME.systems.map(t).join(info.isArabic ? '، ' : ', ')}`}>
+			<b>iLink</b>
+			<svg viewBox="0 0 200 480" preserveAspectRatio="none" aria-hidden="true">
+				{
+					HOME.systems.map((_, i) => (
+						<path d={`M0 240 C110 240 90 ${40 + i * 80} 200 ${40 + i * 80}`} vector-effect="non-scaling-stroke" />
+					))
+				}
+			</svg>
+			<ul>{HOME.systems.map((system) => <li>{t(system)}</li>)}</ul>
 		</div>
-		<div class="mt-10">
-			<CustomerGrid info={info} />
+		<div class="copy">
+			<h3>{t(tiger.title)}</h3>
+			<p>{t(HOME.solutions.tigerBody)}</p>
+			<ul>{tiger.items.map((item) => <li>{t(item.name)}</li>)}</ul>
+			<a class="more" href={to(`/solutions/${tiger.slug}`)}>{t(HOME.solutions.tigerLink)}</a>
 		</div>
 	</div>
+	<Items info={info} items={otherSolutions} />
 </section>
 
-<!-- Values -->
-<section class="section bg-surface/60">
-	<div class="shell">
-		<SectionHeading
-			title={pick(HOME.valuesTitle, info.locale)}
-			align="center"
+<section class="wrap section pair">
+	<figure>
+		<img
+			src={`${hotels}/jabal-omar.webp`}
+			srcset={`${hotels}/jabal-omar-800.webp 800w, ${hotels}/jabal-omar.webp 1600w`}
+			sizes="(max-width: 800px) 100vw, 55vw"
+			alt={t(HOME.jabalOmar.alt)}
+			loading="lazy"
 		/>
-		<div class="mt-12">
-			<ValueGrid info={info} />
-		</div>
+		<figcaption>{t(HOME.jabalOmar.caption)}</figcaption>
+	</figure>
+	<figure>
+		<img
+			src={`${hotels}/makkah-towers-courtyard.webp`}
+			srcset={`${hotels}/makkah-towers-courtyard-800.webp 800w, ${hotels}/makkah-towers-courtyard.webp 1400w`}
+			sizes="(max-width: 800px) 100vw, 40vw"
+			alt={t(HOME.makkahTowers.alt)}
+			loading="lazy"
+		/>
+		<figcaption>{t(HOME.makkahTowers.caption)}</figcaption>
+	</figure>
+</section>
+
+<section class="wrap section room">
+	<div>
+		<h2><Accent text={t(HOME.hospitality.title)} /></h2>
+		<p class="lead">{t(HOME.hospitality.body)}</p>
+		<ul>{HOME.hospitality.points.map((point) => <li>{t(point)}</li>)}</ul>
+		<a class="more" href={to('/industries/hospitality')}>{t(HOME.hospitality.link)}</a>
 	</div>
+	<figure>
+		<img src="/assets/images/products/telematrix-3500.webp" alt="" width="856" height="800" loading="lazy" />
+		<figcaption>{t(HOME.hospitality.phone)}</figcaption>
+	</figure>
+</section>
+
+<Process info={info} title={t(HOME.lifecycleTitle)} />
+
+<section class="wrap section split partner">
+	<img src="/assets/images/brands/mitel-logo.png" alt="Mitel" loading="lazy" />
+	<div>
+		<h2><Accent text={t(HOME.partner.title)} /></h2>
+		<p class="lead">{t(HOME.partner.body)}</p>
+	</div>
+</section>
+
+<section class="wrap section split">
+	<div>
+		<h2><Accent text={t(HOME.valuesTitle)} /></h2>
+		<a class="more" href={to('/about')}>{t({ en: 'About us', ar: 'من نحن' })}</a>
+	</div>
+	<Items info={info} items={VALUES.map((v) => ({ title: v.title, text: v.description }))} />
 </section>
 
 <CTABand info={info} />
 
 <script>
-	import '../../scripts/vanta-hero.ts';
+	const phone = document.querySelector<HTMLImageElement>('[data-phone]');
+	const models = document.querySelectorAll<HTMLButtonElement>('[data-model]');
+	for (const button of models)
+		button.addEventListener('click', () => {
+			for (const b of models) b.setAttribute('aria-pressed', String(b === button));
+			phone!.src = `/assets/images/products/mitel/mitel-${button.dataset.model}.webp`;
+			phone!.alt = `Mitel ${button.dataset.model}`;
+			phone!.classList.remove('swap');
+			void phone!.offsetWidth; // restart the animation
+			phone!.classList.add('swap');
+		});
 </script>
 
-<style is:global>
-	/* Hero text pop: layered shadows keep type crisp over the moving waves */
-	.hero-title {
-		text-shadow:
-			0 1px 2px rgb(4 14 38 / 0.45),
-			0 10px 30px rgb(4 14 38 / 0.55);
+<style>
+	.hero {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		height: min(100svh - var(--header), 920px);
+		min-height: 580px;
 	}
-	.hero-accent {
-		color: #38bdf8; /* brighter than --color-accent for wave contrast */
-		text-shadow:
-			0 1px 2px rgb(4 14 38 / 0.5),
-			0 8px 26px rgb(4 14 38 / 0.6);
+	.hero-copy {
+		align-self: center;
+		padding-block: 40px;
+		padding-inline: max(var(--pad), (100vw - var(--max)) / 2) clamp(28px, 4vw, 72px);
 	}
-	.hero-sub {
-		text-shadow: 0 1px 12px rgb(4 14 38 / 0.55);
+	.hero .lead {
+		max-width: 27em;
+		margin-top: 28px;
+	}
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 40px;
+	}
+	.hero-photo {
+		position: relative;
+		min-height: 0;
+		overflow: hidden;
+	}
+	.hero-photo img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 66%;
+	}
+	.hero-photo figcaption {
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline-start: 0;
+		margin: 0;
+		padding-block: 12px 10px;
+		padding-inline: 20px 24px;
+		background: #fff;
+		color: var(--color-ink);
 	}
 
-	/* Vanta hero canvas fades in once the lazy-initialized scene is ready */
-	[data-vanta-hero] canvas {
-		animation: vanta-hero-in 0.9s ease-out both;
+	.customers {
+		padding-top: clamp(72px, 7vw, 112px);
 	}
-	@keyframes vanta-hero-in {
+	.customers h2 {
+		margin-bottom: 48px;
+		font-size: clamp(1.375rem, 1.8vw, 1.875rem);
+	}
+	.projects-head {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 24px clamp(36px, 5vw, 88px);
+		align-items: end;
+		margin-bottom: clamp(40px, 4.5vw, 72px);
+	}
+
+	.feature {
+		display: grid;
+		grid-template-columns: 7fr 5fr;
+		gap: var(--col-gap);
+		align-items: center;
+		margin-block: clamp(48px, 5vw, 80px);
+	}
+	.flip {
+		grid-template-columns: 5fr 7fr;
+		margin-bottom: clamp(56px, 6vw, 96px);
+	}
+	.flip .stage {
+		order: 2;
+	}
+	.stage {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: space-between;
+		min-height: clamp(420px, 42vw, 640px);
+		padding: clamp(20px, 3vw, 44px);
+		background: var(--color-sky);
+		border-radius: var(--r);
+	}
+	.stage > img {
+		flex: 1;
+		width: 100%;
+		height: clamp(280px, 29vw, 460px);
+		min-height: 0;
+		object-fit: contain;
+		mix-blend-mode: multiply;
+	}
+	.models {
+		display: flex;
+		gap: 8px;
+		margin-top: 20px;
+	}
+	.models button {
+		padding: 8px 10px;
+		border-bottom: 2px solid transparent;
+		font-size: 0.9375rem;
+		transition:
+			color 0.2s,
+			border-color 0.2s;
+	}
+	.models img {
+		width: 64px;
+		height: 52px;
+		object-fit: contain;
+		mix-blend-mode: multiply;
+	}
+	.models button:hover {
+		color: var(--color-primary);
+	}
+	.models [aria-pressed='true'] {
+		color: var(--color-ink);
+		border-color: var(--color-primary);
+	}
+	.copy p {
+		margin-top: 18px;
+	}
+	.copy ul {
+		margin: 26px 0 20px;
+		color: var(--color-ink);
+	}
+	.copy li {
+		padding: 7px 0;
+		line-height: 1.5;
+	}
+	.ilink {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		align-items: stretch;
+		justify-content: stretch;
+	}
+	.ilink b {
+		align-self: center;
+		padding: 0.9em 1em;
+		background: var(--color-primary);
+		border-radius: var(--r);
+		color: #fff;
+		font-size: clamp(1.25rem, 1.9vw, 1.875rem);
+		font-weight: 500;
+	}
+	.ilink svg {
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+	}
+	:global([dir='rtl']) .ilink svg {
+		transform: scaleX(-1);
+	}
+	.ilink path {
+		fill: none;
+	}
+	.ilink path:not(.signal) {
+		stroke: #7fb6e3;
+		stroke-width: 1.5;
+	}
+	.ilink ul {
+		display: grid;
+		grid-template-rows: repeat(6, 1fr);
+		padding-inline-start: 16px;
+		color: var(--color-ink);
+		font-size: clamp(1rem, 1.25vw, 1.25rem);
+	}
+	.ilink li {
+		display: flex;
+		align-items: center;
+	}
+
+	.pair {
+		display: grid;
+		grid-template-columns: 7fr 5fr;
+		gap: clamp(20px, 3vw, 48px);
+		align-items: end;
+	}
+	.pair img {
+		width: 100%;
+		height: clamp(420px, 48vw, 760px);
+		object-fit: cover;
+		object-position: 50% 60%;
+		border-radius: var(--r);
+	}
+	.pair figure:last-child img {
+		height: clamp(340px, 37vw, 590px);
+		object-position: 50% 50%;
+	}
+	.room {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--col-gap);
+		align-items: center;
+	}
+	.room :is(.lead, ul) {
+		margin-top: 24px;
+	}
+	.room ul {
+		margin-bottom: 16px;
+		color: var(--color-ink);
+		font-size: clamp(1.125rem, 1.3vw, 1.375rem);
+	}
+	.room li {
+		padding: 7px 0;
+	}
+	.room img {
+		width: 100%;
+		max-height: 600px;
+		object-fit: contain;
+	}
+	.room figcaption {
+		text-align: center;
+	}
+	.partner {
+		align-items: center;
+	}
+	.partner img {
+		width: min(100%, 300px);
+	}
+	.partner .lead {
+		margin-top: 22px;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.hero-photo img {
+			animation: settle 1.4s var(--ease) both;
+		}
+	}
+	@keyframes settle {
 		from {
-			opacity: 0;
+			transform: scale(1.06);
 		}
 	}
-	@media (prefers-reduced-motion: reduce) {
-		[data-vanta-hero] canvas {
-			animation: none;
+	@media (max-width: 800px) {
+		.hero {
+			grid-template-columns: 1fr;
+			height: auto;
 		}
-		.hero-title,
-		.hero-accent,
-		.hero-sub {
-			text-shadow: none;
+		.hero-copy {
+			padding: 36px var(--pad) 40px;
+		}
+		.hero .lead {
+			margin-top: 20px;
+		}
+		.actions {
+			margin-top: 28px;
+		}
+		.hero-photo {
+			aspect-ratio: 1;
+		}
+		.projects-head,
+		.feature,
+		.room,
+		.pair {
+			grid-template-columns: 1fr;
+		}
+		.flip .stage {
+			order: 0;
+		}
+		.stage {
+			min-height: 0;
+		}
+		.ilink {
+			min-height: 400px;
+		}
+		.partner img {
+			width: 200px;
+		}
+		.pair {
+			gap: 32px;
+		}
+		.pair figure img,
+		.pair figure:last-child img {
+			height: auto;
+			aspect-ratio: 1;
+		}
+	}
+	@media (max-width: 560px) {
+		.actions .btn {
+			width: 100%;
+		}
+		.models button {
+			padding: 8px 4px;
 		}
 	}
 </style>

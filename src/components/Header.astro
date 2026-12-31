@@ -1,5 +1,5 @@
 ---
-import { NAV, CONTACT } from '@/data/site';
+import { NAV } from '@/data/site';
 import { UI } from '@/data/ui';
 import { pick, localize, type LocaleInfo } from '@/lib/locale';
 import Icon from './Icon.astro';
@@ -8,180 +8,108 @@ interface Props {
 	info: LocaleInfo;
 }
 const { info } = Astro.props;
+const t = (v: { en: string; ar: string }) => pick(v, info.locale);
 
-const pathname = Astro.url.pathname;
-const isActive = (href?: string) => {
-	if (!href) return false;
-	const target = localize(info, href);
-	return pathname === target || (target !== '/' && pathname.startsWith(`${target}/`));
-};
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isPage = (href: string) => pathname === localize(info, href);
+const isActive = (href?: string) => !!href && (isPage(href) || pathname.startsWith(`${localize(info, href)}/`));
 
-const logoSrc = info.isArabic
-	? '/assets/branding/logo-arabic.png'
-	: '/assets/branding/logo-english.png';
-const logoAlt = pick({ en: 'ALOFOQ CCTS — home', ar: 'شركة الأفق للاتصالات — الصفحة الرئيسية' }, info.locale);
+// A group's own page becomes the first link in its panel.
+const items = NAV.map((item) => ({
+	...item,
+	children: item.children && [...(item.href ? [{ label: UI.viewAll, href: item.href }] : []), ...item.children],
+}));
+const other = info.isArabic
+	? { label: 'English', lang: 'en', href: info.alternatePath || '/' }
+	: { label: 'العربية', lang: 'ar', href: info.alternatePath || '/ar' };
 ---
 
-<header class="site-header sticky top-0 z-50 border-b border-line bg-white/92 backdrop-blur-md">
-	<div class="shell flex h-20 items-center justify-between gap-4 lg:h-24">
-		<a href={localize(info, '/')} class="flex shrink-0 items-center" aria-label={logoAlt}>
+<header class="site-header">
+	<div class="wrap bar">
+		<a href={localize(info, '/')} class="brand">
 			<img
-				src={logoSrc}
-				alt={logoAlt}
+				src={`/assets/branding/logo-${info.isArabic ? 'arabic' : 'english'}.png`}
+				alt={t({ en: 'ALOFOQ CCTS home', ar: 'شركة الأفق للاتصالات، الصفحة الرئيسية' })}
 				width={info.isArabic ? 427 : 422}
 				height={info.isArabic ? 142 : 116}
-				class={info.isArabic ? 'h-[4.5rem] w-auto max-[389px]:h-12 lg:h-[5.5rem]' : 'h-[3.375rem] w-auto max-[359px]:h-10 lg:h-[4.125rem]'}
 			/>
 		</a>
 
-		<nav aria-label={pick({ en: 'Main navigation', ar: 'القائمة الرئيسية' }, info.locale)} class="hidden items-center gap-0.5 lg:flex">
+		<nav class="nav" aria-label={t({ en: 'Main navigation', ar: 'القائمة الرئيسية' })}>
 			{
-				NAV.map((item) => (
-					<div class="group relative">
-						{item.children ? (
-							<>
-								<button
-									type="button"
-									class={`flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-bold hover:bg-primary-soft hover:text-primary ${
-										isActive(item.href) || item.children.some((c) => isActive(c.href))
-											? 'text-primary'
-											: 'text-body'
-									}`}
-									aria-haspopup="true"
-								>
-									{pick(item.label, info.locale)}
-									<Icon name="chevron-down" size={14} class="opacity-60 transition-transform ease-[var(--ease-soft)] group-hover:rotate-180" />
-								</button>
-								<div
-									class="nav-dropdown invisible absolute start-0 top-full z-50 -translate-y-1.5 pt-2 opacity-0 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"
-								>
-									<ul class="min-w-72 rounded-xl border border-line bg-white p-2 shadow-[var(--shadow-lift)]">
-										{item.children.map((child) => (
-											<li>
-												<a
-													href={localize(info, child.href)}
-													class={`block rounded-lg px-3 py-2.5 text-sm ${
-														isActive(child.href)
-															? 'bg-primary-soft font-semibold text-primary'
-															: 'text-body hover:bg-surface hover:text-ink'
-													}`}
-													aria-current={isActive(child.href) ? 'page' : undefined}
-												>
-													{pick(child.label, info.locale)}
-												</a>
-											</li>
-										))}
-									</ul>
-								</div>
-							</>
-						) : (
-							<a
-								href={localize(info, item.href ?? '/')}
-								class={`whitespace-nowrap rounded-md px-3 py-2 text-sm font-bold hover:bg-primary-soft hover:text-primary ${
-									isActive(item.href) ? 'text-primary' : 'text-body'
-								}`}
-								aria-current={isActive(item.href) ? 'page' : undefined}
+				items.map((item) =>
+					item.children ? (
+						<div class="nav-group">
+							<button
+								type="button"
+								class:list={['nav-link', { 'is-active': item.children.some((c) => isActive(c.href)) }]}
+								aria-haspopup="true"
 							>
-								{pick(item.label, info.locale)}
-							</a>
-						)}
-					</div>
-				))
+								{t(item.label)}
+								<Icon name="chevron-down" size={15} />
+							</button>
+							<ul class="nav-panel">
+								{item.children.map((child) => (
+									<li>
+										<a href={localize(info, child.href)} aria-current={isPage(child.href) ? 'page' : undefined}>
+											{t(child.label)}
+										</a>
+									</li>
+								))}
+							</ul>
+						</div>
+					) : (
+						<a
+							href={localize(info, item.href!)}
+							class:list={['nav-link', { 'is-active': isActive(item.href) }]}
+							aria-current={isPage(item.href!) ? 'page' : undefined}
+						>
+							{t(item.label)}
+						</a>
+					)
+				)
 			}
 		</nav>
 
-		<div class="flex items-center gap-2 sm:gap-3">
-			<a
-				href={`tel:${CONTACT.phoneMobile}`}
-				class="hidden items-center gap-2 whitespace-nowrap rounded-md px-2 py-1.5 text-sm font-semibold text-ink hover:text-primary md:flex"
-			>
-				<Icon name="phone" size={16} class="text-primary" />
-				<span dir="ltr">{CONTACT.phoneMobileDisplay}</span>
-			</a>
-
-			<a href={localize(info, '/contact')} class="btn-primary hidden whitespace-nowrap !px-4 !py-2.5 sm:inline-flex">
-				{pick(UI.requestConsultation, info.locale)}
-			</a>
-
-			<a
-				href={info.alternatePath || '/'}
-				class="flex items-center gap-1.5 rounded-md border border-line px-2.5 py-2 text-sm font-semibold text-body hover:border-primary/40 hover:text-primary"
-				hreflang={info.isArabic ? 'en' : 'ar'}
-				aria-label={info.isArabic ? 'Switch to English' : 'التحويل إلى العربية'}
-			>
-				<Icon name="globe" size={16} />
-				<span>{info.isArabic ? 'EN' : 'AR'}</span>
-			</a>
-
-			<button
-				id="mobile-menu-button"
-				type="button"
-				class="flex items-center justify-center rounded-md border border-line p-2 text-ink lg:hidden"
-				aria-expanded="false"
-				aria-controls="mobile-menu"
-			>
-				<span class="sr-only">{pick(UI.menu, info.locale)}</span>
-				<Icon name="menu" size={22} class="block" data-icon="open" />
-				<Icon name="x" size={22} class="hidden" data-icon="close" />
+		<div class="tools">
+			<a class="lang" href={other.href} lang={other.lang} hreflang={other.lang}>{other.label}</a>
+			<a class="btn btn-small" href={localize(info, '/contact')}>{t(UI.contactUs)}</a>
+			<button id="mobile-menu-button" type="button" class="menu-button" aria-expanded="false" aria-controls="mobile-menu">
+				<span class="sr-only">{t(UI.menu)}</span>
+				<i></i><i></i>
 			</button>
 		</div>
 	</div>
 
-	<div id="mobile-menu" class="hidden border-t border-line bg-white lg:!hidden" hidden>
-		<nav aria-label={pick({ en: 'Mobile navigation', ar: 'قائمة الجوال' }, info.locale)} class="shell max-h-[70vh] overflow-y-auto py-4">
-			<ul class="space-y-1">
-				{
-					NAV.map((item) => (
-						<li>
-							{item.children ? (
-								<details class="group/details">
-									<summary class="flex cursor-pointer list-none items-center justify-between rounded-lg px-3 py-2.5 text-[1.125rem] font-medium text-ink hover:bg-surface [&::-webkit-details-marker]:hidden">
-										{pick(item.label, info.locale)}
-										<Icon name="chevron-down" size={16} class="opacity-50 transition-transform ease-[var(--ease-soft)] group-open/details:rotate-180" />
-									</summary>
-									<ul class="mt-1 space-y-1 border-s-2 border-line ps-3 ms-3">
-										{item.children.map((child) => (
-											<li>
-												<a
-													href={localize(info, child.href)}
-													class={`block rounded-lg px-3 py-2 text-sm ${
-														isActive(child.href) ? 'font-semibold text-primary' : 'text-body hover:text-ink'
-													}`}
-												>
-													{pick(child.label, info.locale)}
-												</a>
-											</li>
-										))}
-									</ul>
-								</details>
-							) : (
-								<a
-									href={localize(info, item.href ?? '/')}
-									class={`block rounded-lg px-3 py-2.5 text-[1.125rem] font-medium ${
-										isActive(item.href) ? 'bg-primary-soft text-primary' : 'text-ink hover:bg-surface'
-									}`}
-								>
-									{pick(item.label, info.locale)}
+	<nav id="mobile-menu" class="mobile-menu" aria-label={t({ en: 'Mobile navigation', ar: 'قائمة الجوال' })} hidden>
+		<ul>
+			{
+				items.map((item) => (
+					<li>
+						{item.children ? (
+							<>
+								<p>{t(item.label)}</p>
+								<ul>
+									{item.children.map((child) => (
+										<li>
+											<a href={localize(info, child.href)} aria-current={isPage(child.href) ? 'page' : undefined}>
+												{t(child.label)}
+											</a>
+										</li>
+									))}
+								</ul>
+							</>
+						) : (
+							<a href={localize(info, item.href!)} aria-current={isPage(item.href!) ? 'page' : undefined}>
+								{t(item.label)}
 							</a>
-							)}
-						</li>
-					))
-				}
-			</ul>
-			<div class="mt-4 space-y-3 border-t border-line pt-4">
-				<a href={localize(info, '/contact')} class="btn-primary w-full">
-					{pick(UI.requestConsultation, info.locale)}
-				</a>
-				<a
-					href={`tel:${CONTACT.phoneMobile}`}
-					class="flex items-center justify-center gap-2 rounded-lg border border-line px-4 py-3 text-sm font-semibold text-ink"
-				>
-					<Icon name="phone" size={16} class="text-primary" />
-					<span dir="ltr">{CONTACT.phoneMobileDisplay}</span>
-				</a>
-			</div>
-		</nav>
-	</div>
+						)}
+					</li>
+				))
+			}
+			<li><a href={other.href} lang={other.lang} hreflang={other.lang}>{other.label}</a></li>
+		</ul>
+	</nav>
 </header>
 
 <script>
@@ -189,21 +117,18 @@ const logoAlt = pick({ en: 'ALOFOQ CCTS — home', ar: 'شركة الأفق لل
 	const menu = document.getElementById('mobile-menu');
 	if (button && menu) {
 		const setOpen = (open: boolean) => {
-			menu.classList.toggle('hidden', !open);
 			menu.hidden = !open;
 			button.setAttribute('aria-expanded', String(open));
-			button.querySelector('[data-icon="open"]')?.classList.toggle('hidden', open);
-			button.querySelector('[data-icon="close"]')?.classList.toggle('hidden', !open);
 		};
-		button.addEventListener('click', () => setOpen(menu.classList.contains('hidden')));
+		button.addEventListener('click', () => setOpen(menu.hidden));
 		window.addEventListener('keydown', (event) => {
-			if (event.key === 'Escape' && !menu.classList.contains('hidden')) {
+			if (event.key === 'Escape' && !menu.hidden) {
 				setOpen(false);
 				button.focus();
 			}
 		});
-		menu.addEventListener('click', (event) => {
-			if ((event.target as HTMLElement).closest('a')) setOpen(false);
+		document.addEventListener('click', (event) => {
+			if (!(event.target as HTMLElement).closest('.site-header')) setOpen(false);
 		});
 	}
 </script>

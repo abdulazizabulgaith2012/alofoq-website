@@ -3,50 +3,82 @@ import type { L } from '@/lib/locale';
 /** Homepage copy. */
 export const HOME = {
 	hero: {
-		title: {
-			en: 'Connecting businesses through trusted communication solutions',
-			ar: 'نربط الأعمال بحلول اتصالات موثوقة',
-		} satisfies L,
-		// Phrase rendered in the royal-blue accent within `title` (two-tone headline).
-		titleAccent: {
-			en: 'trusted communication',
-			ar: 'اتصالات موثوقة',
-		} satisfies L,
-		subtitle: {
-			en: 'Since 1990, ALOFOQ CCTS has delivered telecommunications and communications solutions across Saudi Arabia — through engineering, implementation, and dedicated customer support.',
-			ar: 'منذ عام 1990، تقدم شركة الأفق للاتصالات حلول اتصالات متكاملة في جميع أنحاء المملكة العربية السعودية، عبر الهندسة والتنفيذ ودعم العملاء المستمر.',
-		} satisfies L,
+		title: { en: '*Communications* engineering for the Kingdom *since 1990*', ar: 'هندسة *الاتصالات* في المملكة *منذ عام 1990*' },
+		lead: {
+			en: 'We design, install and support phone systems and hotel software across Saudi Arabia.',
+			ar: 'نصمم ونركّب وندعم أنظمة الهاتف وبرمجيات الفنادق في مختلف مناطق المملكة.',
+		},
+		solutions: { en: 'See our solutions', ar: 'استكشف حلولنا' },
+		photoAlt: {
+			en: 'The twin towers of Address Jabal Omar Makkah above the city',
+			ar: 'برجا فندق العنوان جبل عمر مكة فوق المدينة',
+		},
+		photoCaption: { en: 'Address Jabal Omar Makkah', ar: 'العنوان جبل عمر مكة' },
 	},
-	trust: [
-		{ icon: 'calendar', label: { en: 'Established 1990 — Jeddah, KSA', ar: 'تأسست عام 1990 — جدة، السعودية' } satisfies L },
-		{ icon: 'award', label: { en: 'Mitel Golden Partner', ar: 'شريك Mitel الذهبي' } satisfies L },
-		{ icon: 'hotel', label: { en: 'Hospitality & enterprise focus', ar: 'تركيز على الضيافة والمؤسسات' } satisfies L },
-		{ icon: 'key', label: { en: 'Turnkey project delivery', ar: 'تسليم مشاريع متكاملة' } satisfies L },
-	] as { icon: string; label: L }[],
+	customersTitle: {
+		en: 'Trusted by *hotels and organisations* across the Kingdom',
+		ar: 'تثق بنا *فنادق ومؤسسات* في مختلف مناطق المملكة',
+	},
+	hotels: {
+		title: { en: '*Twenty hotels* in four cities', ar: '*عشرون فندقًا* في أربع مدن' },
+		lead: {
+			en: 'Fifteen are in Makkah, and ten of those are in the Jabal Omar district beside the Grand Mosque.',
+			ar: 'خمسة عشر منها في مكة المكرمة، عشرة منها في منطقة جبل عمر بجوار المسجد الحرام.',
+		},
+	},
+	solutions: {
+		title: { en: '*Solutions* we deliver', ar: '*الحلول* التي نقدمها' },
+		choosePhone: { en: 'Choose a phone', ar: 'اختر هاتفًا' },
+		mitelBody: {
+			en: 'Business telephony for offices and hotels, from the main system to the phone on the desk.',
+			ar: 'أنظمة هاتف للمكاتب والفنادق، من النظام الرئيسي إلى الهاتف على المكتب.',
+		},
+		mitelLink: { en: 'Explore Mitel', ar: 'تعرّف على حلول Mitel' },
+		tigerBody: {
+			en: 'One platform that links the systems a hotel already runs, so guest calls, charges and requests stay in step.',
+			ar: 'منصة واحدة تربط الأنظمة التي يعمل بها الفندق، لتبقى مكالمات النزلاء ورسومهم وطلباتهم متزامنة.',
+		},
+		tigerLink: { en: 'Explore TigerTMS', ar: 'تعرّف على TigerTMS' },
+		iLinkLabel: { en: 'iLink connects', ar: 'يربط iLink بين' },
+	},
+	/** Systems drawn in the iLink diagram. */
+	systems: [
+		{ en: 'Property management', ar: 'إدارة الفندق' },
+		{ en: 'Phone system', ar: 'مقسم الهاتف' },
+		{ en: 'Point of sale', ar: 'نقاط البيع' },
+		{ en: 'Door locks', ar: 'أقفال الغرف' },
+		{ en: 'Wi-Fi', ar: 'الواي فاي' },
+		{ en: 'IPTV', ar: 'التلفزيون الشبكي' },
+	] as L[],
+	jabalOmar: {
+		caption: { en: 'Jabal Omar, Makkah', ar: 'جبل عمر، مكة المكرمة' },
+		alt: { en: 'Hotel towers in Jabal Omar, Makkah', ar: 'أبراج فندقية في جبل عمر بمكة المكرمة' },
+	},
+	makkahTowers: {
+		caption: { en: 'Makkah Hotel & Towers', ar: 'فندق وأبراج مكة' },
+		alt: { en: 'Courtyard of Makkah Hotel and Towers', ar: 'ساحة فندق وأبراج مكة' },
+	},
 	hospitality: {
-		title: { en: 'Communications built for hotels', ar: 'اتصالات مصممة للفنادق' } satisfies L,
+		title: { en: 'Communications *built for hotels*', ar: 'اتصالات *مصممة للفنادق*' },
 		body: {
-			en: 'From guestroom telephones to billing, voicemail, and wake-up calls — we connect the systems hotels rely on every day, and support them long after handover.',
-			ar: 'من هواتف غرف النزلاء إلى الفوترة والبريد الصوتي وتنبيهات الاستيقاظ — نربط الأنظمة التي تعتمد عليها الفنادق يوميًا، وندعمها أيضًا بعد التسليم.',
-		} satisfies L,
+			en: 'We connect the systems hotels rely on every day, and support them long after handover.',
+			ar: 'نربط الأنظمة التي تعتمد عليها الفنادق يوميًا، وندعمها بعد التسليم.',
+		},
 		points: [
-			{ en: 'Guestroom telephony', ar: 'هاتف غرف النزلاء' } satisfies L,
-			{ en: 'Billing & charge distribution', ar: 'الفوترة وتوزيع الرسوم' } satisfies L,
-			{ en: 'Voicemail & wake-up calls', ar: 'البريد الصوتي وتنبيهات الاستيقاظ' } satisfies L,
+			{ en: 'Guestroom telephony', ar: 'هاتف غرف النزلاء' },
+			{ en: 'Billing & charge distribution', ar: 'الفوترة وتوزيع الرسوم' },
+			{ en: 'Voicemail & wake-up calls', ar: 'البريد الصوتي وتنبيهات الاستيقاظ' },
 		] as L[],
+		link: { en: 'Hospitality solutions', ar: 'حلول الضيافة' },
+		phone: { en: 'TeleMatrix 3500 guestroom phone', ar: 'هاتف TeleMatrix 3500 لغرف النزلاء' },
 	},
-	lifecycleTitle: { en: 'One team, from engineering to commissioning', ar: 'فريق واحد، من الهندسة إلى التشغيل' } satisfies L,
-	customersTitle: { en: 'Trusted by hotels and organisations across the Kingdom', ar: 'تثق بنا فنادق ومؤسسات في مختلف مناطق المملكة' } satisfies L,
-	customersNote: {
-		en: 'A selection of the organisations named in our documented project history.',
-		ar: 'مجموعة من المؤسسات الواردة في سجل مشاريعنا الموثق.',
-	} satisfies L,
-	valuesTitle: { en: 'Why organisations choose ALOFOQ', ar: 'لماذا تختار المؤسسات الأفق' } satisfies L,
-	cta: {
-		title: { en: 'Let’s talk about your communication infrastructure', ar: 'لنناقش البنية الاتصالية لمؤسستك' } satisfies L,
+	lifecycleTitle: { en: '*One team*, from engineering to commissioning', ar: '*فريق واحد*، من الهندسة إلى التشغيل' },
+	partner: {
+		title: { en: 'Mitel *Golden Partner* in Saudi Arabia', ar: 'شريك Mitel *الذهبي* في المملكة العربية السعودية' },
 		body: {
-			en: 'Tell us about your project — our team will respond with practical options.',
-			ar: 'أخبرنا عن مشروعك — وسيتواصل معك فريقنا بخيارات عملية.',
-		} satisfies L,
+			en: 'Confirmed by Mitel Networks Middle East in August 2024, which recognised our expertise in hospitality systems and more than 15 years of projects.',
+			ar: 'أكدت Mitel Networks Middle East الشراكة في أغسطس 2024، مشيرةً إلى خبرتنا في أنظمة الضيافة ومشاريعنا على مدى أكثر من 15 عامًا.',
+		},
 	},
+	valuesTitle: { en: 'Why organisations choose *ALOFOQ*', ar: 'لماذا تختار المؤسسات *الأفق*' },
 } as const;

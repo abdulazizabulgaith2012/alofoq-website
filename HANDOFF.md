@@ -21,52 +21,29 @@ Official corporate website for **ALOFOQ CCTS** (telecommunications & communicati
 
 ```
 src/
-  components/        Header, Footer, Icon, SectionHeading, PageHero, CTABand,
-                     ProductCarousel, CustomerGrid, LifecycleStrip, ValueGrid …
-  components/views/  HomeView, AboutView, CustomersView, ServicesView,
-                     SolutionsIndexView, SolutionCategoryView, EnterpriseView,
-                     HospitalityView, ContactView
-  data/              solutions.ts · customers.ts · services.ts · site.ts · company.ts
-                     pages/{home,about,misc,contact,industries}.ts
-  layouts/           BaseLayout.astro (head meta, hreflang, JSON-LD, scroll-wash script)
+  components/        Header, Footer, Icon, PageHero, Items, Process, HotelViewer, CustomerGrid, CTABand, ContactForm
+  components/views/  one view per page, shared by EN and AR
+  data/              customers.ts, solutions.ts, services.ts, site.ts, company.ts, ui.ts, pages/*
+  layouts/           BaseLayout.astro (head meta, hreflang, JSON-LD)
   lib/locale.ts      L<T> = {en, ar}, pick(), getLocaleInfo(), localize()
-  styles/global.css  ALL design tokens + component classes + page wash
-public/assets/       images/{products,clients,branding}, certifications
+  styles/global.css  design tokens + shared component classes
+public/assets/       fonts, images/{products,clients,hotels,brands}, branding, certifications
 ```
 
-## 3. Design system (global.css)
+## 3. Design system
 
-- **Fonts**
-  - Body: `--font-sans` = Calibri → Inter Variable → IBM Plex Sans Arabic
-  - Display (headings): `--font-display` = Inter Variable first (carries weight 800; Calibri caps at 700)
-  - Section headings: `font-display font-extrabold`
-- **Type scale**: every `--text-*` token overridden **+20%** vs Tailwind defaults (e.g. `--text-base: 1.2rem`, `--text-5xl: 3.6rem`). Line-heights stay ratio-based and scale with size.
-- **Palette**: ink `#14213D` · body `#3D4C66` · muted `#66738C` · primary `#0072CE` · primary-soft `#E9F2FC` · accent `#00A0E8` · navy `#0A1E46` · surface `#F5F8FC` · line `#E2E9F2`
-- **Shadows**: `--shadow-card` (two-layer, used by `.card`), `--shadow-lift` (hover/floats), `--shadow-glow` / `--shadow-glow-lg` (royal-blue glow on primary buttons & CTA tiles)
-- **Royal bands** (2026-12-26): `.band-page` / `.band-cta` layer radial azure/royal glows over a navy→royal linear gradient; always paired with `bg-navy` so the wash-transparency rule skips them. `.band-dots` adds a masked dot-matrix texture. Used by PageHero, home lifecycle section, and CTABand.
-- **Component classes**: `.card` (rounded, border, bg, shadow) · `.card-aura` (light-blue hover glow: ring + two soft shadows + tinted border) · `.shell` (container) · `.btn-*` variants · `.pill` (kicker badge) · `.kicker`, `.section`, `.field-*`
-- **Page background wash**: body is white; `body::before` = fixed light-blue gradient (`#fff 0% → #fff 9% → #e2f2fd 50% → #b2e2f8 100%`) fading in after 60px scroll (`html.scrolled`); `body::after` = deeper-blue layer whose opacity (`--wash-deep`) ramps 0 → 0.85 with scroll depth. All `main > section` backgrounds are transparent so the wash shows through; `section.bg-navy` (CTA) and footer keep solid fills. Touch devices: wash uses document-scroll attachment.
-- **Header**: sticky, translucent (`bg-white/92` + blur), bar `h-20` / `lg:h-24`. Logo sizing differs per language: EN `h-[3.375rem]` / `lg:h-[4.125rem]`; AR `h-[4.5rem]` / `lg:h-[5.5rem]` (Arabic artwork carries more canvas, needs more height).
-- Motion: global `prefers-reduced-motion` kill-switch in base layer; motion language = tokens `--dur-micro/standard/reveal/hero` + `--ease-out/standard/soft`; scroll reveals via `src/scripts/motion.ts` (`data-reveal` → `.is-revealed`, once, unobserved); hero entrance via `.hero-in` keyframe; all hidden states gated behind `html.js` + `no-preference` so content is never hidden without JS.
+See `DESIGN_DIRECTION.md`. Changelog entries before 2026-12-31 describe the previous design.
 
-## 4. Key components
+## 4. Data patterns
 
-- **`ProductCarousel.astro`** — arrow/dot/keyboard gallery. Props: `info`, `slides[{src, width, height, alt: L}]`, optional `label: L`. Pure CSS transitions + ~30 lines of vanilla JS; lazy-loads off-slide images; RTL-aware; reduced-motion safe. Used by: home hero (Mitel 6900 series, 7 slides) and hospitality card (TeleMatrix 3500 family + Mitel 6970, 4 slides).
-- **`CustomerGrid.astro`** — static logo-tile grid (shared by Home / Hospitality / Customers).
-- **`Icon.astro`** — inline stroke-SVG icon set (no icon font). Add new glyphs here.
-- **`SectionHeading.astro`** — display-face extrabold headings + optional subtitle.
-
-## 5. Data patterns
-
-- All copy is bilingual: `type L<T> = { en, ar }` rendered via `pick(value, info.locale)`. **Never hard-code a single language in a view.**
-- `data/solutions.ts` — solution categories w/ items + optional `hospitality` & `note` fields.
-- `data/customers.ts` — 20 customers (19 documented + Andorra Village); logo/scale only.
-- Product imagery rules: white/background-free hero shots, ≤1000px, JPEG q85, stored under `public/assets/images/products/`.
-
+- All copy is bilingual (`L<T>`, rendered with `pick`). Never hard-code one language in a view.
+- `data/customers.ts` holds the 20 hotels: names, city, logo, optional photo. It feeds the logo wall and
+  the viewer. If the list changes, update the counts in `HOME.hotels` (`data/pages/home.ts`).
 ## 6. Changelog (client-requested changes, newest first)
 
 | Date | Change |
 |---|---|
+| 2026-12-31 | **Bright and minimal redesign, all pages, EN + AR** (client approved): new tokens, Readex Pro, hotel viewer, logo wall, hairline lists. Removed Vanta/three.js, page wash, cards, reveal engine, carousel. `Comfort Inn Hotel` naming confirmed by the client. Photos for 5 of 20 hotels; the rest show logos. |
 | 2026-12-27 | **Canonical domain → live Vercel URL** (client decision: `alofoqccts.com` to be purchased later; Vercel stays as the test deployment meanwhile): `SITE.url` (site.ts), `site` (astro.config.mjs), robots.txt Sitemap line all switched from the parked placeholder `www.alofoqccts.com` (apex 404s on GoDaddy parking) to `https://alofoq-website1.vercel.app`. Feeds canonicals, hreflang, OG/twitter images, JSON-LD, sitemap. TODO comments in both config files document the exact switch-back procedure for domain day. Verified: dist sitemap/canonicals/OG all on new URL, zero old-domain refs in build. |
 | 2026-12-27 | **Footer Industries links** (last code-level review item): quick-links filter now keeps dropdown-only groups (`item.href \|\| item.children`); Industries renders as a small uppercase group label + indented child links (`ps-3`, RTL-safe), data-driven from `site.ts` — EN + AR automatic. Solutions children intentionally NOT duplicated (already in "Our Solutions" column). Verified: both locale footers link `/industries/hospitality` + `/industries/enterprise`, build 28 pages. Client-approved before push. |
 | 2026-12-27 | **Review LOW-batch (3 of 5)**: ① `TiGER TMS` → `TigerTMS` brand casing in `pages/industries.ts` (innLine + iCharge, EN+AR); ② carousel dot tap targets 20px → **40px** (`after:-inset-[14px]`, visible dot unchanged at 12px — WCAG 2.5.8); ③ hospitality tint-panel link switched to `text-primary-dark` (#0059A6, ~5.7:1, rest of AA). Remaining deferred: footer Industries links, domain decision. |

@@ -1,11 +1,10 @@
 ---
-import type { SolutionCategory } from '@/data/solutions';
-import { SOLUTIONS } from '@/data/solutions';
-import { UI } from '@/data/ui';
-import { pick, localize, type LocaleInfo } from '@/lib/locale';
+import { SOLUTIONS, type SolutionCategory } from '@/data/solutions';
+import { pick, localize, type L, type LocaleInfo } from '@/lib/locale';
 import Icon from '@/components/Icon.astro';
 import PageHero from '@/components/PageHero.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
+import Items from '@/components/Items.astro';
+import Accent from '@/components/Accent.astro';
 import CTABand from '@/components/CTABand.astro';
 
 interface Props {
@@ -13,82 +12,50 @@ interface Props {
 	solution: SolutionCategory;
 }
 const { info, solution } = Astro.props;
+const t = (v: L) => pick(v, info.locale);
 const others = SOLUTIONS.filter((s) => s.slug !== solution.slug).slice(0, 3);
+
+const products: Record<string, { file: string; alt: L }> = {
+	'mitel-enterprise-communications': { file: 'mitel/mitel-6940.webp', alt: { en: 'Mitel 6940 IP phone', ar: 'هاتف Mitel 6940' } },
+	'telematrix-hospitality-telephones': {
+		file: 'telematrix-3500.webp',
+		alt: { en: 'TeleMatrix 3500 guestroom phone', ar: 'هاتف TeleMatrix 3500 لغرف النزلاء' },
+	},
+	'video-conferencing': {
+		file: 'mitel/mitel-6970-conference.webp',
+		alt: { en: 'Mitel 6970 IP conference phone', ar: 'هاتف Mitel 6970 للمؤتمرات' },
+	},
+};
+const product = products[solution.slug];
 ---
 
 <PageHero
 	info={info}
-	title={pick(solution.title, info.locale)}
-	subtitle={pick(solution.tagline, info.locale)}
-	crumbs={[
-		{ label: pick(UI.home, info.locale), href: localize(info, '/') },
-		{ label: pick({ en: 'Solutions', ar: 'الحلول' }, info.locale), href: localize(info, '/solutions') },
-		{ label: pick(solution.title, info.locale) },
-	]}
+	title={t(solution.title).replace(/MeeraApps EVOA|Mitel|TigerTMS|TeleMatrix|Video Conferencing|مؤتمرات الفيديو/, '*$&*')}
+	subtitle={t(solution.tagline)}
+	crumbs={[{ label: t({ en: 'Solutions', ar: 'الحلول' }), href: localize(info, '/solutions') }]}
+	image={product && { kind: 'product', src: `/assets/images/products/${product.file}`, alt: t(product.alt) }}
 />
 
-<section class="section">
-	<div class="shell">
-		<p data-reveal class="max-w-3xl text-base leading-relaxed text-body sm:text-lg">
-			{pick(solution.intro, info.locale)}
-		</p>
-
-		{
-			solution.note && (
-				<div data-reveal class="mt-8 flex max-w-3xl gap-3 rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm leading-relaxed text-amber-900">
-					<Icon name="shield" size={20} class="mt-0.5 shrink-0" />
-					<p>{pick(solution.note, info.locale)}</p>
-				</div>
-			)
-		}
-	</div>
+<section class="wrap section">
+	<p class="intro">{t(solution.intro)}</p>
+	{solution.note && <p class="note">{t(solution.note)}</p>}
 </section>
 
-<section class="section bg-surface/60">
-	<div class="shell">
-		<SectionHeading title={pick({ en: 'What the offering covers', ar: 'ما يغطيه العرض' }, info.locale)} />
-		<div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-			{
-				solution.items.map((item, i) => (
-					<div
-						data-reveal
-						style={`--reveal-delay: ${Math.min(i * 70, 420)}ms`}
-						class="card p-6"
-					>
-						<span class="flex size-9 items-center justify-center rounded-lg bg-primary-soft text-primary">
-							<Icon name="check" size={18} strokeWidth={2.25} />
-						</span>
-						<h3 class="mt-4 text-[1.125rem] font-semibold text-ink">{pick(item.name, info.locale)}</h3>
-						<p class="mt-2 text-sm leading-relaxed text-muted">{pick(item.description, info.locale)}</p>
-					</div>
-				))
-			}
-		</div>
-	</div>
+<section class="wrap section split">
+	<h2><Accent text={t({ en: 'What the *offering* covers', ar: 'ما يغطيه *العرض*' })} /></h2>
+	<Items info={info} items={solution.items.map((item) => ({ title: item.name, text: item.description }))} />
 </section>
 
 {
 	solution.hospitality && (
-		<section class="section">
-			<div class="shell">
-				<div class="rounded-2xl border border-line bg-primary-soft/50 p-8 sm:p-10">
-					<h2 class="flex items-center gap-3 text-xl font-bold text-ink">
-						<span class="flex size-10 items-center justify-center rounded-xl bg-white text-primary shadow-sm">
-							<Icon name="bed" size={20} />
-						</span>
-						{pick({ en: 'In hospitality environments', ar: 'في بيئات الضيافة' }, info.locale)}
-					</h2>
-					<p class="mt-4 max-w-3xl text-[1.125rem] leading-relaxed text-body">
-						{pick(solution.hospitality, info.locale)}
-					</p>
-					<a
-						href={localize(info, '/industries/hospitality')}
-						class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary-dark hover:text-primary"
-					>
-						{pick({ en: 'Explore hospitality solutions', ar: 'استكشف حلول الضيافة' }, info.locale)}
-						<Icon name="arrow-right" size={15} class="rtl:-scale-x-100" />
-					</a>
-				</div>
+		<section class="wrap section split">
+			<h2><Accent text={t({ en: 'In *hospitality* environments', ar: 'في بيئات *الضيافة*' })} /></h2>
+			<div>
+				<p class="lead">{t(solution.hospitality)}</p>
+				<a class="more" href={localize(info, '/industries/hospitality')}>
+					{t({ en: 'Explore hospitality solutions', ar: 'استكشف حلول الضيافة' })}
+				</a>
 			</div>
 		</section>
 	)
@@ -96,45 +63,42 @@ const others = SOLUTIONS.filter((s) => s.slug !== solution.slug).slice(0, 3);
 
 {
 	solution.demo && (
-		<section class="section bg-surface/60">
-			<div class="shell">
-				<div class="max-w-3xl rounded-2xl border border-primary/20 bg-white p-8 shadow-[var(--shadow-card)] sm:p-10">
-					<h2 class="text-xl font-bold text-ink sm:text-2xl">
-						{pick(solution.demo.title, info.locale)}
-					</h2>
-					<p class="mt-3 text-base leading-relaxed text-body">{pick(solution.demo.body, info.locale)}</p>
-					<a href={solution.demo.url} target="_blank" rel="noopener noreferrer" class="btn-primary mt-6">
-						{pick(solution.demo.cta, info.locale)}
-						<Icon name="external-link" size={15} />
-					</a>
-					<p class="mt-3 text-sm text-muted">
-						{pick({ en: 'Opens in a new tab.', ar: 'يفتح في تبويب جديد.' }, info.locale)}
-					</p>
-				</div>
+		<section class="wrap section split">
+			<h2>{t(solution.demo.title)}</h2>
+			<div class="demo">
+				<p class="lead">{t(solution.demo.body)}</p>
+				<a href={solution.demo.url} target="_blank" rel="noopener noreferrer" class="btn">
+					{t(solution.demo.cta)}
+					<Icon name="external-link" size={16} />
+				</a>
+				<p>{t({ en: 'Opens in a new tab.', ar: 'يفتح في تبويب جديد.' })}</p>
 			</div>
 		</section>
 	)
 }
 
-<section class="section">
-	<div class="shell">
-		<h2 class="text-xl font-bold text-ink">
-			{pick({ en: 'Related solutions', ar: 'حلول ذات صلة' }, info.locale)}
-		</h2>
-		<div class="mt-6 flex flex-wrap gap-3">
-			{
-				others.map((other) => (
-					<a
-						href={localize(info, `/solutions/${other.slug}`)}
-						class="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-medium text-body hover:border-primary/40 hover:text-primary"
-					>
-						{pick(other.title, info.locale)}
-						<Icon name="arrow-right" size={14} class="rtl:-scale-x-100" />
-					</a>
-				))
-			}
-		</div>
-	</div>
+<section class="wrap section">
+	<h2 class="related"><Accent text={t({ en: 'Related *solutions*', ar: '*حلول* ذات صلة' })} /></h2>
+	<Items info={info} items={others.map((s) => ({ title: s.title, text: s.tagline, href: `/solutions/${s.slug}` }))} />
 </section>
 
 <CTABand info={info} />
+
+<style>
+	.intro {
+		max-width: 40em;
+		color: var(--color-ink);
+		font-size: clamp(1.25rem, 1.7vw, 1.75rem);
+		line-height: 1.6;
+	}
+	.note {
+		max-width: 48em;
+		margin-top: 28px;
+	}
+	.demo .btn {
+		margin: 28px 0 14px;
+	}
+	.related {
+		margin-bottom: 40px;
+	}
+</style>

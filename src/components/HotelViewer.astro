@@ -1,0 +1,77 @@
+---
+import { CITIES, CUSTOMERS } from '@/data/customers';
+import { pick, type LocaleInfo } from '@/lib/locale';
+
+interface Props {
+	info: LocaleInfo;
+}
+const { info } = Astro.props;
+const cityName = (id: string) => pick(CITIES.find((c) => c.id === id)!.name, info.locale);
+---
+
+<div class="viewer">
+	<div class="stage-photo" aria-live="polite">
+		{
+			CUSTOMERS.map((c, i) => (
+				<div class:list={['panel', !c.photo && 'is-logo']} id={`hotel-${c.id}`} hidden={i > 0}>
+					{c.photo ? (
+						<img
+							class="shot"
+							src={`/assets/images/hotels/${c.photo}.webp`}
+							srcset={`/assets/images/hotels/${c.photo}-800.webp 800w, /assets/images/hotels/${c.photo}.webp 1500w`}
+							sizes="(max-width: 800px) 100vw, 50vw"
+							alt={pick(c.name, info.locale)}
+							style={`object-position:${c.pos ?? '50% 50%'}`}
+							loading="lazy"
+						/>
+					) : (
+						<img class="mark" src={`/assets/images/clients/${c.logo}`} alt="" style={`--h:${c.h}px`} loading="lazy" />
+					)}
+					<p>
+						<b>{pick(c.name, info.locale)}</b>
+						<span>{cityName(c.city)}</span>
+					</p>
+				</div>
+			))
+		}
+	</div>
+	<div class="cities">
+		{
+			CITIES.map((city) => (
+				<div class="city">
+					<h3>{pick(city.name, info.locale)}</h3>
+					<ul>
+						{CUSTOMERS.filter((c) => c.city === city.id).map((c) => (
+							<li>
+								<button type="button" data-hotel={c.id} aria-pressed={String(c === CUSTOMERS[0]) as 'true' | 'false'}>
+									{pick(c.name, info.locale)}
+								</button>
+							</li>
+						))}
+					</ul>
+				</div>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-hotel]')];
+	const show = (button: HTMLButtonElement) => {
+		if (button.getAttribute('aria-pressed') === 'true') return;
+		const previous = document.querySelector<HTMLElement>('.panel.is-current') ?? document.querySelector<HTMLElement>('.panel:not([hidden])');
+		for (const b of buttons) {
+			b.setAttribute('aria-pressed', String(b === button));
+			const panel = document.getElementById(`hotel-${b.dataset.hotel}`)!;
+			// The previous panel stays underneath while the new one wipes in.
+			panel.hidden = b !== button && panel !== previous;
+			panel.classList.toggle('is-current', b === button);
+			panel.toggleAttribute('inert', b !== button);
+		}
+	};
+	for (const b of buttons) {
+		b.addEventListener('click', () => show(b));
+		b.addEventListener('focus', () => b.matches(':focus-visible') && show(b));
+		b.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && show(b));
+	}
+</script>

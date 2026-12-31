@@ -1,37 +1,18 @@
 ---
 import { CUSTOMERS } from '@/data/customers';
-import type { LocaleInfo } from '@/lib/locale';
+import { pick, type LocaleInfo } from '@/lib/locale';
 
 interface Props {
 	info: LocaleInfo;
-	limit?: number;
 }
-const { info, limit } = Astro.props;
-const list = limit ? CUSTOMERS.slice(0, limit) : CUSTOMERS;
+const { info } = Astro.props;
 ---
 
-<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+<ul class="logos">
 	{
-		list.map((customer, i) => (
-			<li
-				data-reveal
-				style={`--reveal-delay: ${(i % 4) * 60}ms`}
-				class="card-aura flex min-h-24 items-center justify-center rounded-xl border border-line bg-white px-4 py-5 shadow-[var(--shadow-card)]"
-			>
-				{customer.logo ? (
-					<img
-						src={customer.logo}
-						alt={customer.name}
-						title={customer.name}
-						width="240"
-						height="240"
-						loading="lazy"
-						class="w-auto object-contain"
-						style={{ maxHeight: customer.scale ? `${56 * customer.scale}px` : '84px' }}
-					/>
-				) : (
-					<span class="text-center text-sm font-semibold text-ink">{customer.name}</span>
-				)}
+		CUSTOMERS.map((c) => (
+			<li class:list={[c.pale && 'is-pale']}>
+				<img src={`/assets/images/clients/${c.logo}`} alt={pick(c.name, info.locale)} style={`--h:${c.h}px`} loading="lazy" />
 			</li>
 		))
 	}
