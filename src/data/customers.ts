@@ -49,6 +49,7 @@ export const CUSTOMERS: Customer[] = [
 	{ id: 'holiday-inn', name: { en: 'Holiday Inn Al Aziziah', ar: 'هوليداي إن العزيزية' }, city: 'makkah', logo: 'holiday-inn.svg', h: 96 },
 	{ id: 'clarion', name: { en: 'Clarion Hotel Jeddah Airport', ar: 'كلاريون مطار جدة' }, city: 'jeddah', logo: 'clarion.svg', h: 80 },
 	{ id: 'comfort-king-road', name: { en: 'Comfort Inn Hotel King Road', ar: 'كمفورت إن طريق الملك' }, city: 'jeddah', logo: 'comfort-inn-king-road.svg', h: 90 },
+	{ id: 'assila', name: { en: 'Assila, a Luxury Collection Hotel', ar: 'فندق أصيلة، أحد فنادق لاكشيري كوليكشن' }, city: 'jeddah', logo: 'luxury-collection.webp', h: 72 },
 	{ id: 'comfort-olaya', name: { en: 'Comfort Inn Hotel Olaya', ar: 'كمفورت إن العليا' }, city: 'riyadh', logo: 'comfort-inn-al-olaya.svg', h: 90 },
 	{ id: 'andorra', name: { en: 'Andorra Village', ar: 'أندورا فيليج' }, city: 'riyadh', logo: 'andorra-village.webp', h: 70, pale: true },
 	{ id: 'hilton-garden-inn', name: { en: 'Hilton Garden Inn Al Khobar', ar: 'هيلتون جاردن إن الخبر' }, city: 'khobar', logo: 'hilton-garden-inn.svg', h: 54 },
