@@ -1,0 +1,1109 @@
+---
+import { OFFICE_DEMO as D } from '@/data/pages/enterprise-demo';
+import { pick, type L, type LocaleInfo } from '@/lib/locale';
+
+/**
+ * Animated cutaway of a head office and a branch. Four moments play in turn while the drawing is
+ * on screen; choosing one plays only that. Without JavaScript the drawing and all the text show;
+ * with reduced motion each moment jumps to its result.
+ */
+interface Props {
+	info: LocaleInfo;
+}
+const { info } = Astro.props;
+const t = (v: L) => pick(v, info.locale);
+
+/** Cables. The script sends signals along the same paths, in the direction drawn or in reverse. */
+const wires: { id: string; d: string; kind: 'ip' | 'copper' | 'outside' | 'air' }[] = [
+	{ id: 'meeting', d: 'M230 170V197H570V548', kind: 'ip' },
+	{ id: 'office', d: 'M515 158V201H578V548', kind: 'ip' },
+	{ id: 'agent1', d: 'M169 312V346H586V548', kind: 'ip' },
+	{ id: 'agent2', d: 'M334 312V346H586V548', kind: 'ip' },
+	{ id: 'agent3', d: 'M499 312V346H586V548', kind: 'ip' },
+	{ id: 'reception', d: 'M441 446V498H562V548', kind: 'ip' },
+	{ id: 'security', d: 'M84 446V560', kind: 'copper' },
+	{ id: 'gateway', d: 'M138 584H164V530H420V548', kind: 'ip' },
+	{ id: 'pbx', d: 'M330 574H400', kind: 'ip' },
+	{ id: 'recording', d: 'M444 598V632', kind: 'ip' },
+	{ id: 'evoa', d: 'M546 598V632', kind: 'ip' },
+	{ id: 'branch', d: 'M590 574H632V648H857V458', kind: 'ip' },
+	{ id: 'trunk', d: 'M668 504V694H324V650', kind: 'outside' },
+	{ id: 'air', d: 'M738 196Q682 236 668 322', kind: 'air' },
+];
+const agents = [52, 217, 382];
+/** Where each moment begins. Everything else fades while its caption introduces it. */
+const spots: Record<string, string> = {
+	call: 'M716 150a96 96 0 0 1 192 0a96 96 0 0 1-192 0z',
+	branch: 'M334 56h218v136H334z',
+	video: 'M40 56h290v136H40z',
+	alert: 'M40 352h136v140H40z',
+};
+/** Caption icons, 24 x 24. */
+const icons: Record<string, string> = {
+	call: 'M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H5.500a1.500 1.500 0 0 1-1.500-1.500zM20 13h-3v6h1.500a1.500 1.500 0 0 0 1.500-1.500zM18.500 19q0 2.500-5 2.500',
+	branch: 'M5 4h4l1.500 4.500L8 10.500a12 12 0 0 0 5.500 5.500l2-2.500L20 15v4a1.500 1.500 0 0 1-1.500 1.500A15 15 0 0 1 3.500 5.500 1.500 1.500 0 0 1 5 4z',
+	video: 'M3 7h12v10H3zM15 11l6-3.500v9L15 13',
+	alert: 'M12 3.500L22 20.500H2zM12 10v5M12 17.500v.5',
+};
+---
+
+<div class="demo" data-demo data-pause={t(D.pause)} data-play={t(D.play)}>
+	<div class="stage">
+		<div class="caption" aria-hidden="true">
+			<span class="icon">
+				{Object.entries(icons).map(([id, d]) => <svg viewBox="0 0 24 24" data-icon={id}><path d={d} /></svg>)}
+			</span>
+			<p><strong data-feature></strong><span data-line></span></p>
+		</div>
+		<svg viewBox="0 0 960 736" role="img" aria-label={t(D.drawingAlt)}>
+			<path class="earth" d="M0 504h960v232H0z" />
+
+			{/* Head office */}
+			<path class="shell" d="M28 504V52q0-8 8-8h568q8 0 8 8v452z" />
+			<path class="shell" d="M90 44V28h120v16zM440 44V20h60v24z" />
+			<rect class="room" x="40" y="56" width="290" height="136" />
+			<rect class="room" x="334" y="56" width="218" height="136" />
+			<rect class="room" x="40" y="204" width="512" height="136" />
+			<rect class="room" x="40" y="352" width="512" height="140" />
+			<rect class="shaft" x="556" y="56" width="44" height="448" />
+			<path class="dc" d="M28 504h584v202q0 4-4 4H32q-4 0-4-4z" />
+
+			{/* Branch */}
+			<path class="shell" d="M724 504V348q0-8 8-8h192q8 0 8 8v156z" />
+			<path class="shell" d="M760 340v-14h70v14z" />
+			<rect class="room" x="734" y="352" width="188" height="140" />
+
+			{/* Customer, outside */}
+			<circle class="bubble" cx="812" cy="150" r="88" />
+
+			{/* Mast */}
+			<path class="mast" d="M650 504l18-164 18 164M656 448h24M653 478h30M656 448l27 30M680 448l-27 30M662 394h12" />
+			<circle class="mast-tip" cx="668" cy="332" r="6" />
+
+			<g class="wires">
+				{wires.map((w) => <path class:list={[w.kind, w.id === 'security' && 'short']} pathLength={w.kind === 'air' ? undefined : 1} d={w.d} />)}
+			</g>
+
+			{/* Meeting room */}
+			<g class="monitor" data-k="screen-hq">
+				<rect class="frame" x="162" y="68" width="136" height="62" rx="3" />
+				<g class="video">
+					<rect class="tile" x="167" y="73" width="61" height="52" />
+					<rect class="tile alt" x="232" y="73" width="61" height="52" />
+					<path class="face" d="M197 86a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM181 125q0-20 16-20t16 20zM262 86a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM246 125q0-20 16-20t16 20z" />
+				</g>
+			</g>
+			{
+				[172, 230, 288].map((x, i) => (
+					<g class="person" data-k="team" style={`--i:${i}`}>
+						<circle cx={x} cy="140" r="10" />
+						<path d={`M${x - 18} 166q0-14 18-14t18 14z`} />
+					</g>
+				))
+			}
+			<path class="solid" d="M138 166h184v7H138zM152 173h7v19h-7zM301 173h7v19h-7z" />
+
+			{/* Manager */}
+			<g class="person" data-k="manager">
+				<circle cx="468" cy="116" r="11" />
+				<path d="M448 152q0-23 20-23t20 23z" />
+			</g>
+			<g class="monitor pc" data-k="pc">
+				<rect class="frame" x="390" y="114" width="46" height="31" rx="2" />
+				<path class="solid" d="M410 145h6v7h-6z" />
+				<path class="bang" d="M411 120h4v12h-4zM411 135h4v4h-4z" />
+			</g>
+			<path class="solid" d="M378 152h164v6H378zM386 158h6v34h-6zM528 158h6v34h-6z" />
+
+			{/* Contact centre */}
+			<g class="board">
+				<rect class="frame" x="318" y="212" width="222" height="42" rx="3" />
+				<path class="rule" d="M430 219v28" />
+				<text class="count" data-k="waiting" x="338" y="240" text-anchor="middle">0</text>
+				<text class="count" data-k="answered" x="454" y="240" text-anchor="middle">24</text>
+				<text class="unit" x="390" y="237" text-anchor="middle">{t(D.labels.waiting)}</text>
+				<text class="unit" x="504" y="237" text-anchor="middle">{t(D.labels.answered)}</text>
+			</g>
+			{
+				agents.map((x, i) => (
+					<>
+						<g class="person" data-k={`agent${i + 1}`}>
+							<circle cx={x + 72} cy="273" r="10" />
+							<path d={`M${x + 54} 306q0-21 18-21t18 21z`} />
+							<path class="headset" d={`M${x + 61} 275v-2a11 11 0 0 1 22 0v2M${x + 61} 275q0 8 8 8`} />
+						</g>
+						<g class="monitor pc" data-k="pc">
+							<rect class="frame" x={x + 8} y="272" width="40" height="27" rx="2" />
+							<path class="solid" d={`M${x + 25} 299h6v7h-6z`} />
+							<path class="bang" d={`M${x + 26} 277h4v10h-4zM${x + 26} 290h4v4h-4z`} />
+						</g>
+						<path class="solid" d={`M${x} 306h144v6H${x}zM${x + 6} 312h6v28h-6zM${x + 132} 312h6v28h-6z`} />
+					</>
+				))
+			}
+
+			{/* Security, entrance, reception */}
+			<g class="person" data-k="guard">
+				<circle cx="120" cy="404" r="11" />
+				<path d="M100 440q0-23 20-23t20 23z" />
+			</g>
+			<path class="solid" d="M50 440h104v6H50z" />
+			<path class="soft" d="M56 446h92v46H56z" />
+			<path class="window" d="M216 492v-62a42 42 0 0 1 84 0v62z" />
+			<path class="detail" d="M258 388v104M216 436h84" />
+			<path class="soft" d="M345 462q-16-10-12-30 12 6 12 20 0-22 12-28 6 24-8 38z" />
+			<path class="solid" d="M336 462h20l-4 30h-12z" />
+			<g class="person" data-k="host">
+				<circle cx="496" cy="404" r="11" />
+				<path d="M476 440q0-23 20-23t20 23z" />
+			</g>
+			<path class="solid" d="M396 440h146v6H396z" />
+			<path class="soft" d="M402 446h134v46H402z" />
+			<path class="detail" d="M428 446v46M454 446v46M480 446v46M506 446v46" />
+
+			{/* Branch office */}
+			<g class="monitor" data-k="screen-branch" transform="translate(0 -18)">
+				<rect class="frame" x="842" y="384" width="70" height="42" rx="3" />
+				<g class="video">
+					<rect class="tile" x="846" y="388" width="62" height="34" />
+					<path class="face" d="M862 397a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM852 422q0-13 10-13t10 13zM877 397a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM867 422q0-13 10-13t10 13zM892 397a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM882 422q0-13 10-13t10 13z" />
+				</g>
+			</g>
+			<g class="person" data-k="colleague">
+				<circle cx="800" cy="416" r="11" />
+				<path d="M780 452q0-23 20-23t20 23z" />
+			</g>
+			<path class="solid" d="M750 452h158v6H750zM758 458h6v34h-6zM894 458h6v34h-6z" />
+
+			{/* Customer */}
+			<g class="person big" data-k="customer">
+				<circle cx="812" cy="126" r="23" />
+				<path d="M768 206q0-50 44-50t44 50q-20 30-44 30t-44-30z" />
+			</g>
+			<g class="mobile" data-k="mobile">
+				<rect x="780" y="112" width="15" height="28" rx="3" />
+			</g>
+
+			{/* Desk phones. Security keeps an analogue one. */}
+			{
+				[
+					['p-office', 494, 133],
+					['p-agent1', 148, 287],
+					['p-agent2', 313, 287],
+					['p-agent3', 478, 287],
+					['p-reception', 420, 421],
+					['p-branch', 836, 433],
+				].map(([k, x, y]) => (
+					<g class="phone" data-k={`${k} phone`} transform={`translate(${x} ${y})`}>
+						<path class="waves" d="M8-9a18 18 0 0 1 26 0M2-16a27 27 0 0 1 38 0" />
+						<g class="set">
+							<path d="M0 20l4-18h34l4 18z" />
+							<path class="lcd" d="M15 5h19l1 6H14z" />
+							<path d="M-4 2q0-3 3-3h7q3 0 3 3l-3 16q0 2-3 2h-7q-3 0-2-3z" />
+						</g>
+					</g>
+				))
+			}
+			<g class="phone analogue" data-k="p-security" transform="translate(68 424)">
+				<path class="waves" d="M4-7a18 18 0 0 1 26 0M-2-14a27 27 0 0 1 38 0" />
+				<g class="set">
+					<path d="M2 16l4-10h22l4 10z" />
+					<path d="M-1 5q0-7 7-7h22q7 0 7 7h-8q0-2-2-2H9q-2 0-2 2z" />
+				</g>
+			</g>
+
+			{/* Server room */}
+			<g class="unit-box" data-k="gateway">
+				<rect class="rack" x="48" y="560" width="90" height="62" rx="3" />
+				{[0, 1, 2].map((r) => [0, 1, 2, 3, 4].map((c) => <rect class="pair" x={57 + c * 15} y={570 + r * 16} width="10" height="9" />))}
+			</g>
+			<g class="unit-box" data-k="pbx">
+				<rect class="pbx" x="190" y="548" width="140" height="102" rx="3" />
+				<path class="pbx-line" d="M202 566h116M202 583h116M202 600h116" />
+				{[0, 1, 2].map((i) => <circle class="lamp" cx={208 + i * 14} cy="631" r="4" style={`--i:${i}`} />)}
+				<text class="pbx-name" x="280" y="638" text-anchor="middle">PBX</text>
+			</g>
+			<rect class="rack" x="400" y="548" width="190" height="50" rx="3" />
+			{[0, 1].map((r) => Array.from({ length: 11 }, (_, c) => <rect class="port" x={409 + c * 16} y={555 + r * 19} width="11" height="12" />))}
+			<g class="unit-box" data-k="recording">
+				<rect class="pbx" x="392" y="632" width="102" height="44" rx="3" />
+				<circle class="rec" cx="406" cy="654" r="6" />
+				<text class="small" x="452" y="659" text-anchor="middle">{t(D.labels.recording)}</text>
+			</g>
+			<g class="unit-box" data-k="evoa">
+				<rect class="pbx" x="506" y="632" width="84" height="44" rx="3" />
+				<text class="small strong" x="548" y="660" text-anchor="middle">EVOA</text>
+			</g>
+
+			<g class="labels">
+				<text x="98" y="78" text-anchor="middle">{t(D.labels.meeting)}</text>
+				<text x="376" y="78" text-anchor="middle">{t(D.labels.office)}</text>
+				<text x="102" y="226" text-anchor="middle">{t(D.labels.centre)}</text>
+				<text x="82" y="374" text-anchor="middle">{t(D.labels.security)}</text>
+				<text x="500" y="374" text-anchor="middle">{t(D.labels.reception)}</text>
+				<text x="790" y="374" text-anchor="middle">{t(D.labels.branch)}</text>
+				<text x="812" y="268" text-anchor="middle">{t(D.labels.customer)}</text>
+				<text x="770" y="674" text-anchor="middle">{t(D.labels.link)}</text>
+				<g class="on-dark">
+					<text x="93" y="641" text-anchor="middle">{t(D.labels.gateway)}</text>
+					<text x="252" y="669" text-anchor="middle">MiVoice Business</text>
+					<text x="495" y="620" text-anchor="middle">{t(D.labels.network)}</text>
+					<text x="104" y="692" text-anchor="middle" class="place">{t(D.labels.server)}</text>
+				</g>
+			</g>
+
+			{/* A meeting is one open line: room to switch, then switch to branch. */}
+			<path class="open-line" data-k="line-room" pathLength="1" d="M230 173V197H570V574" />
+			<path class="open-line" data-k="line-branch" pathLength="1" d="M570 574H632V648H857V458" />
+			{D.moments.map((m) => (
+				<g class="spot" data-k={`spot-${m.id}`}>
+					<path class="veil" fill-rule="evenodd" d={`M-40-40h1040v816H-40z${spots[m.id]}`} />
+					<path class="ring-line" d={spots[m.id]} />
+				</g>
+			))}
+			<g class="signals" aria-hidden="true">
+				{wires.map((w) => <path data-wire={w.id} d={w.d} />)}
+			</g>
+
+		</svg>
+	</div>
+
+	<div class="panel-list">
+		<ol>
+			{
+				D.moments.map((m) => (
+					<li data-moment={m.id} data-feature-name={t(m.feature)} data-intro={t(m.intro)}>
+						<h3>
+							<button type="button" aria-expanded="true" aria-controls={`moment-${m.id}`}>{t(m.title)}</button>
+						</h3>
+						<div class="body" id={`moment-${m.id}`}>
+							<ul>{m.steps.map((s) => <li>{t(s)}</li>)}</ul>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+		<button type="button" class="toggle" hidden>
+			<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+				<path class="i-pause" d="M3 2h4v12H3zM9 2h4v12H9z" />
+				<path class="i-play" d="M4 2l10 6-10 6z" />
+			</svg>
+			<span>{t(D.pause)}</span>
+		</button>
+	</div>
+</div>
+
+<script>
+	type Cue =
+		| [at: number, action: 'step', n: number]
+		| [at: number, action: 'add' | 'del' | 'text', key: string, value: string]
+		| [at: number, action: 'send', wire: string, ms: number, back?: boolean];
+
+	/** A conversation: signals go back and forth over the given wires until `end`. */
+	const talk = (from: number, end: number, route: [string, boolean?][]): Cue[] => {
+		const cues: Cue[] = [];
+		for (let at = from, turn = 0; at < end; at += 900, turn++)
+			for (const [wire, back] of route) cues.push([at, 'send', wire, 800, turn % 2 ? !back : !!back]);
+		return cues;
+	};
+
+	// Wires to the switch are drawn device first, so `back` means "towards the device".
+	const MOMENTS: Record<string, { length: number; cues: Cue[] }> = {
+		call: {
+			length: 8800,
+			cues: [
+				[0, 'step', 0],
+				[0, 'add', 'mobile', 'ring'],
+				[0, 'add', 'customer', 'live'],
+				[300, 'send', 'air', 600],
+				[800, 'send', 'trunk', 1000],
+				[1700, 'step', 1],
+				[1700, 'add', 'pbx', 'live'],
+				[1700, 'text', 'waiting', '1'],
+				[1800, 'send', 'pbx', 350],
+				[2100, 'send', 'agent2', 900, true],
+				[2800, 'add', 'p-agent2', 'ring'],
+				[4200, 'del', 'p-agent2', 'ring'],
+				[4200, 'del', 'mobile', 'ring'],
+				[4200, 'add', 'p-agent2', 'live'],
+				[4200, 'add', 'mobile', 'live'],
+				[4200, 'add', 'agent2', 'live'],
+				[4200, 'text', 'waiting', '0'],
+				[4200, 'text', 'answered', '25'],
+				[4300, 'step', 2],
+				[4300, 'send', 'recording', 400],
+				[4600, 'add', 'recording', 'live'],
+				...talk(4700, 8000, [['agent2'], ['trunk', true], ['air', true]]),
+			],
+		},
+		branch: {
+			length: 8000,
+			cues: [
+				[0, 'step', 0],
+				[0, 'add', 'manager', 'live'],
+				[0, 'add', 'p-office', 'live'],
+				[300, 'send', 'office', 900],
+				[1100, 'send', 'pbx', 350, true],
+				[1400, 'add', 'pbx', 'live'],
+				[1700, 'send', 'pbx', 350],
+				[1500, 'step', 1],
+				[2000, 'send', 'branch', 1200],
+				[3700, 'step', 2],
+				[3000, 'add', 'p-branch', 'ring'],
+				[4300, 'del', 'p-branch', 'ring'],
+				[4300, 'add', 'p-branch', 'live'],
+				[4300, 'add', 'colleague', 'live'],
+				...talk(4500, 7300, [['office', true], ['branch', true]]),
+			],
+		},
+		video: {
+			length: 9000,
+			cues: [
+				[0, 'step', 0],
+				[0, 'add', 'team', 'live'],
+				[300, 'add', 'line-room', 'live'],
+				[1300, 'send', 'pbx', 350, true],
+				[1600, 'add', 'pbx', 'live'],
+				[1900, 'send', 'pbx', 350],
+				[2200, 'add', 'line-branch', 'live'],
+				[3200, 'step', 1],
+				[3200, 'add', 'screen-branch', 'live'],
+				[3200, 'add', 'colleague', 'live'],
+				[5400, 'step', 2],
+				[5400, 'add', 'screen-hq', 'live'],
+			],
+		},
+		alert: {
+			length: 7200,
+			cues: [
+				[0, 'step', 0],
+				[0, 'add', 'guard', 'live'],
+				[0, 'add', 'p-security', 'live'],
+				[300, 'send', 'security', 600],
+				[800, 'add', 'gateway', 'live'],
+				[900, 'send', 'gateway', 800],
+				[1600, 'send', 'pbx', 350, true],
+				[1900, 'add', 'pbx', 'live'],
+				[1700, 'step', 1],
+				[2200, 'send', 'pbx', 350],
+				[2500, 'send', 'evoa', 350],
+				[2800, 'add', 'evoa', 'alert'],
+				[3600, 'step', 2],
+				[3600, 'send', 'office', 700, true],
+				[3600, 'send', 'agent1', 700, true],
+				[3600, 'send', 'agent2', 700, true],
+				[3600, 'send', 'agent3', 700, true],
+				[3600, 'send', 'reception', 700, true],
+				[3600, 'send', 'branch', 700],
+				[4200, 'add', 'phone', 'alert'],
+				[4200, 'add', 'pc', 'alert'],
+				[4200, 'add', 'phone', 'ring'],
+				[6600, 'del', 'phone', 'ring'],
+			],
+		},
+	};
+
+	// Every moment opens on a spotlight while the caption explains the situation.
+	const INTRO = 2800;
+	const ACTORS: Record<string, string> = { call: 'customer', branch: 'manager', video: 'team', alert: 'guard' };
+	for (const [id, moment] of Object.entries(MOMENTS)) {
+		moment.length += INTRO;
+		moment.cues = [
+			[0, 'step', -1],
+			[0, 'add', `spot-${id}`, 'live'],
+			[500, 'add', ACTORS[id], 'live'],
+			[INTRO - 400, 'del', `spot-${id}`, 'live'],
+			...moment.cues.map(([at, ...rest]) => [at + INTRO, ...rest] as Cue).sort((a, b) => a[0] - b[0]),
+		];
+	}
+
+	for (const root of document.querySelectorAll<HTMLElement>('[data-demo]')) {
+		const items = [...root.querySelectorAll<HTMLElement>('[data-moment]')];
+		const toggle = root.querySelector<HTMLButtonElement>('.toggle')!;
+		const still = matchMedia('(prefers-reduced-motion: reduce)');
+		const all = (key: string) => root.querySelectorAll<SVGElement>(`[data-k~="${key}"]`);
+		const flying = new Set<Animation>();
+
+		const feature = root.querySelector<HTMLElement>('[data-feature]')!;
+		const line = root.querySelector<HTMLElement>('[data-line]')!;
+		const say = (el: HTMLElement, text: string) => {
+			el.textContent = text;
+			if (!still.matches) el.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 400, easing: 'ease-out' });
+		};
+
+		let current = 0;
+		let clock = 0;
+		let next = 0; // index of the next cue
+		let touring = true; // plays every moment in turn until the visitor chooses one
+		let paused = false;
+		let visible = false;
+		let last = 0;
+		let frame = 0;
+
+		const send = (wire: string, ms: number, back = false) => {
+			const path = root.querySelector<SVGPathElement>(`[data-wire="${wire}"]`)!;
+			const length = path.getTotalLength();
+			const dash = Math.min(24, length / 2);
+			const period = length + dash * 2;
+			const ends = [period + dash, period - length];
+			if (back) ends.reverse();
+			const animation = path.animate(
+				ends.map((offset) => ({ strokeDasharray: `${dash} ${length + dash}`, strokeDashoffset: offset, opacity: 1 })),
+				{ duration: ms, easing: 'ease-in-out' }
+			);
+			flying.add(animation);
+			animation.onfinish = animation.oncancel = () => flying.delete(animation);
+		};
+
+		const apply = ([, action, ...args]: Cue) => {
+			if (action === 'step') {
+				const steps = items[current].querySelectorAll('.body li');
+				const n = args[0] as number;
+				steps.forEach((li, i) => li.classList.toggle('done', i <= n));
+				say(line, n < 0 ? items[current].dataset.intro! : steps[n].textContent!);
+			} else if (action === 'send') {
+				if (!still.matches) send(...(args as [string, number, boolean?]));
+			} else {
+				const [key, value] = args as [string, string];
+				for (const el of all(key)) {
+					if (action === 'text') el.textContent = value;
+					else el.classList.toggle(value, action === 'add');
+				}
+			}
+		};
+
+		const show = (index: number) => {
+			current = index;
+			clock = next = 0;
+			root.dataset.current = items[index].dataset.moment;
+			say(feature, items[index].dataset.featureName!);
+			for (const animation of [...flying]) animation.cancel();
+			root.querySelectorAll('.live, .ring, .alert').forEach((el) => el.classList.remove('live', 'ring', 'alert'));
+			root.querySelectorAll('.done').forEach((el) => el.classList.remove('done'));
+			apply([0, 'text', 'waiting', '0']);
+			apply([0, 'text', 'answered', '24']);
+			items.forEach((item, i) => {
+				item.classList.toggle('open', i === index);
+				item.querySelector('button')!.setAttribute('aria-expanded', String(i === index));
+			});
+			const { cues } = MOMENTS[items[index].dataset.moment!];
+			if (still.matches) cues.forEach(apply);
+			else apply(cues[next++]); // the introduction appears with the title
+		};
+
+		const sync = () => {
+			const running = visible && !paused && !still.matches;
+			root.classList.toggle('paused', !running);
+			toggle.hidden = still.matches;
+			toggle.classList.toggle('is-paused', paused);
+			toggle.querySelector('span')!.textContent = (paused ? root.dataset.play : root.dataset.pause)!;
+			for (const animation of flying) running ? animation.play() : animation.pause();
+			cancelAnimationFrame(frame);
+			if (running) {
+				last = performance.now();
+				frame = requestAnimationFrame(tick);
+			}
+		};
+
+		const tick = (now: number) => {
+			clock += Math.min(now - last, 100);
+			last = now;
+			const { cues, length } = MOMENTS[items[current].dataset.moment!];
+			while (next < cues.length && cues[next][0] <= clock) apply(cues[next++]);
+			if (clock >= length) {
+				if (touring && current < items.length - 1) show(current + 1);
+				else {
+					// Rest on the result. Play starts the tour again.
+					paused = true;
+					sync();
+					return;
+				}
+			}
+			frame = requestAnimationFrame(tick);
+		};
+
+		items.forEach((item, i) =>
+			item.querySelector('button')!.addEventListener('click', () => {
+				touring = paused = false;
+				show(i);
+				sync();
+			})
+		);
+		toggle.addEventListener('click', () => {
+			paused = !paused;
+			if (!paused && clock >= MOMENTS[items[current].dataset.moment!].length) {
+				touring = true;
+				show((current + 1) % items.length);
+			}
+			sync();
+		});
+		still.addEventListener('change', () => {
+			show(current);
+			sync();
+		});
+		root.classList.add('ready');
+		// Room for the longest moment, so nothing below moves when they change.
+		const list = root.querySelector<HTMLElement>('.panel-list ol')!;
+		new ResizeObserver(() => {
+			const tallest = Math.max(...items.map((item) => item.querySelector('ul')!.scrollHeight));
+			list.style.minHeight = `${items.reduce((sum, item) => sum + item.querySelector('h3')!.offsetHeight + 1, 1) + tallest}px`;
+		}).observe(root);
+		show(0);
+		new IntersectionObserver(
+			([entry]) => {
+				visible = entry.isIntersecting;
+				if (visible) root.classList.add('drawn');
+				sync();
+			},
+			{ threshold: 0.35 }
+		).observe(root.querySelector('.stage')!);
+	}
+</script>
+
+<style>
+	.demo {
+		--copper: #b8642a;
+		--live: #0a8f5b;
+		--alert: #d3381c;
+		display: grid;
+		grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+		gap: clamp(28px, 4vw, 72px);
+		align-items: start;
+	}
+	.stage {
+		padding: clamp(10px, 1.6vw, 24px);
+		background: var(--color-sky);
+		border-radius: var(--r);
+	}
+	.stage > svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	/* Caption: names the feature, then follows the story */
+	.caption {
+		display: none;
+		align-items: center;
+		gap: 16px;
+		margin-bottom: clamp(10px, 1.4vw, 20px);
+	}
+	.ready .caption {
+		display: flex;
+	}
+	.icon {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 52px;
+		height: 52px;
+		background: var(--color-primary);
+		border-radius: 50%;
+		transition: background 0.3s;
+	}
+	[data-current='alert'] .icon {
+		background: var(--alert);
+	}
+	.icon svg {
+		display: none;
+		width: 28px;
+		height: 28px;
+		fill: none;
+		stroke: #fff;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	[data-current='call'] [data-icon='call'],
+	[data-current='branch'] [data-icon='branch'],
+	[data-current='video'] [data-icon='video'],
+	[data-current='alert'] [data-icon='alert'] {
+		display: block;
+	}
+	.caption strong,
+	.caption [data-line] {
+		display: block;
+		line-height: 1.5;
+	}
+	.caption strong {
+		color: var(--color-ink);
+		font-size: 1.25rem;
+		font-weight: 600;
+	}
+	.caption [data-line] {
+		color: var(--color-body);
+	}
+	.spot {
+		opacity: 0;
+		transition: opacity 0.4s;
+	}
+	.spot.live {
+		opacity: 1;
+	}
+	.veil {
+		fill: var(--color-sky);
+		fill-opacity: 0.82;
+	}
+	.ring-line {
+		fill: none;
+		stroke: #ffb020;
+		stroke-width: 5;
+		stroke-linejoin: round;
+	}
+	text {
+		font-family: var(--font-sans);
+	}
+
+	/* Scenery */
+	.earth {
+		fill: #d6e4f1;
+	}
+	.shell {
+		fill: #c5d6e7;
+	}
+	.room,
+	.bubble {
+		fill: #fff;
+	}
+	.shaft {
+		fill: #e6eff8;
+	}
+	.window {
+		fill: #cfe6f8;
+	}
+	.detail {
+		fill: none;
+		stroke: #a9c0d6;
+		stroke-width: 2;
+	}
+	.solid {
+		fill: #8ea6c0;
+	}
+	.soft {
+		fill: #d3e0ec;
+	}
+	.dc {
+		fill: var(--color-navy);
+	}
+	.mast {
+		fill: none;
+		stroke: var(--color-ink);
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.mast-tip {
+		fill: var(--color-ink);
+	}
+
+	/* Cables and signals */
+	.wires path {
+		fill: none;
+		stroke-width: 3;
+		stroke-linejoin: round;
+	}
+	.ip {
+		stroke: #2c9bee;
+	}
+	.copper {
+		stroke: #dd8746;
+	}
+	.outside {
+		stroke: #7f95b4;
+	}
+	.wires .air {
+		stroke: #7f95b4;
+		stroke-dasharray: 2 9;
+		stroke-linecap: round;
+	}
+	.signals path {
+		fill: none;
+		stroke: #ffb020;
+		stroke-width: 8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		opacity: 0;
+	}
+	.open-line {
+		fill: none;
+		stroke: #ffb020;
+		stroke-width: 6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-dasharray: 1;
+		opacity: 0;
+	}
+	.open-line.live {
+		opacity: 1;
+	}
+
+	/* People and devices */
+	.person {
+		fill: #a9bdd2;
+		transition: fill 0.4s;
+	}
+	.person.live {
+		fill: var(--color-primary);
+	}
+	.headset {
+		fill: none;
+		stroke: var(--color-ink);
+		stroke-width: 2.5;
+		stroke-linecap: round;
+	}
+	.phone {
+		fill: #3d5f8c;
+		transition: fill 0.3s;
+	}
+	.phone.analogue {
+		fill: var(--copper);
+	}
+	.phone.ring {
+		fill: var(--color-primary);
+	}
+	.phone.live {
+		fill: var(--live);
+	}
+	.phone.alert {
+		fill: var(--alert);
+	}
+	.lcd {
+		fill: #d5ecfd;
+	}
+	.waves {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3;
+		stroke-linecap: round;
+		color: var(--color-primary);
+		opacity: 0;
+	}
+	.ring .waves {
+		opacity: 1;
+	}
+	.alert .waves {
+		color: var(--alert);
+	}
+	.mobile rect {
+		fill: var(--color-ink);
+		stroke: #fff;
+		stroke-width: 2;
+		transition: fill 0.3s;
+	}
+	.mobile.live rect {
+		fill: var(--live);
+	}
+	.frame {
+		fill: #1d3767;
+		transition: fill 0.3s;
+	}
+	.pc .frame {
+		fill: #cfe6f8;
+		stroke: #8ea6c0;
+		stroke-width: 3;
+	}
+	.pc.alert .frame {
+		fill: var(--alert);
+		stroke: var(--alert);
+	}
+	.bang {
+		fill: #fff;
+		opacity: 0;
+	}
+	.alert .bang {
+		opacity: 1;
+	}
+	.video {
+		opacity: 0;
+		transition: opacity 0.5s;
+	}
+	.live .video {
+		opacity: 1;
+	}
+	.tile {
+		fill: #bfe0f8;
+	}
+	.tile.alt {
+		fill: #d9ecfa;
+	}
+	.face {
+		fill: var(--color-primary);
+	}
+	.rule {
+		stroke: #4b6796;
+		stroke-width: 1.5;
+	}
+	.count {
+		fill: #fff;
+		font-size: 22px;
+		font-weight: 600;
+	}
+	.unit {
+		fill: #b9c9e2;
+		font-size: 12px;
+	}
+
+	/* Server room */
+	.rack {
+		fill: #1d3767;
+		stroke: #4b6796;
+		stroke-width: 1.5;
+		transition: stroke 0.3s;
+	}
+	.pair {
+		fill: #eb9a5c;
+	}
+	.port {
+		fill: #5ab6f5;
+	}
+	.pbx {
+		fill: #fff;
+		stroke: transparent;
+		stroke-width: 4;
+		transition:
+			fill 0.3s,
+			stroke 0.3s;
+	}
+	.live .pbx,
+	.live .rack {
+		stroke: #5ab6f5;
+		stroke-width: 4;
+	}
+	.alert .pbx {
+		fill: var(--alert);
+	}
+	.pbx-line {
+		stroke: #c5d6e7;
+		stroke-width: 7;
+	}
+	.pbx-name {
+		fill: var(--color-ink);
+		font-size: 20px;
+		font-weight: 600;
+	}
+	.lamp {
+		fill: var(--color-primary);
+	}
+	.rec {
+		fill: #a9bdd2;
+	}
+	.live .rec {
+		fill: var(--alert);
+	}
+	.small {
+		fill: var(--color-ink);
+		font-size: 13px;
+		font-weight: 500;
+	}
+	.strong {
+		font-size: 17px;
+		font-weight: 600;
+	}
+	.alert .small {
+		fill: #fff;
+	}
+	.labels text {
+		fill: var(--color-body);
+		font-size: 15px;
+	}
+	.labels .on-dark text {
+		fill: #fff;
+	}
+	.labels .on-dark .place {
+		fill: #9fb6d8;
+		font-size: 19px;
+	}
+
+	/* Moments */
+	.panel-list ol > li {
+		border-top: 1px solid var(--color-line);
+	}
+	h3 {
+		letter-spacing: 0;
+	}
+	h3 button {
+		width: 100%;
+		padding: 18px 0;
+		color: var(--color-ink);
+		font-size: 1.25rem;
+		font-weight: 500;
+		line-height: 1.4;
+		text-align: start;
+		cursor: pointer;
+		transition: color 0.2s;
+	}
+	h3 button:hover,
+	.open h3 button {
+		color: var(--color-primary);
+	}
+	.body {
+		display: grid;
+		grid-template-rows: 1fr;
+	}
+	.body ul {
+		overflow: hidden;
+	}
+	.body li {
+		position: relative;
+		padding: 0 0 12px;
+		padding-inline-start: 26px;
+		line-height: 1.5;
+	}
+	.body li:last-child {
+		padding-bottom: 22px;
+	}
+	.body li::before {
+		content: '';
+		position: absolute;
+		top: 0.45em;
+		inset-inline-start: 2px;
+		width: 10px;
+		height: 10px;
+		border: 2px solid var(--color-primary);
+		border-radius: 50%;
+		transition: background 0.3s;
+	}
+	.body li.done::before {
+		background: var(--color-primary);
+	}
+	.ready .body {
+		grid-template-rows: 0fr;
+		visibility: hidden;
+	}
+	.ready .open .body {
+		grid-template-rows: 1fr;
+		visibility: visible;
+	}
+	.ready .body li {
+		transition: color 0.3s;
+	}
+	.ready .body li.done {
+		color: var(--color-ink);
+	}
+	.toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 44px;
+		margin-top: 14px;
+		color: var(--color-primary);
+		font-weight: 500;
+		cursor: pointer;
+	}
+	.toggle[hidden] {
+		display: none;
+	}
+	.toggle svg {
+		fill: currentColor;
+	}
+	.i-play,
+	.is-paused .i-pause {
+		display: none;
+	}
+	.is-paused .i-play {
+		display: inline;
+	}
+
+	@media (max-width: 1100px) {
+		.demo {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@media (max-width: 800px) {
+		.labels,
+		.unit,
+		.small:not(.strong) {
+			display: none;
+		}
+		.signals path {
+			stroke-width: 13;
+		}
+		.open-line {
+			stroke-width: 9;
+		}
+	}
+	@media (max-width: 560px) {
+		.caption {
+			align-items: start;
+			gap: 12px;
+		}
+		.icon {
+			width: 44px;
+			height: 44px;
+		}
+		/* Room for the longest line, so the drawing stays put. */
+		.caption [data-line] {
+			min-height: 4.5em;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.ready .body {
+			transition:
+				grid-template-rows 0.45s var(--ease),
+				visibility 0.45s;
+		}
+		:global(.js) .wires path:not(.air) {
+			stroke-dasharray: 1;
+			stroke-dashoffset: 1;
+		}
+		:global(.js) .drawn .wires path:not(.air) {
+			stroke-dashoffset: 0;
+			transition: stroke-dashoffset 1s ease-in-out;
+		}
+		.ring .set,
+		.mobile.ring {
+			transform-box: fill-box;
+			transform-origin: 50% 80%;
+			animation: ring 0.5s linear infinite;
+		}
+		.ring .waves {
+			animation: waves 0.5s ease-in-out infinite alternate;
+		}
+		.spot.live .ring-line {
+			animation: waves 0.6s ease-in-out 4 alternate;
+		}
+		.open-line.live {
+			animation: draw 1s ease-in-out backwards;
+		}
+		.live .lamp {
+			animation: blink 0.7s ease-in-out calc(var(--i) * 0.2s) infinite alternate;
+		}
+		.live .rec {
+			animation: blink 0.7s ease-in-out infinite alternate;
+		}
+		.paused * {
+			animation-play-state: paused !important;
+		}
+	}
+	@keyframes ring {
+		0%,
+		60%,
+		100% {
+			rotate: 0deg;
+		}
+		10%,
+		30%,
+		50% {
+			rotate: -9deg;
+		}
+		20%,
+		40% {
+			rotate: 9deg;
+		}
+	}
+	@keyframes draw {
+		from {
+			stroke-dashoffset: 1;
+		}
+	}
+	@keyframes waves {
+		from {
+			opacity: 0.25;
+		}
+	}
+	@keyframes blink {
+		from {
+			opacity: 0.25;
+		}
+	}
+</style>

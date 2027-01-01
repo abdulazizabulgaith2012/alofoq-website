@@ -1,7 +1,9 @@
 ---
+import { OFFICE_DEMO } from '@/data/pages/enterprise-demo';
 import { ENTERPRISE } from '@/data/pages/industries';
 import { SOLUTIONS } from '@/data/solutions';
 import { pick, type L, type LocaleInfo } from '@/lib/locale';
+import OfficeDemo from '@/components/OfficeDemo.astro';
 import PageHero from '@/components/PageHero.astro';
 import Items from '@/components/Items.astro';
 import Accent from '@/components/Accent.astro';
@@ -23,6 +25,14 @@ const solutions = SOLUTIONS.filter((s) => slugs.includes(s.slug));
 	image={{ kind: 'product', src: '/assets/images/products/mitel/mitel-6920.webp', alt: 'Mitel 6920' }}
 />
 
+<section class="wrap section">
+	<div class="split intro">
+		<h2><Accent text={t(OFFICE_DEMO.title)} /></h2>
+		<p class="lead">{t(OFFICE_DEMO.lead)}</p>
+	</div>
+	<OfficeDemo info={info} />
+</section>
+
 <section class="wrap section split">
 	<h2><Accent text={t(ENTERPRISE.pointsTitle)} /></h2>
 	<ul class="points">{ENTERPRISE.points.map((point) => <li>{t(point)}</li>)}</ul>
@@ -35,6 +45,9 @@ const solutions = SOLUTIONS.filter((s) => slugs.includes(s.slug));
 <CTABand info={info} />
 
 <style>
+	.intro {
+		margin-bottom: clamp(36px, 4vw, 64px);
+	}
 	.points {
 		color: var(--color-ink);
 		font-size: clamp(1.125rem, 1.3vw, 1.375rem);

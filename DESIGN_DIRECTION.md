@@ -17,6 +17,7 @@ in the client's preferred light blue and white. Replaces the earlier navy/card/V
 
 `PageHero`, `Items` (text lists and link rows), `Process`, `HotelViewer`, `CustomerGrid` (logo wall),
 `FeatureCards` (solution features with small pictures, data in `feature-visuals.ts`), `EvoaDemo`,
+`HybridDiagram` (hotel phone system), `OfficeDemo` (animated offices, text in `enterprise-demo.ts`),
 `CTABand`, `Header`, `Footer`. Homepage-only styles live in `HomeView.astro`.
 
 ## Imagery
@@ -30,7 +31,8 @@ in the client's preferred light blue and white. Replaces the earlier navy/card/V
 ## Motion and accessibility
 
 - Motion lives in `styles/motion.css` and `scripts/motion.ts`: headline build, scroll reveals, photo wipe,
-  pointer depth, iLink signals. Nothing loops; all off under `prefers-reduced-motion`.
+  pointer depth, iLink signals. Nothing loops. `OfficeDemo` plays its four moments once while on screen,
+  with a Pause button. All motion is off under `prefers-reduced-motion`.
 - Blue heading words: wrap them in `*asterisks*` in the data file and render with `Accent.astro`.
 - One `h1` per page, visible focus rings, 44 px main touch targets, full RTL with logical properties.
 - Every claim must trace to `COMPANY_PROFILE_DATA.md`.
