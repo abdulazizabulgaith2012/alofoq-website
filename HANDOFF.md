@@ -43,6 +43,7 @@ See `DESIGN_DIRECTION.md`. Changelog entries before 2026-12-31 describe the prev
 
 | Date | Change |
 |---|---|
+| 2027-01-01 | **Customer logos in the site blue** (client idea) instead of dark grey; original colours still show on hover. |
 | 2027-01-01 | **Large visuals fit the screen height** (client feedback: 1920x1080 with Windows scaling, about 1536x700 in the browser): both animated drawings and the tall home page pictures. Test new visuals at 1536x700. |
 | 2027-01-01 | **Live meeting screens** in the Enterprise drawing (client request): both screens connect, then show people moving and mark who is speaking. |
 | 2027-01-01 | **Sound wave in the Recording box** of the Enterprise drawing (client request): flat at rest, moves while the customer call is recorded. |

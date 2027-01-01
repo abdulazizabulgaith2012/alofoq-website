@@ -414,9 +414,25 @@
 		align-items: center;
 	}
 	.logos li {
+		position: relative;
+		isolation: isolate;
 		display: grid;
 		place-items: center;
 		height: 112px;
+		background: #fff;
+	}
+	/* Screened over the black logos, this turns them blue and leaves white as it is. */
+	.logos li::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--color-primary);
+		mix-blend-mode: screen;
+		pointer-events: none;
+		transition: opacity 0.3s;
+	}
+	.logos li:hover::after {
+		opacity: 0;
 	}
 	.logos img {
 		width: auto;
@@ -425,17 +441,13 @@
 		object-fit: contain;
 		/* One solid tone for every logo, whatever its brand colour. */
 		filter: brightness(0);
-		opacity: 0.8;
-		transition:
-			filter 0.3s,
-			opacity 0.3s;
+		transition: filter 0.3s;
 	}
 	.logos .has-white img {
 		filter: grayscale(1) contrast(8);
 	}
 	.logos li:hover img {
 		filter: none;
-		opacity: 1;
 	}
 
 	/* ---------- Hotel viewer ---------- */
