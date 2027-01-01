@@ -36,7 +36,7 @@ export const CUSTOMERS: Customer[] = [
 	{ id: 'hilton-suites', name: { en: 'Hilton Suites Jabal Omar', ar: 'أجنحة هيلتون جبل عمر' }, city: 'makkah', logo: 'hilton-suites-jabal-omar.webp', h: 76, photo: 'hilton-suites', pos: '52% 100%' },
 	{ id: 'makkah-towers', name: { en: 'Makkah Hotel & Towers', ar: 'فندق وأبراج مكة' }, city: 'makkah', logo: 'makkah-hotel-towers.webp', h: 108, photo: 'makkah-towers' },
 	{ id: 'conrad', name: { en: 'Conrad Jabal Omar', ar: 'كونراد جبل عمر' }, city: 'makkah', logo: 'conrad.svg', h: 40, photo: 'conrad', pos: '50% 18%' },
-	{ id: 'anjum', name: { en: 'Anjum Hotel', ar: 'فندق أنجم' }, city: 'makkah', logo: 'anjum-hotel.svg', h: 104, photo: 'anjum', pos: '46% 50%' },
+	{ id: 'anjum', name: { en: 'Anjum Hotel', ar: 'فندق أنجم' }, city: 'makkah', logo: 'anjum-hotel.webp', h: 104, photo: 'anjum', pos: '46% 50%' },
 	{ id: 'hilton-convention', name: { en: 'Hilton & Convention Jabal Omar', ar: 'هيلتون ومركز المؤتمرات جبل عمر' }, city: 'makkah', logo: 'hilton-convention-center.webp', h: 86 },
 	{ id: 'hyatt', name: { en: 'Hyatt Regency Jabal Omar', ar: 'حياة ريجنسي جبل عمر' }, city: 'makkah', logo: 'hyatt.svg', h: 38, white: true },
 	{ id: 'marriott', name: { en: 'Marriott Jabal Omar', ar: 'ماريوت جبل عمر' }, city: 'makkah', logo: 'marriott.svg', h: 46 },

@@ -43,6 +43,7 @@ See `DESIGN_DIRECTION.md`. Changelog entries before 2026-12-31 describe the prev
 
 | Date | Change |
 |---|---|
+| 2027-01-01 | **Anjum logo replaced** with the coloured one from their booking page (client request). The SVG on their main site has two stray squares; do not go back to it. |
 | 2027-01-01 | **Customer logos in the site blue** (client idea) instead of dark grey; original colours still show on hover. |
 | 2027-01-01 | **Large visuals fit the screen height** (client feedback: 1920x1080 with Windows scaling, about 1536x700 in the browser): both animated drawings and the tall home page pictures. Test new visuals at 1536x700. |
 | 2027-01-01 | **Live meeting screens** in the Enterprise drawing (client request): both screens connect, then show people moving and mark who is speaking. |
@@ -98,7 +99,7 @@ See `DESIGN_DIRECTION.md`. Changelog entries before 2026-12-31 describe the prev
 
 - **Contact-form backend intentionally deferred** (client decision, 2026-12-27): the form shows its honest "not configured" warning above the submit button, with phone/email fallbacks beside it. Client will revisit after choosing a hosting/form provider. Code is already wired for Web3Forms — setting `PUBLIC_WEB3FORMS_ACCESS_KEY` in `.env` at build time is the only step needed then; do not "fix" the warning in the meantime.
 - **Deploy-size cleanup option**: original raster images (~1.4 MB) still ship in `dist/` alongside the WebP versions (originals kept as source). They remain in git history, so deleting them from `public/assets/images/{products,clients}/` post-launch would shrink the deploy artifact ~40% with no repo loss — decide after go-live.
-- Two client SVG logos are path-heavy (`doubletree.svg` 94 KB, `anjum-hotel.svg` 41 KB); a designer-simplified redraw would cut ~130 KB from the homepage.
+- One client SVG logo is path-heavy (`doubletree.svg` 94 KB); a designer-simplified redraw would cut ~90 KB from the homepage.
 - TeleMatrix 3300 Series photos come from the manufacturer's image page (telematrix.net/3300-series-images.html), supplied by the client; backgrounds were whitened.
 - **Imagery licensing**: Mitel & older TeleMatrix product photos were sourced from reseller sites. ALOFOQ is a Mitel Golden Partner — swapping in official partner-portal renders would remove any rights question.
 - Mobile nav menu still uses `font-medium` (desktop bar is bold) — align if desired.
