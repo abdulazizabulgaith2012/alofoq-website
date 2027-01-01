@@ -1,0 +1,396 @@
+---
+import { HOTEL_PBX } from '@/data/pages/hotel-pbx';
+import { pick, type L, type LocaleInfo } from '@/lib/locale';
+
+/** Cutaway of a hotel: analogue room phones and IP phones meeting in one PBX. Numbers match the list beside it. */
+interface Props {
+	info: LocaleInfo;
+}
+const { info } = Astro.props;
+const t = (v: L) => pick(v, info.locale);
+const H = HOTEL_PBX.hybrid;
+
+const floors = [60, 190, 320];
+/** Rooms right of the riser are mirrored, so every phone line runs towards it. `drop` is where the line leaves. */
+const rooms = [
+	{ x: 40, drop: 100, slab: 126, flip: false },
+	{ x: 195, drop: 255, slab: 121, flip: false },
+	{ x: 410, drop: 505, slab: 121, flip: true },
+	{ x: 565, drop: 660, slab: 126, flip: true },
+];
+const copper = [
+	...floors.flatMap((y) => rooms.map((r) => `M${r.drop} ${y + 87}V${y + r.slab}H${r.flip ? 398 : 362}`)),
+	...floors.map((y, i) => `M${372 + i * 8} ${y + 130}V${610 + i * 6}H${106 + i * 8}V640`),
+	'M154 692H200',
+	'M154 702H200',
+	'M154 712H200',
+];
+/** Office phone, reception phone, reception computer, PBX, PMS and analogue gateways: all on the same switch. */
+const ip = ['M527 519V606H586V640', 'M683 519V640', 'M620 538V640', 'M508 668H556', 'M690 700V742', 'M320 722H344V632H534V654H556'];
+const outside = 'M508 762H530V838H850V590';
+
+const markers = [
+	[146, 108],
+	[380, 96],
+	[76, 642],
+	[202, 670],
+	[370, 664],
+	[440, 480],
+	[556, 744],
+	[850, 672],
+];
+---
+
+<div class="diagram">
+	<svg viewBox="0 0 960 872" role="img" aria-label={t(H.drawingAlt)}>
+		<defs>
+			<g id="hp-room">
+				<path class="window" d="M22 72V44a17 17 0 0 1 34 0v28z" />
+				<path class="detail" d="M39 27v45M22 50h34" />
+				<path class="solid" d="M140 62h6v56h-6zM66 98h74v12H66zM68 110h5v8h-5z" />
+				<path class="soft" d="M66 88h48q6 0 6 6v8H66zM118 84h22v12h-22z" />
+				<path class="solid" d="M26 94h32v4H26zM29 98h3v20h-3zM52 98h3v20h-3z" />
+				<path class="analogue" d="M31 94l3-9h17l3 9z" />
+				<path class="analogue" d="M29 84q0-6 6-6h15q6 0 6 6h-7q0-2-2-2h-9q-2 0-2 2z" />
+			</g>
+			<g id="hp-ip">
+				<path class="ip-phone" d="M0 20l4-18h34l4 18z" />
+				<path class="screen" d="M15 5h19l1 6H14z" />
+				<path class="ip-phone" d="M-4 2q0-3 3-3h7q3 0 3 3l-3 16q0 2-3 2h-7q-3 0-2-3z" />
+			</g>
+		</defs>
+
+		{/* Ground */}
+		<path class="earth" d="M0 590h960v282H0z" />
+
+		{/* Building shell */}
+		<path class="shell" d="M28 590V60q0-8 8-8h688q8 0 8 8v530z" />
+		<path class="shell" d="M300 52V34q80-44 160 0v18z" />
+		<path class="detail" d="M340 52V40M380 52V32M420 52V40" />
+		<rect class="shaft" x="350" y="60" width="60" height="530" />
+
+		{
+			floors.map((y) => (
+				<>
+					{rooms.map((r, i) => (
+						<>
+							<rect class="room" x={r.x} y={y} width="155" height="118" />
+							<use href="#hp-room" transform={r.flip ? `translate(${r.x + 155} ${y}) scale(-1 1)` : `translate(${r.x} ${y})`} />
+							{/* Marker 1 takes the picture's place in the first room. */}
+							{(i > 0 || y > floors[0]) && <rect class="detail" x={r.flip ? r.x + 31 : r.x + 86} y={y + 34} width="38" height="24" />}
+						</>
+					))}
+				</>
+			))
+		}
+
+		{/* Ground floor: lobby, office, reception */}
+		<rect class="room" x="40" y="450" width="310" height="128" />
+		<rect class="room" x="410" y="450" width="155" height="128" />
+		<rect class="room" x="565" y="450" width="155" height="128" />
+		<path class="window" d="M62 578v-66a30 30 0 0 1 60 0v66z" />
+		<path class="detail" d="M92 482v96M62 520h60" />
+		<path class="detail" d="M196 450v18M252 450v18M308 450v18" />
+		<path class="soft" d="M186 480a10 12 0 0 1 20 0zM242 480a10 12 0 0 1 20 0zM298 480a10 12 0 0 1 20 0z" />
+		<path class="soft" d="M176 536q0-8 8-8h92q8 0 8 8v14H176z" />
+		<path class="solid" d="M166 544q0-6 7-6t7 6v10h100v-10q0-6 7-6t7 6v26H166zM172 570h6v8h-6zM282 570h6v8h-6z" />
+		<path class="soft" d="M322 548q-16-10-12-30 12 6 12 20 0-22 12-28 6 24-8 38z" />
+		<path class="solid" d="M313 548h20l-4 30h-12z" />
+
+		<path class="solid" d="M428 538h120v6H428zM434 544h5v34h-5zM537 544h5v34h-5z" />
+		<path class="solid" d="M444 498h44v30h-44zM463 528h6v10h-6z" />
+		<path class="window" d="M448 502h36v22h-36z" />
+		<path class="solid" d="M584 538h122v6H584z" />
+		<path class="soft" d="M590 544h110v34H590z" />
+		<path class="detail" d="M612 544v34M634 544v34M656 544v34M678 544v34" />
+		<path class="solid" d="M600 502h40v26h-40zM617 528h6v10h-6z" />
+		<path class="window" d="M604 506h32v18h-32z" />
+
+		{/* Data centre */}
+		<path class="dc" d="M28 590h704v264q0 4-4 4H32q-4 0-4-4z" />
+
+		{/* Telephone network */}
+		<path class="mast" d="M832 590l18-128 18 128M839 540h22M835 566h30M839 540l26 26M861 540l-26 26M844 508h12" />
+		<circle class="mast-tip" cx="850" cy="456" r="6" />
+		<path class="mast" d="M834 440a22 22 0 0 0 0 32M866 440a22 22 0 0 1 0 32M822 428a39 39 0 0 0 0 56M878 428a39 39 0 0 1 0 56" />
+
+		{/* Cables */}
+		<g class="cables">
+			{copper.map((d, i) => <path class:list={['copper', i >= copper.length - 6 && 'on-dark']} pathLength="1" d={d} style={`--o:${i < 12 ? Math.floor(i / 4) * 0.12 : i < 15 ? 0.7 : i < 18 ? 1.5 : 1.9}s`} />)}
+			{ip.map((d, i) => <path class:list={['ip', 'on-dark']} pathLength="1" d={d} style={`--o:${i < 3 ? 2.3 : 2.9}s`} />)}
+			<path class="outside" pathLength="1" d={outside} style="--o:3.2s" />
+		</g>
+
+		{/* Redrawn over the navy: the same risers read as copper on white above ground. */}
+		{floors.map((y) => <rect class="box" x="362" y={y + 108} width="36" height="22" rx="2" />)}
+		<use href="#hp-ip" x="500" y="518" />
+		<use href="#hp-ip" x="656" y="518" />
+
+		{/* Equipment */}
+		<rect class="rack" x="74" y="640" width="80" height="135" rx="3" />
+		{[0, 1, 2].map((c) => [0, 1, 2, 3, 4, 5, 6].map((r) => <rect class="pair" x={84 + c * 22} y={652 + r * 16} width="16" height="9" />))}
+		<rect class="rack" x="200" y="668" width="120" height="107" rx="3" />
+		{/* Port rows in proportion: 24 on the AG4124, 72 on the AG4172. */}
+		{[{ name: 'AG4124', y: 675, rows: 1 }, { name: 'AG4172', y: 712, rows: 3 }].map((g) => (
+			<>
+				<rect class="bay" x="208" y={g.y} width="104" height={22 + g.rows * 11} />
+				<text class="model" x="264" y={g.y + 14} text-anchor="middle">{g.name}</text>
+				{Array.from({ length: g.rows }, (_, r) => [0, 1, 2, 3, 4, 5, 6, 7].map((c) => <rect class="pair" x={213 + c * 12} y={g.y + 20 + r * 11} width="8" height="7" />))}
+			</>
+		))}
+		<rect class="pbx" x="368" y="648" width="140" height="127" rx="3" />
+		<path class="pbx-line" d="M380 666h116M380 684h116M380 702h116M380 720h116" />
+		<circle class="lamp" cx="386" cy="757" r="4" />
+		<circle class="lamp" cx="400" cy="757" r="4" />
+		<circle class="lamp" cx="414" cy="757" r="4" />
+		<text class="pbx-name" x="452" y="763" text-anchor="middle">PBX</text>
+		<rect class="rack" x="556" y="640" width="144" height="60" rx="3" />
+		{[0, 1].map((r) => [0, 1, 2, 3, 4, 5, 6, 7].map((c) => <rect class="port" x={566 + c * 16} y={651 + r * 20} width="11" height="12" />))}
+
+		<rect class="pbx" x="556" y="742" width="144" height="58" rx="3" />
+		<text class="pbx-name pms" x="587" y="778" text-anchor="middle">PMS</text>
+		<g class="flow">
+			<path class="detail" d="M614 750v42" />
+			<text x="657" y="766" text-anchor="middle">{t(H.checkIn)}</text>
+			<text x="657" y="788" text-anchor="middle">{t(H.checkOut)}</text>
+		</g>
+
+		<g class="labels" direction={info.dir}>
+			<text x="270" y="838" text-anchor="middle" class="place">{t(H.labels.room)}</text>
+			<text x="114" y="796" text-anchor="middle">{t(H.labels.frame)}</text>
+			<text x="260" y="796" text-anchor="middle">{t(H.labels.gateways)}</text>
+			<text x="438" y="796" text-anchor="middle">{t(H.labels.pbx)}</text>
+			<text x="620" y="722" text-anchor="middle">{t(H.labels.network)}</text>
+			<text x="628" y="820" text-anchor="middle">{t(H.labels.pms)}</text>
+		</g>
+
+		{
+			markers.map(([x, y], i) => (
+				<g class="marker">
+					<circle cx={x} cy={y} r="17" />
+					<text x={x} y={y + 6.5} text-anchor="middle">{i + 1}</text>
+				</g>
+			))
+		}
+	</svg>
+	<ul class="key">
+		<li class="k-copper">{t(H.copper)}</li>
+		<li class="k-ip">{t(H.ip)}</li>
+		<li class="k-outside">{t(H.outside)}</li>
+	</ul>
+</div>
+
+<script>
+	const diagram = document.querySelector('.diagram');
+	if (diagram)
+		new IntersectionObserver(
+			([entry], observer) => {
+				if (!entry.isIntersecting) return;
+				diagram.classList.add('drawn');
+				observer.disconnect();
+			},
+			{ threshold: 0.35 }
+		).observe(diagram);
+</script>
+
+<style>
+	.diagram {
+		--copper: #b8642a;
+		--copper-light: #eb9a5c;
+		--ip-light: #5ab6f5;
+		padding: clamp(12px, 2vw, 28px);
+		background: var(--color-sky);
+		border-radius: var(--r);
+	}
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	text {
+		font-family: var(--font-sans);
+	}
+	.earth {
+		fill: #d6e4f1;
+	}
+	.shell {
+		fill: #c5d6e7;
+	}
+	.room {
+		fill: #fff;
+	}
+	.shaft {
+		fill: #e6eff8;
+	}
+	.window {
+		fill: #cfe6f8;
+	}
+	.detail {
+		fill: none;
+		stroke: #a9c0d6;
+		stroke-width: 2;
+	}
+	.solid {
+		fill: #8ea6c0;
+	}
+	.soft {
+		fill: #d3e0ec;
+	}
+	.analogue {
+		fill: var(--copper);
+	}
+	.ip-phone {
+		fill: var(--color-primary);
+	}
+	.screen {
+		fill: #d5ecfd;
+	}
+	.dc {
+		fill: var(--color-navy);
+	}
+	.mast {
+		fill: none;
+		stroke: var(--color-ink);
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.mast-tip {
+		fill: var(--color-ink);
+	}
+	.cables path {
+		fill: none;
+		stroke-width: 3;
+		stroke-linejoin: round;
+	}
+	.copper {
+		stroke: var(--copper);
+	}
+	.copper.on-dark {
+		stroke: #dd8746;
+	}
+	.ip {
+		stroke: #2c9bee;
+	}
+	.outside {
+		stroke: #7f95b4;
+	}
+	.box {
+		fill: #fff;
+		stroke: var(--copper);
+		stroke-width: 2.5;
+	}
+	.rack {
+		fill: #1d3767;
+		stroke: #4b6796;
+		stroke-width: 1.5;
+	}
+	.bay {
+		fill: #12284f;
+	}
+	.pair {
+		fill: var(--copper-light);
+	}
+	.port {
+		fill: var(--ip-light);
+	}
+	.pbx {
+		fill: #fff;
+	}
+	.pbx-line {
+		stroke: #c5d6e7;
+		stroke-width: 7;
+	}
+	.pbx-name {
+		fill: var(--color-ink);
+		font-size: 20px;
+		font-weight: 600;
+	}
+	.model {
+		fill: #fff;
+		font-size: 13px;
+		font-weight: 500;
+	}
+	.flow text {
+		fill: var(--color-primary);
+		font-size: 13.5px;
+		font-weight: 500;
+	}
+	.lamp {
+		fill: var(--color-primary);
+	}
+	.labels text {
+		fill: #fff;
+		font-size: 15px;
+	}
+	.labels .place {
+		fill: #9fb6d8;
+		font-size: 20px;
+	}
+	.marker circle {
+		fill: var(--color-ink);
+		stroke: #fff;
+		stroke-width: 2.5;
+	}
+	.marker text {
+		fill: #fff;
+		font-size: 18px;
+		font-weight: 600;
+	}
+	.key {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 28px;
+		margin-top: 18px;
+		color: var(--color-ink);
+		font-size: 1rem;
+	}
+	.key li {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+	.key li::before {
+		content: '';
+		width: 28px;
+		height: 4px;
+		background: var(--k);
+	}
+	.k-copper {
+		--k: var(--copper);
+	}
+	.k-ip {
+		--k: #2c9bee;
+	}
+	.k-outside {
+		--k: #7f95b4;
+	}
+
+	@media (max-width: 800px) {
+		.labels,
+		.model,
+		.flow {
+			display: none;
+		}
+		.pms {
+			font-size: 30px;
+			transform: translate(52px, 4px);
+		}
+		.marker {
+			transform-box: fill-box;
+			transform-origin: center;
+			transform: scale(1.75);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.js) .cables path {
+			stroke-dasharray: 1;
+			stroke-dashoffset: 1;
+		}
+		:global(.js) .drawn .cables path {
+			stroke-dashoffset: 0;
+			transition: stroke-dashoffset 0.8s ease-in-out var(--o);
+		}
+	}
+</style>

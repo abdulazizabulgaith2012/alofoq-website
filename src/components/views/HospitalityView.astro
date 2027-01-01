@@ -1,8 +1,10 @@
 ---
 import { HOSPITALITY } from '@/data/pages/industries';
+import { HOTEL_PBX } from '@/data/pages/hotel-pbx';
 import { SOLUTIONS } from '@/data/solutions';
 import { pick, type L, type LocaleInfo } from '@/lib/locale';
 import PageHero from '@/components/PageHero.astro';
+import HotelPbx from '@/components/HotelPbx.astro';
 import CustomerGrid from '@/components/CustomerGrid.astro';
 import Items from '@/components/Items.astro';
 import Accent from '@/components/Accent.astro';
@@ -45,6 +47,8 @@ const products = SOLUTIONS.filter((s) => s.slug !== 'video-conferencing');
 	</ol>
 </section>
 
+<HotelPbx info={info} />
+
 <section class="wrap section">
 	<h2 class="spaced"><Accent text={t(HOSPITALITY.productsTitle)} /></h2>
 	<Items info={info} items={products.map((s) => ({ title: s.title, text: s.tagline, href: `/solutions/${s.slug}` }))} />
@@ -53,6 +57,20 @@ const products = SOLUTIONS.filter((s) => s.slug !== 'video-conferencing');
 <section class="wrap section">
 	<h2 class="spaced"><Accent text={t({ en: 'Experience across the *Kingdom’s hotels*', ar: 'خبرة في *فنادق المملكة*' })} /></h2>
 	<CustomerGrid info={info} />
+</section>
+
+<section class="wrap section split">
+	<h2><Accent text={t(HOTEL_PBX.faqTitle)} /></h2>
+	<div class="faq">
+		{
+			HOTEL_PBX.faq.map((item) => (
+				<details>
+					<summary>{t(item.title)}</summary>
+					<p>{t(item.text)}</p>
+				</details>
+			))
+		}
+	</div>
 </section>
 
 <CTABand info={info} body={HOSPITALITY.ctaBody} />
@@ -82,5 +100,42 @@ const products = SOLUTIONS.filter((s) => s.slug !== 'video-conferencing');
 	.journey .with {
 		margin-top: 14px;
 		color: var(--color-primary);
+	}
+	.faq {
+		border-top: 1px solid var(--color-line);
+	}
+	details {
+		border-bottom: 1px solid var(--color-line);
+	}
+	summary {
+		display: flex;
+		justify-content: space-between;
+		gap: 24px;
+		padding: 22px 0;
+		color: var(--color-ink);
+		font-size: 1.1875rem;
+		line-height: 1.45;
+		list-style: none;
+		cursor: pointer;
+		transition: color 0.2s;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	summary::after {
+		content: '+';
+		color: var(--color-primary);
+		font-size: 1.625rem;
+		line-height: 1;
+	}
+	details[open] summary::after {
+		content: '−';
+	}
+	summary:hover {
+		color: var(--color-primary);
+	}
+	details p {
+		max-width: 42em;
+		padding-bottom: 26px;
 	}
 </style>

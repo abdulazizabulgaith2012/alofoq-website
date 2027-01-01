@@ -43,6 +43,7 @@ See `DESIGN_DIRECTION.md`. Changelog entries before 2026-12-31 describe the prev
 
 | Date | Change |
 |---|---|
+| 2027-01-01 | **Hotel PBX added to the Hospitality page** (client request, EN + AR): hybrid analogue/IP drawing (`HybridDiagram.astro`), PMS check-in/check-out link, room cabling, MiVoice Business and common questions; text in `hotel-pbx.ts`. Analogue gateways are Mitel AG4124/AG4172 (client, replaces ASU II). Product facts from mitel.com and Mitel's guides; cabling, testing, SIP lines and the PMS link (about 90% through TigerTMS iLink) confirmed by the client. |
 | 2027-01-01 | Header and footer logos rebuilt sharper from the client's "New Logo" document: `scripts/make-logos.py` (replaces `make-footer-logos.py`), sources in `scripts/logo-source/`. |
 | 2027-01-01 | Logo wall sharpened: vector Sheraton, Jumeirah and Luxury Collection; larger Makkah Hotel, Andorra, Millennium and Hilton Convention files; Hilton Suites cleaned up. One dark tone for all logos and rebalanced heights (h). |
 | 2027-01-01 | Added customer **Assila, a Luxury Collection Hotel** (Jeddah; brand logo, no photo yet): 21 hotels, homepage count updated, logo wall now 7 columns (3 below 1100px). Mitel logo replaced with a vector SVG. |
