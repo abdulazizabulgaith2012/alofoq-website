@@ -232,6 +232,24 @@ const icons = {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
+	/* The whole drawing fits between the header and the bottom of the screen. --below: what follows the svg. */
+	@media (min-width: 801px) {
+		.stage > :global(svg) {
+			max-height: max(380px, 100svh - var(--header) - 24px - 136px - var(--below, 0px));
+		}
+	}
+	@media (min-width: 801px) and (max-height: 800px) {
+		.stage {
+			padding-block: 10px;
+		}
+		.caption {
+			padding-block: 4px;
+			margin-bottom: 4px;
+		}
+		.stage > :global(svg) {
+			max-height: max(380px, 100svh - var(--header) - 24px - 88px - var(--below, 0px));
+		}
+	}
 	/* Room for the longest line, so the drawing stays put. */
 	@media (max-width: 800px) {
 		.caption [data-line] {

@@ -400,6 +400,9 @@ const isStoryRoom = (i: number, y: number) => i === 0 && y === floors[1];
 </script>
 
 <style>
+	:global([data-story='hotel']) {
+		--below: 44px;
+	}
 	.earth {
 		fill: #d6e4f1;
 	}
@@ -670,6 +673,34 @@ const isStoryRoom = (i: number, y: number) => i === 0 && y === floors[1];
 		--k: #7f95b4;
 	}
 
+	/* The key moves into the empty sky beside the building, which leaves the drawing more height. */
+	@media (min-width: 1500px) {
+		:global([data-story='hotel']) {
+			--below: 0px;
+		}
+		:global([data-story='hotel'] .stage) {
+			position: relative;
+		}
+		.key {
+			position: absolute;
+			top: 120px;
+			right: clamp(10px, 1.6vw, 24px);
+			flex-direction: column;
+			margin: 0;
+		}
+	}
+	/* Short screens shrink the drawing, so its labels grow. */
+	@media (min-width: 801px) and (max-height: 800px) {
+		.labels text {
+			font-size: 18px;
+		}
+		.labels .place {
+			font-size: 22px;
+		}
+		.model {
+			font-size: 16px;
+		}
+	}
 	@media (max-width: 800px) {
 		.labels,
 		.model,

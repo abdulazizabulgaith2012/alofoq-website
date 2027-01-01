@@ -43,6 +43,7 @@ See `DESIGN_DIRECTION.md`. Changelog entries before 2026-12-31 describe the prev
 
 | Date | Change |
 |---|---|
+| 2027-01-01 | **Large visuals fit the screen height** (client feedback: 1920x1080 with Windows scaling, about 1536x700 in the browser): both animated drawings and the tall home page pictures. Test new visuals at 1536x700. |
 | 2027-01-01 | **Live meeting screens** in the Enterprise drawing (client request): both screens connect, then show people moving and mark who is speaking. |
 | 2027-01-01 | **Sound wave in the Recording box** of the Enterprise drawing (client request): flat at rest, moves while the customer call is recorded. |
 | 2027-01-01 | **Mitel phones updated** (client request, EN + AR): 6907 added on the home page, current "w" photos from mitel.com (straightened), one line per phone from Mitel's January 2026 datasheet; 6907 replaces the 6905 on the Mitel solution page. |

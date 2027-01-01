@@ -52,6 +52,7 @@ export function story(root: HTMLElement, moments: Record<string, Moment>, actors
 		if (!still.matches) el.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 400, easing: 'ease-out' });
 	};
 
+	const stage = root.querySelector<HTMLElement>('.stage')!;
 	let current = 0;
 	let clock = 0;
 	let next = 0; // index of the next cue
@@ -154,6 +155,8 @@ export function story(root: HTMLElement, moments: Record<string, Moment>, actors
 			touring = paused = false;
 			show(i);
 			sync();
+			const { top, bottom } = stage.getBoundingClientRect();
+			if (top < 0 || bottom > innerHeight) stage.scrollIntoView();
 		})
 	);
 	toggle.addEventListener('click', () => {
@@ -182,6 +185,6 @@ export function story(root: HTMLElement, moments: Record<string, Moment>, actors
 			if (visible) root.classList.add('drawn');
 			sync();
 		},
-		{ threshold: 0.35 }
-	).observe(root.querySelector('.stage')!);
+		{ threshold: 0.6 }
+	).observe(stage);
 }
