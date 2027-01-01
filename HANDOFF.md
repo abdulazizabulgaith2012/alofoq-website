@@ -43,6 +43,7 @@ See `DESIGN_DIRECTION.md`. Changelog entries before 2026-12-31 describe the prev
 
 | Date | Change |
 |---|---|
+| 2027-01-01 | Logo wall sharpened: vector Sheraton, Jumeirah and Luxury Collection; larger Makkah Hotel, Andorra, Millennium and Hilton Convention files; Hilton Suites cleaned up. One dark tone for all logos and rebalanced heights (h). |
 | 2027-01-01 | Added customer **Assila, a Luxury Collection Hotel** (Jeddah; brand logo, no photo yet): 21 hotels, homepage count updated, logo wall now 7 columns (3 below 1100px). Mitel logo replaced with a vector SVG. |
 | 2026-12-31 | **Bright and minimal redesign, all pages, EN + AR** (client approved): new tokens, Readex Pro, hotel viewer, logo wall, hairline lists. Removed Vanta/three.js, page wash, cards, reveal engine, carousel. `Comfort Inn Hotel` naming confirmed by the client. Photos for 5 of 20 hotels; the rest show logos. |
 | 2026-12-27 | **Canonical domain → live Vercel URL** (client decision: `alofoqccts.com` to be purchased later; Vercel stays as the test deployment meanwhile): `SITE.url` (site.ts), `site` (astro.config.mjs), robots.txt Sitemap line all switched from the parked placeholder `www.alofoqccts.com` (apex 404s on GoDaddy parking) to `https://alofoq-website1.vercel.app`. Feeds canonicals, hreflang, OG/twitter images, JSON-LD, sitemap. TODO comments in both config files document the exact switch-back procedure for domain day. Verified: dist sitemap/canonicals/OG all on new URL, zero old-domain refs in build. |

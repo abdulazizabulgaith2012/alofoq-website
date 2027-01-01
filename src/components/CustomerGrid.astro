@@ -11,7 +11,7 @@ const { info } = Astro.props;
 <ul class="logos">
 	{
 		CUSTOMERS.map((c) => (
-			<li class:list={[c.pale && 'is-pale']}>
+			<li class:list={[c.white && 'has-white']}>
 				<img src={`/assets/images/clients/${c.logo}`} alt={pick(c.name, info.locale)} style={`--h:${c.h}px`} loading="lazy" />
 			</li>
 		))

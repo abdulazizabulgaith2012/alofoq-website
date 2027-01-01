@@ -423,15 +423,15 @@
 		max-width: 100%;
 		height: var(--h);
 		object-fit: contain;
-		filter: grayscale(1) brightness(0.62) contrast(1.15);
-		opacity: 0.85;
+		/* One solid tone for every logo, whatever its brand colour. */
+		filter: brightness(0);
+		opacity: 0.8;
 		transition:
 			filter 0.3s,
 			opacity 0.3s;
 	}
-	.logos .is-pale img {
-		/* The shadow doubles thin, semi-transparent strokes. */
-		filter: grayscale(1) brightness(0.2) drop-shadow(0 0 0 #333);
+	.logos .has-white img {
+		filter: grayscale(1) contrast(8);
 	}
 	.logos li:hover img {
 		filter: none;
