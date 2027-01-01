@@ -43,7 +43,7 @@ See `DESIGN_DIRECTION.md`. Changelog entries before 2026-12-31 describe the prev
 
 | Date | Change |
 |---|---|
-| 2027-01-01 | **Data centre theme on the Services page** (client request): `RackDemo.astro`, a cabinet built in step with the 11 services; four of the client's own project photos (`images/services/work-*.webp`, originals in the git-ignored `S3/`); one stock photo in the hero (Brett Sayles, Pexels). |
+| 2027-01-01 | **Data centre theme on the Services page** (client request): `RackDemo.astro`, a cabinet built in step with the 11 services; nine of the client's own project photos (`images/services/`, originals in the git-ignored `S3/`). The customer must not be named: `S3/` also holds key tags, extension lists, serial numbers and cartons with company names, so check every crop. |
 | 2027-01-01 | **Anjum logo replaced** with the coloured one from their booking page (client request). The SVG on their main site has two stray squares; do not go back to it. |
 | 2027-01-01 | **Customer logos in the site blue** (client idea) instead of dark grey; original colours still show on hover. |
 | 2027-01-01 | **Large visuals fit the screen height** (client feedback: 1920x1080 with Windows scaling, about 1536x700 in the browser): both animated drawings and the tall home page pictures. Test new visuals at 1536x700. |

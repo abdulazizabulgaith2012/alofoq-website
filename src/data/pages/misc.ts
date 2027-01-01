@@ -26,14 +26,18 @@ export const SERVICES_PAGE = {
 		ar: 'يمر كل مشروع عبر هذه المراحل الموثقة، مع إشراف هندسي في كل خطوة.',
 	} satisfies L,
 	catalogueTitle: { en: 'What we do *for you*', ar: 'ما نقدمه *لك*' } satisfies L,
-	heroAlt: { en: 'Row of equipment cabinets in a data centre', ar: 'صف من خزائن الأجهزة في مركز بيانات' } satisfies L,
-	workTitle: { en: 'Our work in *the server room*', ar: 'عملنا في *غرفة الخوادم*' } satisfies L,
-	/** The client's own project photos, in images/services/work-*.webp. */
+	heroAlt: { en: 'Server room with equipment cabinets beside a wall of phone line distribution frames', ar: 'غرفة خوادم فيها خزائن أجهزة بجانب جدار من لوحات توزيع خطوط الهاتف' } satisfies L,
+	workTitle: { en: 'Our work *on site*', ar: 'أعمالنا *في الموقع*' } satisfies L,
+	/** The client's own project photos, in images/services/work-*.webp, in the order of a project. */
 	work: [
+		{ photo: 'boxes', text: { en: 'Mitel equipment delivered to site', ar: 'وصول أجهزة Mitel إلى الموقع' } },
 		{ photo: 'rack', text: { en: 'Servers and analogue gateways mounted in the rack', ar: 'خوادم وبوابات تناظرية مثبّتة في الخزانة' } },
-		{ photo: 'gateways', text: { en: 'Every gateway line cabled and tied', ar: 'خطوط البوابات موصولة ومرتّبة' } },
 		{ photo: 'underfloor', text: { en: 'Cable runs under the raised floor', ar: 'مسارات الكابلات تحت الأرضية المرتفعة' } },
-		{ photo: 'frame', text: { en: 'Distribution frame for the phone lines', ar: 'لوحة توزيع خطوط الهاتف' } },
+		{ photo: 'gateways', text: { en: 'Gateway lines cabled and tied', ar: 'خطوط البوابات موصولة ومرتّبة' } },
+		{ photo: 'frame', text: { en: 'Phone lines labelled on the distribution frame', ar: 'خطوط الهاتف مرقّمة على لوحة التوزيع' } },
+		{ photo: 'live', text: { en: 'Gateways powered up and running', ar: 'البوابات قيد التشغيل' } },
+		{ photo: 'cabinets', text: { en: 'Finished cabinets', ar: 'الخزائن بعد الانتهاء' } },
+		{ photo: 'desks', text: { en: 'Operator consoles on the desks', ar: 'أجهزة موظفي البدالة على المكاتب' } },
 	] satisfies { photo: string; text: L }[],
 	/** Labels of the animated cabinet (RackDemo.astro). */
 	rack: {
