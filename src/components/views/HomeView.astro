@@ -127,7 +127,7 @@ const hotels = '/assets/images/hotels';
 		<img
 			src={`${hotels}/jabal-omar.webp`}
 			srcset={`${hotels}/jabal-omar-800.webp 800w, ${hotels}/jabal-omar.webp 1600w`}
-			sizes="(max-width: 800px) 100vw, 55vw"
+			sizes="(max-width: 800px) 100vw, 40vw"
 			alt={t(HOME.jabalOmar.alt)}
 			loading="lazy"
 		/>
@@ -358,19 +358,17 @@ const hotels = '/assets/images/hotels';
 
 	.pair {
 		display: grid;
-		grid-template-columns: 7fr 5fr;
+		grid-template-columns: 1fr 1fr;
 		gap: clamp(20px, 3vw, 48px);
-		align-items: end;
 	}
 	.pair img {
 		width: 100%;
-		height: clamp(420px, 48vw, 760px);
+		aspect-ratio: 1;
 		object-fit: cover;
 		object-position: 50% 60%;
 		border-radius: var(--r);
 	}
 	.pair figure:last-child img {
-		height: clamp(340px, 37vw, 590px);
 		object-position: 50% 50%;
 	}
 	.room {
@@ -455,11 +453,6 @@ const hotels = '/assets/images/hotels';
 		}
 		.pair {
 			gap: 32px;
-		}
-		.pair figure img,
-		.pair figure:last-child img {
-			height: auto;
-			aspect-ratio: 1;
 		}
 	}
 	@media (max-width: 560px) {
