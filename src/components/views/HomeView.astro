@@ -47,7 +47,7 @@ const hotels = '/assets/images/hotels';
 		<img
 			src={`${hotels}/address-wide.webp`}
 			srcset={`${hotels}/address-wide-800.webp 800w, ${hotels}/address-wide.webp 1600w`}
-			sizes="(max-width: 800px) 100vw, 40vw"
+			sizes="(max-width: 800px) 100vw, 50vw"
 			alt={t(HOME.hero.photoAlt)}
 			fetchpriority="high"
 		/>
@@ -208,18 +208,26 @@ const hotels = '/assets/images/hotels';
 		gap: 12px;
 		margin-top: 40px;
 	}
-	/* Whole 4:5 photo: width follows from the hero height, less room for the caption. */
 	.hero-photo {
-		--gutter: max(var(--pad), (100vw - var(--max)) / 2);
-		align-self: center;
-		justify-self: end;
-		width: min(100% - var(--gutter), 0.8 * (clamp(580px, 100svh - var(--header), 920px) - 112px));
-		margin-inline-end: var(--gutter);
+		position: relative;
+		min-height: 0;
+		overflow: hidden;
 	}
 	.hero-photo img {
 		width: 100%;
-		aspect-ratio: 4 / 5;
-		border-radius: var(--r);
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 66%;
+	}
+	.hero-photo figcaption {
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline-start: 0;
+		margin: 0;
+		padding-block: 12px 10px;
+		padding-inline: 20px 24px;
+		background: #fff;
+		color: var(--color-ink);
 	}
 
 	.customers {
@@ -405,7 +413,7 @@ const hotels = '/assets/images/hotels';
 	}
 	@keyframes settle {
 		from {
-			transform: scale(0.97);
+			transform: scale(1.06);
 		}
 	}
 	@media (max-width: 800px) {
@@ -423,9 +431,7 @@ const hotels = '/assets/images/hotels';
 			margin-top: 28px;
 		}
 		.hero-photo {
-			width: auto;
-			margin-inline: var(--pad);
-			justify-self: stretch;
+			aspect-ratio: 1;
 		}
 		.projects-head,
 		.feature,
