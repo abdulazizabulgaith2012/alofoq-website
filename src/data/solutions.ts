@@ -83,8 +83,8 @@ export const SOLUTIONS: SolutionCategory[] = [
 			{
 				name: { en: 'Phones & Accessories', ar: 'الهواتف والإكسسوارات' },
 				description: {
-					en: 'Business phones, headsets, and accessories matched to reception desks, offices, and operational environments.',
-					ar: 'هواتف أعمال وسماعات وإكسسوارات تلائم مكاتب الاستقبال والمكاتب وبيئات التشغيل.',
+					en: 'Mitel 6900 phones from the compact 6907 to the touchscreen 6940w, with headsets and accessories matched to reception desks, offices, and operational environments.',
+					ar: 'هواتف Mitel 6900 من 6907 المدمج إلى 6940w بشاشة اللمس، مع سماعات وإكسسوارات تلائم مكاتب الاستقبال والمكاتب وبيئات التشغيل.',
 				},
 			},
 		],

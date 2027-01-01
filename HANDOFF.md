@@ -43,6 +43,7 @@ See `DESIGN_DIRECTION.md`. Changelog entries before 2026-12-31 describe the prev
 
 | Date | Change |
 |---|---|
+| 2027-01-01 | **Mitel phones updated** (client request, EN + AR): 6907 added on the home page, current "w" photos from mitel.com (straightened), one line per phone from Mitel's January 2026 datasheet; 6907 replaces the 6905 on the Mitel solution page. |
 | 2027-01-01 | **Hotel drawing animated** (client request, EN + AR): one guest in room 204 from check-in to check-out, in `HybridDiagram.astro`; text in `hotel-pbx.ts` (`moments`). The guest's name and VIP status travel with the check-in (client). Both drawings now share the player `Story.astro` + `scripts/story.ts`. |
 | 2027-01-01 | **Animated office drawing on the Enterprise page** (client request, EN + AR): `OfficeDemo.astro`, text in `enterprise-demo.ts`. Four moments: customer call, branch call, video meeting, EVOA emergency alert. |
 | 2027-01-01 | **Hotel PBX added to the Hospitality page** (client request, EN + AR): hybrid analogue/IP drawing (`HybridDiagram.astro`), PMS check-in/check-out link, room cabling, MiVoice Business and common questions; text in `hotel-pbx.ts`. Analogue gateways are Mitel AG4124/AG4172 (client, replaces ASU II). Product facts from mitel.com and Mitel's guides; cabling, testing, SIP lines and the PMS link (about 90% through TigerTMS iLink) confirmed by the client. |

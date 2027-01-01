@@ -29,7 +29,7 @@ const otherSolutions = ['telematrix-hospitality-telephones', 'video-conferencing
 		return { title: s.title, text: s.tagline, href: `/solutions/${slug}` };
 	}
 );
-const phones = ['6940', '6930', '6920', '6910'];
+const { phones } = HOME.solutions;
 const phoneSrc = (model: string) => `/assets/images/products/mitel/mitel-${model}.webp`;
 const hotels = '/assets/images/hotels';
 ---
@@ -69,10 +69,13 @@ const hotels = '/assets/images/hotels';
 	<h2><Accent text={t(HOME.solutions.title)} /></h2>
 	<div class="feature">
 		<div class="stage">
-			<img data-phone src={phoneSrc(phones[0])} alt={`Mitel ${phones[0]}`} loading="lazy" />
+			<img data-phone src={phoneSrc(phones[0].model)} alt={`Mitel ${phones[0].model}`} loading="lazy" />
+			<p class="about" aria-live="polite">
+				{phones.map(({ model, text }, i) => <span data-about={model} class:list={{ off: i > 0 }}><b>Mitel {model}</b>{t(text)}</span>)}
+			</p>
 			<div class="models" role="group" aria-label={t(HOME.solutions.choosePhone)}>
 				{
-					phones.map((model, i) => (
+					phones.map(({ model }, i) => (
 						<button type="button" data-model={model} aria-pressed={i === 0 ? 'true' : 'false'}>
 							<img src={phoneSrc(model)} alt="" loading="lazy" />
 							<span>{model}</span>
@@ -177,6 +180,7 @@ const hotels = '/assets/images/hotels';
 			for (const b of models) b.setAttribute('aria-pressed', String(b === button));
 			phone!.src = `/assets/images/products/mitel/mitel-${button.dataset.model}.webp`;
 			phone!.alt = `Mitel ${button.dataset.model}`;
+			for (const text of document.querySelectorAll<HTMLElement>('[data-about]')) text.classList.toggle('off', text.dataset.about !== button.dataset.model);
 			phone!.classList.remove('swap');
 			void phone!.offsetWidth; // restart the animation
 			phone!.classList.add('swap');
@@ -263,12 +267,31 @@ const hotels = '/assets/images/hotels';
 		border-radius: var(--r);
 	}
 	.stage > img {
-		flex: 1;
 		width: 100%;
-		height: clamp(280px, 29vw, 460px);
-		min-height: 0;
+		height: clamp(260px, 26vw, 440px);
+		margin-block: auto;
 		object-fit: contain;
 		mix-blend-mode: multiply;
+	}
+	.about {
+		display: grid;
+		margin-top: 16px;
+		text-align: center;
+	}
+	/* All five share one cell, so the height never changes. */
+	.about span {
+		display: block;
+		grid-area: 1 / 1;
+		max-width: 30em;
+	}
+	.about .off {
+		visibility: hidden;
+	}
+	.about b {
+		display: block;
+		color: var(--color-ink);
+		font-size: 1.25rem;
+		font-weight: 600;
 	}
 	.models {
 		display: flex;
@@ -285,6 +308,7 @@ const hotels = '/assets/images/hotels';
 	}
 	.models img {
 		width: 64px;
+		max-width: 100%;
 		height: 52px;
 		object-fit: contain;
 		mix-blend-mode: multiply;

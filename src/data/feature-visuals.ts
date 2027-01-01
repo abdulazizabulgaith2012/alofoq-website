@@ -44,7 +44,7 @@ export const FEATURE_VISUALS: Record<string, Visual[]> = {
 		{
 			kind: 'photos',
 			photos: [
-				{ file: 'mitel/mitel-6930.webp', label: { en: 'IP', ar: 'شبكي' } },
+				{ file: 'mitel/mitel-6930w.webp', label: { en: 'IP', ar: 'شبكي' } },
 				{ file: 'telematrix-3300mwd5-ash.webp', label: { en: 'Analogue', ar: 'تناظري' } },
 			],
 		},
@@ -71,7 +71,7 @@ export const FEATURE_VISUALS: Record<string, Visual[]> = {
 				{ mine: true, text: { en: 'Yes, starting a meeting now', ar: 'نعم، نبدأ الاجتماع الآن' } },
 			],
 		},
-		{ kind: 'photos', photos: [{ file: 'mitel/mitel-6905.webp' }, { file: 'mitel/mitel-6910.webp' }] },
+		{ kind: 'photos', photos: [{ file: 'mitel/mitel-6907.webp' }, { file: 'mitel/mitel-6910.webp' }] },
 	],
 	'tiger-tms-hospitality-software': [
 		{

@@ -25,9 +25,17 @@ export const HOME = {
 	solutions: {
 		title: { en: '*Solutions* we deliver', ar: '*الحلول* التي نقدمها' },
 		choosePhone: { en: 'Choose a phone', ar: 'اختر هاتفًا' },
+		/** Mitel 6900 range; facts from Mitel's datasheet (January 2026). */
+		phones: [
+			{ model: '6940w', text: { en: 'For executives: a 7-inch touchscreen, Wi-Fi and Bluetooth.', ar: 'للمديرين التنفيذيين: شاشة لمس 7 بوصات مع Wi-Fi وBluetooth.' } as L },
+			{ model: '6930w', text: { en: 'For busy desks: a 4.3-inch colour screen, 12 programmable keys, Wi-Fi and Bluetooth.', ar: 'للمكاتب كثيرة المكالمات: شاشة ملونة 4.3 بوصة و12 زرًا قابلًا للبرمجة مع Wi-Fi وBluetooth.' } as L },
+			{ model: '6920w', text: { en: 'For office teams: a 3.5-inch colour screen, 6 programmable keys, Wi-Fi and Bluetooth.', ar: 'لفرق العمل: شاشة ملونة 3.5 بوصة و6 أزرار قابلة للبرمجة مع Wi-Fi وBluetooth.' } as L },
+			{ model: '6910', text: { en: 'For everyday calls: a clear 3.4-inch screen and 8 programmable keys.', ar: 'للمكالمات اليومية: شاشة واضحة 3.4 بوصة و8 أزرار قابلة للبرمجة.' } as L },
+			{ model: '6907', text: { en: 'For small spaces: a compact phone with a 2.75-inch screen and 3 programmable keys.', ar: 'للمساحات الصغيرة: هاتف مدمج بشاشة 2.75 بوصة و3 أزرار قابلة للبرمجة.' } as L },
+		],
 		mitelBody: {
-			en: 'Business telephony for offices and hotels, from the main system to the phone on the desk.',
-			ar: 'أنظمة هاتف للمكاتب والفنادق، من النظام الرئيسي إلى الهاتف على المكتب.',
+			en: 'Business telephony for offices and hotels, from the main system to the phone on the desk. The Mitel 6900 range runs from the compact 6907 to the touchscreen 6940w.',
+			ar: 'أنظمة هاتف للمكاتب والفنادق، من النظام الرئيسي إلى الهاتف على المكتب. وتبدأ سلسلة Mitel 6900 من هاتف 6907 المدمج وتصل إلى 6940w بشاشة اللمس.',
 		},
 		mitelLink: { en: 'Explore Mitel', ar: 'تعرّف على حلول Mitel' },
 		tigerBody: {
