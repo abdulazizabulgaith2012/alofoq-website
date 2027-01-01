@@ -142,7 +142,6 @@
 
 	/* Pointer-led depth: values set in motion.ts */
 	.hero-photo img {
-		scale: 1.05;
 		translate: calc(var(--px, 0) * -14px) calc(var(--py, 0) * -10px);
 		transition: translate 0.8s var(--ease);
 	}
