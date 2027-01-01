@@ -26,6 +26,31 @@ export const SERVICES_PAGE = {
 		ar: 'يمر كل مشروع عبر هذه المراحل الموثقة، مع إشراف هندسي في كل خطوة.',
 	} satisfies L,
 	catalogueTitle: { en: 'What we do *for you*', ar: 'ما نقدمه *لك*' } satisfies L,
+	heroAlt: { en: 'Row of equipment cabinets in a data centre', ar: 'صف من خزائن الأجهزة في مركز بيانات' } satisfies L,
+	workTitle: { en: 'Our work in *the server room*', ar: 'عملنا في *غرفة الخوادم*' } satisfies L,
+	/** The client's own project photos, in images/services/work-*.webp. */
+	work: [
+		{ photo: 'rack', text: { en: 'Servers and analogue gateways mounted in the rack', ar: 'خوادم وبوابات تناظرية مثبّتة في الخزانة' } },
+		{ photo: 'gateways', text: { en: 'Every gateway line cabled and tied', ar: 'خطوط البوابات موصولة ومرتّبة' } },
+		{ photo: 'underfloor', text: { en: 'Cable runs under the raised floor', ar: 'مسارات الكابلات تحت الأرضية المرتفعة' } },
+		{ photo: 'frame', text: { en: 'Distribution frame for the phone lines', ar: 'لوحة توزيع خطوط الهاتف' } },
+	] satisfies { photo: string; text: L }[],
+	/** Labels of the animated cabinet (RackDemo.astro). */
+	rack: {
+		alt: {
+			en: 'Drawing of a data centre: a new cabinet with a patch panel, network switch, Mitel MiVoice Business, analogue gateway and application server, cabled to your existing network and to the phone on a desk.',
+			ar: 'رسم لمركز بيانات: خزانة جديدة فيها لوحة توصيل ومحوّل شبكة ونظام Mitel MiVoice Business وبوابة تناظرية وخادم تطبيقات، موصولة بشبكتك الحالية وبالهاتف على المكتب.',
+		},
+		patch: { en: 'Patch panel', ar: 'لوحة التوصيل' },
+		switch: { en: 'Switch', ar: 'محوّل الشبكة' },
+		pbx: { en: 'MiVoice Business', ar: 'MiVoice Business' },
+		gateway: { en: 'AG4124 gateway', ar: 'بوابة AG4124' },
+		server: { en: 'App server', ar: 'خادم التطبيقات' },
+		existing: { en: 'Your network', ar: 'شبكتك الحالية' },
+		team: { en: 'Your team', ar: 'فريقك' },
+		pause: { en: 'Pause', ar: 'إيقاف مؤقت' },
+		play: { en: 'Play', ar: 'تشغيل' },
+	} satisfies Record<string, L>,
 	commitmentsTitle: { en: '*Support* that outlasts the project', ar: '*دعم* يدوم بعد المشروع' } satisfies L,
 	commitmentsBody: {
 		en: 'Our customer-support philosophy, in the company’s own words: quality service, individual attention, and complete turnkey delivery with great emphasis on after-sales support.',

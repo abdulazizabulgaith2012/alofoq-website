@@ -9,3 +9,6 @@ env.d.ts
 .env
 .env.local
 *.log
+
+# Client's original project photos (large)
+/S3/

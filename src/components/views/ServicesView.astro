@@ -3,6 +3,7 @@ import { SERVICES_PAGE } from '@/data/pages/misc';
 import { SERVICES, SUPPORT_COMMITMENTS } from '@/data/services';
 import { pick, type L, type LocaleInfo } from '@/lib/locale';
 import PageHero from '@/components/PageHero.astro';
+import RackDemo from '@/components/RackDemo.astro';
 import Items from '@/components/Items.astro';
 import Process from '@/components/Process.astro';
 import Accent from '@/components/Accent.astro';
@@ -16,11 +17,35 @@ const t = (v: L) => pick(v, info.locale);
 const asItems = (list: { title: L; description: L }[]) => list.map((x) => ({ title: x.title, text: x.description }));
 ---
 
-<PageHero info={info} title={t(SERVICES_PAGE.title)} subtitle={t(SERVICES_PAGE.subtitle)} />
+<PageHero
+	info={info}
+	title={t(SERVICES_PAGE.title)}
+	subtitle={t(SERVICES_PAGE.subtitle)}
+	image={{ kind: 'photo', src: '/assets/images/services/data-centre.webp', alt: t(SERVICES_PAGE.heroAlt) }}
+/>
 
 <section class="wrap section split">
-	<h2><Accent text={t(SERVICES_PAGE.catalogueTitle)} /></h2>
-	<Items info={info} items={asItems(SERVICES)} />
+	<div>
+		<div class="sticky">
+			<h2><Accent text={t(SERVICES_PAGE.catalogueTitle)} /></h2>
+			<RackDemo info={info} />
+		</div>
+	</div>
+	<div data-rack-list><Items info={info} items={asItems(SERVICES)} /></div>
+</section>
+
+<section class="wrap section">
+	<h2><Accent text={t(SERVICES_PAGE.workTitle)} /></h2>
+	<ul class="work">
+		{
+			SERVICES_PAGE.work.map(({ photo, text }) => (
+				<li>
+					<img src={`/assets/images/services/work-${photo}.webp`} alt="" width="840" height="1120" loading="lazy" />
+					<p>{t(text)}</p>
+				</li>
+			))
+		}
+	</ul>
 </section>
 
 <Process info={info} title={t(SERVICES_PAGE.lifecycleTitle)} body={t(SERVICES_PAGE.lifecycleBody)} />
@@ -39,5 +64,35 @@ const asItems = (list: { title: L; description: L }[]) => list.map((x) => ({ tit
 	.intro {
 		max-width: 32em;
 		margin-top: 22px;
+	}
+	.sticky {
+		display: grid;
+		gap: 24px;
+	}
+	@media (min-width: 1101px) {
+		.sticky {
+			position: sticky;
+			top: calc(var(--header) + 20px);
+		}
+	}
+	.work {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 32px clamp(16px, 2vw, 32px);
+		margin-top: clamp(28px, 3vw, 48px);
+	}
+	.work img {
+		width: 100%;
+		height: auto;
+		border-radius: var(--r);
+	}
+	.work p {
+		margin-top: 12px;
+		line-height: 1.5;
+	}
+	@media (max-width: 800px) {
+		.work {
+			grid-template-columns: 1fr 1fr;
+		}
 	}
 </style>

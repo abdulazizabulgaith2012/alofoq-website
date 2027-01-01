@@ -57,7 +57,7 @@ export const CUSTOMERS: Customer[] = [
 
 /** Shown in the footer. The Conrad and Anjum licence (CC BY-SA 4.0) requires it. */
 export const PHOTO_CREDITS =
-	'Ishan and Sikiru Salami (Unsplash). Fahad Puthawala, Maddy and others (Pexels). Conrad and Anjum: King Eliot, ' +
+	'Ishan and Sikiru Salami (Unsplash). Fahad Puthawala, Maddy, Brett Sayles and others (Pexels). Conrad and Anjum: King Eliot, ' +
 	'<a href="https://commons.wikimedia.org/wiki/File:Conrad_Hotel_Makkah_1.jpg">Conrad</a>, ' +
 	'<a href="https://commons.wikimedia.org/wiki/File:Anjum_Hotel_Makkah_1.jpg">Anjum</a>, ' +
 	'<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized and cropped.';

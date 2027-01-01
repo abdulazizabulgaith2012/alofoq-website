@@ -1,0 +1,479 @@
+---
+import { SERVICES_PAGE } from '@/data/pages/misc';
+import { SERVICES } from '@/data/services';
+import { pick, type L, type LocaleInfo } from '@/lib/locale';
+
+/**
+ * A data centre cabinet built in step with the service list beside it: one stage per entry in SERVICES.
+ * `data-from` parts stay from that stage on, `data-only` parts show during it. The list items come from
+ * the `[data-rack-list]` element on the page. Without JavaScript or with reduced motion the finished
+ * cabinet shows.
+ */
+interface Props {
+	info: LocaleInfo;
+}
+const { info } = Astro.props;
+const t = (v: L) => pick(v, info.locale);
+const R = SERVICES_PAGE.rack;
+/** Equipment from top to bottom; each unit is 44 high on a 54 grid. */
+const units = [R.patch, R.switch, R.pbx, R.gateway, R.server].map((label, i) => ({ label: t(label), y: 104 + i * 54 }));
+const ports = Array.from({ length: 6 }, (_, i) => 312 + i * 13);
+---
+
+<figure class="rack" data-rack data-pause={t(R.pause)} data-play={t(R.play)}>
+	<svg viewBox="0 0 600 510" role="img" aria-label={t(R.alt)}>
+		{/* Room */}
+		<path class="tray" d="M14 34H586M14 46H586M40 34v12M90 34v12M140 34v12M190 34v12M240 34v12M290 34v12M340 34v12M390 34v12M440 34v12M490 34v12M540 34v12" />
+		<path class="floor" d="M0 470H600M0 484H600M75 470v14M150 470v14M225 470v14M300 470v14M375 470v14M450 470v14M525 470v14" />
+
+		{/* The customer's existing cabinets */}
+		{
+			[16, 84].map((x) => (
+				<g class="existing">
+					<rect x={x} y="104" width="62" height="366" rx="3" />
+					{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path d={`M${x + 9} ${124 + i * 42}h44M${x + 9} ${134 + i * 42}h26`} />)}
+				</g>
+			))
+		}
+		<text class="note" x="81" y="504" text-anchor="middle">{t(R.existing)}</text>
+
+		{/* System engineering: the cabinet is measured out. Design: every unit gets its place. */}
+		<g class="plan" data-only="1 2">
+			<rect x="172" y="80" width="236" height="390" rx="4" />
+			<path class="measure" d="M160 80v390M153 80h14M153 470h14M172 68h236M172 61v14M408 61v14" />
+		</g>
+		<g class="plan" data-only="2">
+			{units.map(({ y }) => <rect x="186" y={y} width="208" height="44" rx="2" />)}
+		</g>
+
+		{/* Supply */}
+		<g class="cabinet" data-from="3">
+			<rect class="body" x="172" y="80" width="236" height="390" rx="4" />
+			<path class="rails" d="M179 92v364M401 92v364" />
+			<path class="vents" d="M196 388h188M196 400h188M196 412h188M196 424h188M196 436h188" />
+		</g>
+		<g class="boxes" data-only="3">
+			<rect x="188" y="404" width="92" height="66" rx="2" /><path d="M224 404v22h20v-22" />
+			<rect x="290" y="392" width="104" height="78" rx="2" /><path d="M332 392v24h20v-24" />
+			<rect x="204" y="346" width="76" height="58" rx="2" /><path d="M234 346v18h16v-18" />
+		</g>
+
+		{/* Installation */}
+		{
+			units.map(({ label, y }, i) => (
+				<g class="unit" data-from="4" style={`--i:${i}`}>
+					<rect x="186" y={y} width="208" height="44" rx="2" />
+					<text x="198" y={y + 27}>{label}</text>
+					{i < 2 ? (
+						ports.map((x) => <rect class="port" x={x} y={y + 17} width="9" height="10" />)
+					) : (
+						<path class="grille" d={`M334 ${y + 15}h28M334 ${y + 22}h28M334 ${y + 29}h28`} />
+					)}
+				</g>
+			))
+		}
+
+		{/* The team */}
+		<g class="desk">
+			<g class="person" data-from="9">
+				<circle cx="490" cy="316" r="21" />
+				<path d="M450 400c0-36 16-54 40-54s40 18 40 54z" />
+			</g>
+			<path class="table" d="M438 400h150v9H438zM448 409h8v61h-8zM570 409h8v61h-8z" />
+			<g class="phone" data-from="9">
+				<path d="M540 400l5-20h32l5 20z" />
+				<rect class="lcd" x="557" y="384" width="15" height="7" />
+				<rect x="538" y="376" width="11" height="22" rx="4" />
+			</g>
+		</g>
+		<text class="note" x="513" y="504" text-anchor="middle">{t(R.team)}</text>
+
+		{/* Consultation */}
+		<g class="bubble" data-only="0">
+			<path d="M446 222h98a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8h-40l-12 14-4-14h-42a8 8 0 0 1-8-8v-36a8 8 0 0 1 8-8z" />
+			<circle cx="471" cy="248" r="5" style="--i:0" /><circle cx="495" cy="248" r="5" style="--i:1" /><circle cx="519" cy="248" r="5" style="--i:2" />
+		</g>
+
+		{/* Network integration */}
+		<g class="cables" data-from="5">
+			<path pathLength="1" d="M81 104V40H232V104" />
+			<path pathLength="1" d="M352 104V40H592V392H580" />
+			{ports.slice(0, 5).map((x) => <path class="cord" pathLength="1" d={`M${x + 4.5} 126c-9 18 9 28 0 54`} />)}
+			<path pathLength="1" d="M390 180h7v54h-7M397 234v54h-7M397 288v54h-7" />
+		</g>
+		<g class="signals" data-only="8 9 10">
+			<path pathLength="100" d="M81 104V40H232V104" />
+			<path pathLength="100" d="M352 104V40H592V392H580" />
+		</g>
+
+		{/* Supervision */}
+		<g class="scan" data-only="6"><rect x="164" y="92" width="252" height="40" rx="3" /></g>
+
+		{/* Testing, then live */}
+		{
+			units.map(({ y }, i) => (
+				<g style={`--i:${i}`}>
+					<circle class="led" data-from="4" cx={i < 2 ? 304 : 378} cy={y + 22} r="5" />
+					<g class="check" data-only="7">
+						<circle cx="408" cy={y + 22} r="15" />
+						<path d={`M401 ${y + 22}l5 6 9-11`} />
+					</g>
+				</g>
+			))
+		}
+
+		{/* After-sales support */}
+		<g class="support" data-from="10">
+			<path class="link" d="M408 172H456" />
+			<circle cx="490" cy="172" r="33" />
+			<path class="headset" d="M475 175v-3a15 15 0 0 1 30 0v3M475 174h5v11h-2.500a2.500 2.500 0 0 1-2.500-2.500zM505 174h-5v11h2.500a2.500 2.500 0 0 0 2.500-2.500zM502 185q0 5-9 5" />
+		</g>
+	</svg>
+	<figcaption aria-hidden="true">
+		<span data-rack-name>{t(SERVICES[SERVICES.length - 1].title)}</span>
+	</figcaption>
+	<button type="button" hidden>{t(R.pause)}</button>
+</figure>
+
+<script>
+	const root = document.querySelector<HTMLElement>('[data-rack]');
+	const items = [...document.querySelectorAll<HTMLElement>('[data-rack-list] li')];
+	if (root && items.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		const STEP = 1800;
+		const last = items.length - 1;
+		const name = root.querySelector<HTMLElement>('[data-rack-name]')!;
+		const button = root.querySelector('button')!;
+		const parts = [...root.querySelectorAll<SVGElement>('[data-from], [data-only]')];
+		let stage = 0;
+		let timer = 0;
+		let visible = false;
+		let paused = false;
+
+		const show = (n: number, lit = true) => {
+			for (const el of parts) {
+				const { from, only } = el.dataset;
+				el.classList.toggle('on', from ? n >= Number(from) : only!.split(' ').includes(String(n)));
+			}
+			root.classList.toggle('live', n >= 8);
+			items.forEach((li, i) => li.classList.toggle('now', lit && i === n));
+			name.textContent = items[n].querySelector('h3')!.textContent;
+		};
+		const sync = () => {
+			clearTimeout(timer);
+			const running = visible && !paused;
+			root.classList.toggle('paused', !running);
+			button.textContent = (paused ? root.dataset.play : root.dataset.pause)!;
+			if (running) timer = window.setTimeout(next, STEP);
+		};
+		const next = () => {
+			if (stage < last) show(++stage);
+			else {
+				// Rest on the finished cabinet.
+				paused = true;
+				show(last, false);
+			}
+			sync();
+		};
+
+		root.classList.add('ready');
+		button.hidden = false;
+		show(0);
+		button.addEventListener('click', () => {
+			paused = !paused;
+			if (!paused) show((stage = stage === last ? 0 : stage));
+			sync();
+		});
+		// Pointing at a service shows its stage, then the cabinet returns to where it was.
+		if (matchMedia('(hover: hover)').matches)
+			items.forEach((li, i) => {
+				li.addEventListener('pointerenter', () => {
+					clearTimeout(timer);
+					root.classList.remove('paused');
+					show(i);
+				});
+				li.addEventListener('pointerleave', () => {
+					show(stage, !(paused && stage === last));
+					sync();
+				});
+			});
+		new IntersectionObserver(
+			([entry]) => {
+				visible = entry.isIntersecting;
+				sync();
+			},
+			{ threshold: 0.6 }
+		).observe(root.querySelector('svg')!);
+	}
+</script>
+
+<style>
+	.rack {
+		--live: #16b877;
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: baseline;
+		gap: 4px 20px;
+		padding: clamp(14px, 1.4vw, 22px);
+		background: var(--color-sky);
+		border-radius: var(--r);
+	}
+	svg {
+		grid-column: 1 / -1;
+		width: 100%;
+		height: auto;
+		max-height: max(300px, 100svh - var(--header) - 260px);
+		direction: ltr;
+	}
+	figcaption {
+		color: var(--color-ink);
+		font-size: 1.125rem;
+		font-weight: 500;
+	}
+	button {
+		min-height: 44px;
+		color: var(--color-primary);
+		font-weight: 500;
+		cursor: pointer;
+	}
+	text {
+		fill: #fff;
+		font-family: var(--font-sans);
+		font-size: 13px;
+	}
+	.note {
+		fill: var(--color-body);
+		font-size: 15px;
+	}
+	path {
+		fill: none;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.tray,
+	.floor {
+		stroke: #b9cde0;
+		stroke-width: 2;
+	}
+	.existing rect {
+		fill: #cfdeec;
+	}
+	.existing path {
+		stroke: #a3bbd3;
+		stroke-width: 4;
+	}
+	.plan rect,
+	.measure {
+		fill: none;
+		stroke: var(--color-primary);
+		stroke-width: 2;
+	}
+	.plan rect {
+		stroke-dasharray: 7 6;
+	}
+	.body {
+		fill: var(--color-navy);
+	}
+	.rails {
+		stroke: #6c86ab;
+		stroke-width: 3;
+		stroke-dasharray: 1 8;
+	}
+	.vents {
+		stroke: #24406d;
+		stroke-width: 4;
+	}
+	.boxes rect {
+		fill: #d9b48a;
+		stroke: #b98d5c;
+		stroke-width: 2;
+	}
+	.boxes path {
+		stroke: #b98d5c;
+		stroke-width: 2;
+	}
+	.unit > rect:first-child {
+		fill: #2c4c7c;
+	}
+	.port {
+		fill: #0b1b3b;
+	}
+	.grille {
+		stroke: #5b7cab;
+		stroke-width: 2.5;
+	}
+	.table {
+		fill: #a9bdd2;
+	}
+	.person,
+	.phone {
+		fill: #a9bdd2;
+		transition: fill 0.5s;
+	}
+	.person path,
+	.phone path {
+		fill: inherit;
+	}
+	.phone {
+		fill: #3d5f8c;
+	}
+	.lcd {
+		fill: #d5ecfd;
+	}
+	.cables path {
+		stroke: #3b9ae8;
+		stroke-width: 4;
+	}
+	.cables .cord {
+		stroke: #ffb020;
+		stroke-width: 3;
+	}
+	.signals path {
+		stroke: #fff;
+		stroke-width: 4;
+		stroke-dasharray: 5 200;
+		stroke-dashoffset: 6;
+	}
+	.scan rect {
+		fill: #ffb020;
+		fill-opacity: 0.28;
+		stroke: #ffb020;
+		stroke-width: 3;
+	}
+	.led {
+		fill: #56719a;
+	}
+	.check circle {
+		fill: var(--live);
+	}
+	.check path {
+		stroke: #fff;
+		stroke-width: 3.5;
+	}
+	.bubble path {
+		fill: #fff;
+		stroke: var(--color-primary);
+		stroke-width: 2.5;
+	}
+	.bubble circle {
+		fill: var(--color-primary);
+	}
+	.support circle {
+		fill: var(--color-primary);
+	}
+	.support .link {
+		stroke: var(--color-primary);
+		stroke-width: 4;
+		stroke-dasharray: 1 9;
+	}
+	.headset {
+		stroke: #fff;
+		stroke-width: 3;
+	}
+
+	/* The finished cabinet is the default; .ready hands control to the script. */
+	.rack:not(.ready) [data-only] {
+		display: none;
+	}
+	.rack:not(.ready) .led,
+	.live .led {
+		fill: var(--live);
+	}
+	.rack:not(.ready) .person,
+	.person.on {
+		fill: var(--color-primary);
+	}
+	.rack:not(.ready) .phone,
+	.phone.on {
+		fill: #0a8f5b;
+	}
+	.ready :is([data-only], .cabinet, .unit, .cables, .support) {
+		opacity: 0;
+		transition:
+			opacity 0.35s,
+			translate 0.6s var(--ease);
+	}
+	.ready :is([data-only], .cabinet, .unit, .cables, .support).on {
+		opacity: 1;
+	}
+	.ready .cabinet {
+		translate: 0 -26px;
+	}
+	.ready .unit {
+		translate: 70px 0;
+	}
+	.ready .support {
+		translate: 24px 0;
+	}
+	.ready :is(.cabinet, .unit, .support).on {
+		translate: 0 0;
+	}
+	.ready .unit.on {
+		transition-delay: calc(var(--i) * 0.2s);
+	}
+	.ready .cables path {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+	}
+	.ready .cables.on path {
+		stroke-dashoffset: 0;
+		transition: stroke-dashoffset 1.2s ease-in-out;
+	}
+	.ready .led {
+		opacity: 0;
+		transition:
+			opacity 0.3s,
+			fill 0.2s calc(var(--i) * 0.15s);
+	}
+	.ready .led.on {
+		opacity: 1;
+		transition-delay: calc(var(--i) * 0.2s + 0.3s), calc(var(--i) * 0.15s);
+	}
+	.ready .check.on {
+		transition-delay: calc(var(--i) * 0.2s);
+	}
+	.ready .bubble.on circle {
+		animation: dot 0.5s ease-in-out calc(var(--i) * 0.16s) 4 alternate both;
+	}
+	.ready .scan.on rect {
+		animation: scan 1.7s ease-in-out both;
+	}
+	.ready .signals.on path {
+		animation: run 1.5s ease-in-out 4;
+	}
+	.ready.paused :is(.bubble circle, .scan rect, .signals path) {
+		animation-play-state: paused;
+	}
+	@keyframes dot {
+		from {
+			opacity: 0.25;
+		}
+	}
+	@keyframes scan {
+		to {
+			transform: translateY(330px);
+		}
+	}
+	@keyframes run {
+		to {
+			stroke-dashoffset: -101;
+		}
+	}
+	@media (max-width: 560px) {
+		.unit text {
+			display: none;
+		}
+		.note {
+			font-size: 22px;
+		}
+	}
+</style>
+
+<style is:global>
+	[data-rack-list] h3 {
+		transition: color 0.3s;
+	}
+	[data-rack-list] .now h3 {
+		color: var(--color-primary);
+	}
+</style>
