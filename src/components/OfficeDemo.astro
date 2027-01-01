@@ -210,8 +210,14 @@ const spots: Record<string, string> = {
 		{[0, 1].map((r) => Array.from({ length: 11 }, (_, c) => <rect class="port" x={409 + c * 16} y={555 + r * 19} width="11" height="12" />))}
 		<g class="unit-box" data-k="recording">
 			<rect class="pbx" x="392" y="632" width="102" height="44" rx="3" />
-			<circle class="rec" cx="406" cy="654" r="6" />
-			<text class="small" x="452" y="659" text-anchor="middle">{t(D.labels.recording)}</text>
+			<circle class="rec" cx="406" cy="645" r="5" />
+			<text class="small" x="450" y="650" text-anchor="middle">{t(D.labels.recording)}</text>
+			{/* Sound wave: flat until a call is recorded. */}
+			<g class="sound">
+				{[7, 12, 9, 16, 11, 15, 8, 14, 16, 10, 13, 7].map((h, i) => (
+					<rect x={402.5 + i * 7} y={664 - h / 2} width="4" height={h} rx="2" style={`--i:${(i * 5) % 12}`} />
+				))}
+			</g>
 		</g>
 		<g class="unit-box" data-k="evoa">
 			<rect class="pbx" x="506" y="632" width="84" height="44" rx="3" />
@@ -536,6 +542,19 @@ const spots: Record<string, string> = {
 	.live .rec {
 		fill: var(--alert);
 	}
+	.sound rect {
+		fill: #a9bdd2;
+		transform-box: fill-box;
+		transform-origin: center;
+		scale: 1 0.25;
+		transition:
+			fill 0.3s,
+			scale 0.3s;
+	}
+	.live .sound rect {
+		fill: var(--alert);
+		scale: 1;
+	}
 	.small {
 		fill: var(--color-ink);
 		font-size: 13px;
@@ -568,6 +587,13 @@ const spots: Record<string, string> = {
 		.open-line {
 			stroke-width: 9;
 		}
+		/* The label is hidden, so the sound wave fills the box. */
+		.rec {
+			display: none;
+		}
+		.sound {
+			transform: translate(443px, 654px) scale(1, 2) translate(-443px, -664px);
+		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
@@ -576,6 +602,14 @@ const spots: Record<string, string> = {
 		}
 		.live .rec {
 			animation: story-blink 0.7s ease-in-out infinite alternate;
+		}
+		.live .sound rect {
+			animation: sound 0.38s ease-in-out calc(var(--i) * -0.13s) infinite alternate;
+		}
+	}
+	@keyframes sound {
+		from {
+			scale: 1 0.25;
 		}
 	}
 	@keyframes draw {

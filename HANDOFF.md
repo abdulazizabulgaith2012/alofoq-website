@@ -43,6 +43,7 @@ See `DESIGN_DIRECTION.md`. Changelog entries before 2026-12-31 describe the prev
 
 | Date | Change |
 |---|---|
+| 2027-01-01 | **Sound wave in the Recording box** of the Enterprise drawing (client request): flat at rest, moves while the customer call is recorded. |
 | 2027-01-01 | **Mitel phones updated** (client request, EN + AR): 6907 added on the home page, current "w" photos from mitel.com (straightened), one line per phone from Mitel's January 2026 datasheet; 6907 replaces the 6905 on the Mitel solution page. |
 | 2027-01-01 | **Hotel drawing animated** (client request, EN + AR): one guest in room 204 from check-in to check-out, in `HybridDiagram.astro`; text in `hotel-pbx.ts` (`moments`). The guest's name and VIP status travel with the check-in (client). Both drawings now share the player `Story.astro` + `scripts/story.ts`. |
 | 2027-01-01 | **Animated office drawing on the Enterprise page** (client request, EN + AR): `OfficeDemo.astro`, text in `enterprise-demo.ts`. Four moments: customer call, branch call, video meeting, EVOA emergency alert. |
