@@ -70,15 +70,24 @@ const spots: Record<string, string> = {
 		{/* Meeting room */}
 		<g class="monitor" data-k="screen-hq">
 			<rect class="frame" x="162" y="68" width="136" height="62" rx="3" />
+			<g class="wait" transform="translate(230 99)">
+				<path d="M-16-15h20q2 0 2 2v12q0 2-2 2h-20q-2 0-2-2v-12q0-2 2-2zM9-9l9-5v14l-9-5z" />
+				{[0, 1, 2].map((i) => <circle cx={-10 + i * 10} cy="13" r="3" style={`--i:${i}`} />)}
+			</g>
 			<g class="video">
-				<rect class="tile" x="167" y="73" width="61" height="52" />
-				<rect class="tile alt" x="232" y="73" width="61" height="52" />
-				<path class="face" d="M197 86a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM181 125q0-20 16-20t16 20zM262 86a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM246 125q0-20 16-20t16 20z" />
+				{/* The branch on the left, the room itself on the right. */}
+				<rect class="tile theirs" x="168" y="74" width="60" height="50" />
+				<rect class="tile alt ours" x="232" y="74" width="60" height="50" />
+				<g class="face guest"><path d="M177 123q0-20 21-20t21 20z" /><circle cx="198" cy="93" r="9" /></g>
+				{[246, 262, 278].map((x, i) => (
+					<g class="face" style={`--i:${i}`}><path d={`M${x - 8} 123q0-13 8-13t8 13z`} /><circle cx={x} cy="102" r="5.5" /></g>
+				))}
+				<g class="voice">{[5, 9, 7].map((h, i) => <rect x={172 + i * 5} y={81 - h / 2} width="3" height={h} rx="1.5" style={`--i:${i * 2}`} />)}</g>
 			</g>
 		</g>
 		{
 			[172, 230, 288].map((x, i) => (
-				<g class="person" data-k="team" style={`--i:${i}`}>
+				<g class="person" data-k={i === 1 ? 'team speaker' : 'team'} style={`--i:${i}`}>
 					<circle cx={x} cy="140" r="10" />
 					<path d={`M${x - 18} 166q0-14 18-14t18 14z`} />
 				</g>
@@ -147,9 +156,16 @@ const spots: Record<string, string> = {
 		{/* Branch office */}
 		<g class="monitor" data-k="screen-branch" transform="translate(0 -18)">
 			<rect class="frame" x="842" y="384" width="70" height="42" rx="3" />
+			<g class="wait" transform="translate(877 405) scale(0.7)">
+				<path d="M-16-15h20q2 0 2 2v12q0 2-2 2h-20q-2 0-2-2v-12q0-2 2-2zM9-9l9-5v14l-9-5z" />
+				{[0, 1, 2].map((i) => <circle cx={-10 + i * 10} cy="13" r="3" style={`--i:${i}`} />)}
+			</g>
 			<g class="video">
-				<rect class="tile" x="846" y="388" width="62" height="34" />
-				<path class="face" d="M862 397a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM852 422q0-13 10-13t10 13zM877 397a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM867 422q0-13 10-13t10 13zM892 397a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM882 422q0-13 10-13t10 13z" />
+				<rect class="tile theirs" x="847" y="389" width="60" height="32" />
+				{[861, 877, 893].map((x, i) => (
+					<g class:list={['face', { guest: i === 1 }]} style={`--i:${i}`}><path d={`M${x - 8} 420q0-10 8-10t8 10z`} /><circle cx={x} cy="404" r="4.5" /></g>
+				))}
+				<g class="voice">{[3, 6, 4].map((h, i) => <rect x={850 + i * 5} y={394 - h / 2} width="3" height={h} rx="1.5" style={`--i:${i * 2}`} />)}</g>
 			</g>
 		</g>
 		<g class="person" data-k="colleague">
@@ -258,9 +274,17 @@ const spots: Record<string, string> = {
 </Story>
 
 <script>
-	import { story, talk, type Moment } from '../scripts/story';
+	import { story, talk, type Cue, type Moment } from '../scripts/story';
 
 	// Wires to the switch are drawn device first, so `back` means "towards the device".
+	/** In the meeting, `who` talks for a while and is marked on the other side's `screen`. */
+	const speak = (at: number, who: string, screen: string): Cue[] => [
+		[at, 'add', who, 'talking'],
+		[at, 'add', screen, 'hear'],
+		[at + 1700, 'del', who, 'talking'],
+		[at + 1700, 'del', screen, 'hear'],
+	];
+
 	const MOMENTS: Record<string, Moment> = {
 		call: {
 			length: 8800,
@@ -310,20 +334,27 @@ const spots: Record<string, string> = {
 			],
 		},
 		video: {
-			length: 9000,
+			length: 11000,
 			cues: [
 				[0, 'step', 0],
 				[0, 'add', 'team', 'live'],
 				[300, 'add', 'line-room', 'live'],
+				[300, 'add', 'screen-hq', 'calling'],
 				[1300, 'send', 'pbx', 350, true],
 				[1600, 'add', 'pbx', 'live'],
 				[1900, 'send', 'pbx', 350],
 				[2200, 'add', 'line-branch', 'live'],
-				[3200, 'step', 1],
-				[3200, 'add', 'screen-branch', 'live'],
-				[3200, 'add', 'colleague', 'live'],
-				[5400, 'step', 2],
-				[5400, 'add', 'screen-hq', 'live'],
+				[2500, 'add', 'screen-branch', 'calling'],
+				[3600, 'step', 1],
+				[3600, 'add', 'screen-branch', 'live'],
+				[3600, 'add', 'colleague', 'live'],
+				[4000, 'add', 'screen-hq', 'live'],
+				[5800, 'step', 2],
+				...speak(5800, 'colleague', 'screen-hq'),
+				...speak(7500, 'speaker', 'screen-branch'),
+				[7500, 'add', 'screen-hq', 'own'],
+				[9200, 'del', 'screen-hq', 'own'],
+				...speak(9200, 'colleague', 'screen-hq'),
 			],
 		},
 		alert: {
@@ -468,12 +499,48 @@ const spots: Record<string, string> = {
 	.alert .bang {
 		opacity: 1;
 	}
+	/* Screens: connecting, then the meeting with a mark on whoever talks. */
+	.monitor .frame {
+		stroke: transparent;
+		stroke-width: 3;
+		transition: stroke 0.3s;
+	}
+	.monitor:is(.calling, .live) .frame {
+		stroke: #5ab6f5;
+	}
+	.wait {
+		fill: #fff;
+		opacity: 0;
+		transition: opacity 0.3s;
+	}
+	.calling:not(.live) .wait {
+		opacity: 1;
+	}
 	.video {
 		opacity: 0;
-		transition: opacity 0.5s;
+		scale: 0.8;
+		transform-box: fill-box;
+		transform-origin: center;
 	}
 	.live .video {
 		opacity: 1;
+		scale: 1;
+	}
+	.hear .theirs,
+	.own .ours {
+		stroke: var(--live);
+		stroke-width: 3;
+	}
+	.voice {
+		fill: var(--live);
+		opacity: 0;
+	}
+	.hear .voice {
+		opacity: 1;
+	}
+	.voice rect {
+		transform-box: fill-box;
+		transform-origin: center;
 	}
 	.tile {
 		fill: #bfe0f8;
@@ -603,8 +670,29 @@ const spots: Record<string, string> = {
 		.live .rec {
 			animation: story-blink 0.7s ease-in-out infinite alternate;
 		}
-		.live .sound rect {
+		.live .video {
+			transition:
+				opacity 0.3s,
+				scale 0.5s var(--ease);
+		}
+		.calling:not(.live) .wait circle {
+			animation: story-blink 0.45s ease-in-out calc(var(--i) * 0.15s) infinite alternate;
+		}
+		.live .face circle {
+			animation: nod 1.1s ease-in-out calc(var(--i, 0) * -0.7s) infinite alternate;
+		}
+		.talking circle,
+		.hear .guest circle {
+			animation: nod 0.28s ease-in-out infinite alternate;
+		}
+		.live .sound rect,
+		.hear .voice rect {
 			animation: sound 0.38s ease-in-out calc(var(--i) * -0.13s) infinite alternate;
+		}
+	}
+	@keyframes nod {
+		to {
+			translate: 0 2px;
 		}
 	}
 	@keyframes sound {
