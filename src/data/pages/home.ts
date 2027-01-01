@@ -21,10 +21,6 @@ export const HOME = {
 	},
 	hotels: {
 		title: { en: '*Twenty-one hotels* in four cities', ar: '*واحد وعشرون فندقًا* في أربع مدن' },
-		lead: {
-			en: 'Fifteen are in Makkah, and ten of those are in the Jabal Omar district beside the Grand Mosque.',
-			ar: 'خمسة عشر منها في مكة المكرمة، عشرة منها في منطقة جبل عمر بجوار المسجد الحرام.',
-		},
 	},
 	solutions: {
 		title: { en: '*Solutions* we deliver', ar: '*الحلول* التي نقدمها' },
