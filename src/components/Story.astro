@@ -1,0 +1,401 @@
+---
+import { pick, type L, type LocaleInfo } from '@/lib/locale';
+
+/**
+ * Player for an animated drawing: a caption, the drawing (slot) and the list of moments.
+ * The drawing's own script passes its cues to `story()` in `scripts/story.ts`.
+ *
+ * Shared drawing parts are styled here: `data-k` elements with .person, .phone or .lamp, `.wires`,
+ * `.signals path[data-wire]` and `.spot` (see `OfficeDemo.astro`). Without JavaScript the drawing and
+ * all the text show.
+ */
+interface Props {
+	info: LocaleInfo;
+	id: string;
+	moments: readonly { id: string; icon: keyof typeof icons; title: L; feature: L; intro: L; steps: readonly L[] }[];
+}
+const { info, id, moments } = Astro.props;
+const t = (v: L) => pick(v, info.locale);
+const pause = t({ en: 'Pause', ar: 'إيقاف مؤقت' });
+const play = t({ en: 'Play', ar: 'تشغيل' });
+
+/** Caption icons, 24 x 24. */
+const icons = {
+	headset: 'M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H5.500a1.500 1.500 0 0 1-1.500-1.500zM20 13h-3v6h1.500a1.500 1.500 0 0 0 1.500-1.500zM18.500 19q0 2.500-5 2.500',
+	phone: 'M5 4h4l1.500 4.500L8 10.500a12 12 0 0 0 5.500 5.500l2-2.500L20 15v4a1.500 1.500 0 0 1-1.500 1.500A15 15 0 0 1 3.500 5.500 1.500 1.500 0 0 1 5 4z',
+	video: 'M3 7h12v10H3zM15 11l6-3.500v9L15 13',
+	alert: 'M12 3.500L22 20.500H2zM12 10v5M12 17.500v.5',
+	arrive: 'M13 4h7v16h-7M3 12h12M11 8l4 4-4 4',
+	leave: 'M11 4H4v16h7M9 12h12M17 8l4 4-4 4',
+	clock: 'M12 5.500a7.500 7.500 0 1 1 0 15 7.500 7.500 0 0 1 0-15zM12 9v4.500l3 1.500M3 6l3-3M21 6l-3-3',
+};
+---
+
+<div class="story" data-story={id} data-pause={pause} data-play={play}>
+	<div class="stage">
+		<div class="caption" aria-hidden="true">
+			<span class="icon">
+				{moments.map((m) => <svg viewBox="0 0 24 24" data-icon={m.id}><path d={icons[m.icon]} /></svg>)}
+			</span>
+			<p><strong data-feature></strong><span data-line></span></p>
+		</div>
+		<slot />
+	</div>
+
+	<div class="panel-list">
+		<ol>
+			{
+				moments.map((m) => (
+					<li data-moment={m.id} data-feature-name={t(m.feature)} data-intro={t(m.intro)}>
+						<h3>
+							<button type="button" aria-expanded="true" aria-controls={`moment-${m.id}`}>{t(m.title)}</button>
+						</h3>
+						<div class="body" id={`moment-${m.id}`}>
+							<ul>{m.steps.map((s) => <li>{t(s)}</li>)}</ul>
+						</div>
+					</li>
+				))
+			}
+		</ol>
+		<button type="button" class="toggle" hidden>
+			<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+				<path class="i-pause" d="M3 2h4v12H3zM9 2h4v12H9z" />
+				<path class="i-play" d="M4 2l10 6-10 6z" />
+			</svg>
+			<span>{pause}</span>
+		</button>
+	</div>
+</div>
+
+<style>
+	.story {
+		--copper: #b8642a;
+		--live: #0a8f5b;
+		--alert: #d3381c;
+		display: grid;
+		grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+		gap: clamp(28px, 4vw, 72px);
+		align-items: start;
+	}
+	.stage {
+		padding: clamp(10px, 1.6vw, 24px);
+		background: var(--color-sky);
+		border-radius: var(--r);
+	}
+	.stage > :global(svg) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	/* Caption: names the feature, then follows the story */
+	.caption {
+		display: none;
+		align-items: center;
+		gap: 16px;
+		/* Stays in view when the drawing is taller than the screen. */
+		position: sticky;
+		top: var(--header);
+		z-index: 1;
+		padding-block: 8px;
+		margin-bottom: clamp(4px, 0.8vw, 12px);
+		background: var(--color-sky);
+	}
+	.ready .caption {
+		display: flex;
+	}
+	.icon {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 52px;
+		height: 52px;
+		background: var(--color-primary);
+		border-radius: 50%;
+		transition: background 0.3s;
+	}
+	.icon svg {
+		display: none;
+		width: 28px;
+		height: 28px;
+		fill: none;
+		stroke: #fff;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.caption strong,
+	.caption [data-line] {
+		display: block;
+		line-height: 1.5;
+	}
+	.caption strong {
+		color: var(--color-ink);
+		font-size: 1.25rem;
+		font-weight: 600;
+	}
+	.caption [data-line] {
+		color: var(--color-body);
+	}
+
+	/* Moments */
+	.panel-list ol > li {
+		border-top: 1px solid var(--color-line);
+	}
+	h3 {
+		letter-spacing: 0;
+	}
+	h3 button {
+		width: 100%;
+		padding: 18px 0;
+		color: var(--color-ink);
+		font-size: 1.25rem;
+		font-weight: 500;
+		line-height: 1.4;
+		text-align: start;
+		cursor: pointer;
+		transition: color 0.2s;
+	}
+	h3 button:hover,
+	.open h3 button {
+		color: var(--color-primary);
+	}
+	.body {
+		display: grid;
+		grid-template-rows: 1fr;
+	}
+	.body ul {
+		overflow: hidden;
+	}
+	.body li {
+		position: relative;
+		padding: 0 0 12px;
+		padding-inline-start: 26px;
+		line-height: 1.5;
+	}
+	.body li:last-child {
+		padding-bottom: 22px;
+	}
+	.body li::before {
+		content: '';
+		position: absolute;
+		top: 0.45em;
+		inset-inline-start: 2px;
+		width: 10px;
+		height: 10px;
+		border: 2px solid var(--color-primary);
+		border-radius: 50%;
+		transition: background 0.3s;
+	}
+	.body li.done::before {
+		background: var(--color-primary);
+	}
+	.ready .body {
+		grid-template-rows: 0fr;
+		visibility: hidden;
+	}
+	.ready .open .body {
+		grid-template-rows: 1fr;
+		visibility: visible;
+	}
+	.ready .body li {
+		transition: color 0.3s;
+	}
+	.ready .body li.done {
+		color: var(--color-ink);
+	}
+	.toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		min-height: 44px;
+		margin-top: 14px;
+		color: var(--color-primary);
+		font-weight: 500;
+		cursor: pointer;
+	}
+	.toggle[hidden] {
+		display: none;
+	}
+	.toggle svg {
+		fill: currentColor;
+	}
+	.i-play,
+	.is-paused .i-pause {
+		display: none;
+	}
+	.is-paused .i-play {
+		display: inline;
+	}
+
+	@media (max-width: 1100px) {
+		.story {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	/* Room for the longest line, so the drawing stays put. */
+	@media (max-width: 800px) {
+		.caption [data-line] {
+			min-height: 3em;
+		}
+	}
+	@media (max-width: 560px) {
+		.caption {
+			align-items: start;
+			gap: 12px;
+		}
+		.icon {
+			width: 44px;
+			height: 44px;
+		}
+		.caption [data-line] {
+			min-height: 4.5em;
+		}
+	}
+	[data-current='alert'] .icon {
+		background: var(--alert);
+	}
+	.icon svg.is-current {
+		display: block;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.ready .body {
+			transition:
+				grid-template-rows 0.45s var(--ease),
+				visibility 0.45s;
+		}
+	}
+</style>
+
+<style is:global>
+	/* Parts shared by the drawings */
+	.story text {
+		font-family: var(--font-sans);
+	}
+	.story .signals path {
+		fill: none;
+		stroke: #ffb020;
+		stroke-width: 8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		opacity: 0;
+	}
+	.story .spot {
+		opacity: 0;
+		transition: opacity 0.4s;
+	}
+	.story .spot.live {
+		opacity: 1;
+	}
+	.story .veil {
+		fill: var(--color-sky);
+		fill-opacity: 0.82;
+	}
+	.story .ring-line {
+		fill: none;
+		stroke: #ffb020;
+		stroke-width: 5;
+		stroke-linejoin: round;
+	}
+	.story .person {
+		fill: #a9bdd2;
+		transition: fill 0.4s;
+	}
+	.story .person.live {
+		fill: var(--color-primary);
+	}
+	.story .headset {
+		fill: none;
+		stroke: var(--color-ink);
+		stroke-width: 2.5;
+		stroke-linecap: round;
+	}
+	.story svg .phone {
+		fill: #3d5f8c;
+		transition: fill 0.3s;
+	}
+	.story svg .phone.analogue {
+		fill: var(--copper);
+	}
+	.story svg .phone.ring {
+		fill: var(--color-primary);
+	}
+	.story svg .phone.live {
+		fill: var(--live);
+	}
+	.story svg .phone.alert {
+		fill: var(--alert);
+	}
+	.story .lcd {
+		fill: #d5ecfd;
+	}
+	.story .waves {
+		fill: none;
+		stroke: var(--color-primary);
+		stroke-width: 3;
+		stroke-linecap: round;
+		opacity: 0;
+	}
+	.story .ring .waves {
+		opacity: 1;
+	}
+	.story .alert .waves {
+		stroke: var(--alert);
+	}
+	.story .lamp {
+		fill: var(--color-primary);
+	}
+	@media (max-width: 800px) {
+		.story .signals path {
+			stroke-width: 13;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.js .story .wires path:not(.air) {
+			stroke-dasharray: 1;
+			stroke-dashoffset: 1;
+		}
+		.js .story.drawn .wires path:not(.air) {
+			stroke-dashoffset: 0;
+			transition: stroke-dashoffset 1s ease-in-out;
+		}
+		.story .ring .set,
+		.story .mobile.ring {
+			transform-box: fill-box;
+			transform-origin: 50% 80%;
+			animation: story-ring 0.5s linear infinite;
+		}
+		.story .ring .waves {
+			animation: story-blink 0.5s ease-in-out infinite alternate;
+		}
+		.story .live .lamp {
+			animation: story-blink 0.7s ease-in-out calc(var(--i) * 0.2s) infinite alternate;
+		}
+		.story .spot.live .ring-line {
+			animation: story-blink 0.6s ease-in-out 4 alternate;
+		}
+		.story.paused * {
+			animation-play-state: paused !important;
+		}
+	}
+	@keyframes story-ring {
+		0%,
+		60%,
+		100% {
+			rotate: 0deg;
+		}
+		10%,
+		30%,
+		50% {
+			rotate: -9deg;
+		}
+		20%,
+		40% {
+			rotate: 9deg;
+		}
+	}
+	@keyframes story-blink {
+		from {
+			opacity: 0.25;
+		}
+	}
+</style>

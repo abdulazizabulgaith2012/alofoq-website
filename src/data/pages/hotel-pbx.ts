@@ -34,6 +34,60 @@ export const HOTEL_PBX = {
 			network: { en: 'Network switch', ar: 'محوّل الشبكة' } as L,
 			pms: { en: 'Hotel system', ar: 'نظام الفندق' } as L,
 		},
+		/** Played by `HybridDiagram.astro`. `feature` and `intro` open each moment; `steps` follow. */
+		moments: [
+			{
+				id: 'checkin',
+				icon: 'arrive',
+				feature: { en: 'Check-in', ar: 'تسجيل الدخول' } as L,
+				intro: { en: 'A guest arrives at the hotel.', ar: 'يصل نزيل إلى الفندق.' } as L,
+				title: { en: 'A guest checks in', ar: 'نزيل يسجّل دخوله' } as L,
+				steps: [
+					{ en: 'Reception checks the guest in on the PMS.', ar: 'يسجّل الاستقبال دخول النزيل في نظام إدارة الفندق.' },
+					{ en: 'The PMS sends the guest’s name and VIP status to the Mitel system.', ar: 'يرسل نظام الإدارة اسم النزيل وحالة VIP إلى نظام Mitel.' },
+					{ en: 'Both follow the guest to room 204, and the room phone is ready.', ar: 'ينتقل الاسم وحالة VIP مع النزيل إلى الغرفة 204، ويصبح هاتفها جاهزًا.' },
+				] as L[],
+			},
+			{
+				id: 'roomcall',
+				icon: 'phone',
+				feature: { en: 'Room calls', ar: 'مكالمات الغرف' } as L,
+				intro: { en: 'The guest in room 204 would like extra towels.', ar: 'النزيل في الغرفة 204 يطلب مناشف إضافية.' } as L,
+				title: { en: 'The guest calls reception', ar: 'النزيل يتصل بالاستقبال' } as L,
+				steps: [
+					{ en: 'The guest picks up the analogue room phone.', ar: 'يرفع النزيل سماعة هاتف الغرفة التناظري.' },
+					{ en: 'The call passes through the gateway to the PBX.', ar: 'تمر المكالمة عبر البوابة إلى المقسم.' },
+					{ en: 'Reception answers on an IP phone.', ar: 'يرد الاستقبال من هاتف IP.' },
+				] as L[],
+			},
+			{
+				id: 'wakeup',
+				icon: 'clock',
+				feature: { en: 'Wake-up call', ar: 'مكالمة الإيقاظ' } as L,
+				intro: { en: 'It is still dark, and the guest has asked for a wake-up call.', ar: 'ما زال الوقت ليلًا، وقد طلب النزيل مكالمة إيقاظ.' } as L,
+				title: { en: 'A wake-up call', ar: 'مكالمة إيقاظ' } as L,
+				steps: [
+					{ en: 'The PMS passes the wake-up time to the phone system.', ar: 'يرسل نظام الإدارة موعد الإيقاظ إلى نظام الهاتف.' },
+					{ en: 'In the morning, the PBX rings the room.', ar: 'في الصباح، يتصل المقسم بالغرفة.' },
+					{ en: 'The guest picks up, and the day begins.', ar: 'يرد النزيل ويبدأ يومه.' },
+				] as L[],
+			},
+			{
+				id: 'checkout',
+				icon: 'leave',
+				feature: { en: 'Check-out', ar: 'المغادرة' } as L,
+				intro: { en: 'The guest comes down to the lobby to check out.', ar: 'ينزل النزيل إلى الردهة لتسجيل المغادرة.' } as L,
+				title: { en: 'The guest checks out', ar: 'النزيل يغادر' } as L,
+				steps: [
+					{ en: 'Reception checks the guest out on the PMS.', ar: 'يسجّل الاستقبال المغادرة في نظام إدارة الفندق.' },
+					{ en: 'Room 204 becomes vacant on the phone system.', ar: 'تصبح الغرفة 204 شاغرة في نظام الهاتف.' },
+					{ en: 'Its call permissions return to the hotel’s default.', ar: 'تعود صلاحيات الاتصال فيها إلى الإعداد الافتراضي للفندق.' },
+				] as L[],
+			},
+		],
+		vacant: { en: '204: vacant', ar: '204: شاغرة' } as L,
+		/** Example guest on the card that follows the check-in. */
+		guest: { en: 'Mr. Khalid', ar: 'السيد خالد' } as L,
 		steps: [
 			{
 				title: { en: 'Room phone', ar: 'هاتف الغرفة' },
@@ -80,7 +134,7 @@ export const HOTEL_PBX = {
 		items: [
 			{
 				title: { en: 'Check-in', ar: 'تسجيل الدخول' },
-				text: { en: 'The room becomes occupied on the phone system, and its call permissions are set.', ar: 'تصبح الغرفة مشغولة في نظام الهاتف، وتُضبط صلاحيات الاتصال فيها.' },
+				text: { en: 'The room becomes occupied on the phone system, the guest’s name and VIP status go with it, and its call permissions are set.', ar: 'تصبح الغرفة مشغولة في نظام الهاتف، وينتقل إليها اسم النزيل وحالة VIP، وتُضبط صلاحيات الاتصال فيها.' },
 			},
 			{
 				title: { en: 'During the stay', ar: 'أثناء الإقامة' },

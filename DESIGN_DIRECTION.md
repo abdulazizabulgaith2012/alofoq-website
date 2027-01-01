@@ -31,7 +31,7 @@ in the client's preferred light blue and white. Replaces the earlier navy/card/V
 ## Motion and accessibility
 
 - Motion lives in `styles/motion.css` and `scripts/motion.ts`: headline build, scroll reveals, photo wipe,
-  pointer depth, iLink signals. Nothing loops. `OfficeDemo` plays its four moments once while on screen,
+  pointer depth, iLink signals. Nothing loops. `OfficeDemo` and `HybridDiagram` (player: `Story.astro`) play their four moments once while on screen,
   with a Pause button. All motion is off under `prefers-reduced-motion`.
 - Blue heading words: wrap them in `*asterisks*` in the data file and render with `Accent.astro`.
 - One `h1` per page, visible focus rings, 44 px main touch targets, full RTL with logical properties.

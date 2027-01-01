@@ -20,7 +20,7 @@ const t = (v: L) => pick(v, info.locale);
 	</div>
 	<div class="hybrid">
 		<HybridDiagram info={info} />
-		<ol>
+		<ol class="parts">
 			{
 				P.hybrid.steps.map((step) => (
 					<li>
@@ -62,23 +62,21 @@ const t = (v: L) => pick(v, info.locale);
 		margin-top: 22px;
 	}
 	.hybrid {
-		display: grid;
-		grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-		gap: clamp(28px, 4vw, 72px);
-		align-items: center;
 		margin-top: clamp(36px, 4vw, 64px);
 	}
-	ol {
+	.parts {
 		display: grid;
-		gap: 20px;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 28px clamp(24px, 3vw, 48px);
+		margin-top: clamp(32px, 3.5vw, 56px);
 		counter-reset: step;
 	}
-	ol li {
+	.parts li {
 		position: relative;
 		padding-inline-start: 48px;
 		counter-increment: step;
 	}
-	ol li::before {
+	.parts li::before {
 		content: counter(step);
 		position: absolute;
 		top: 0;
@@ -94,25 +92,22 @@ const t = (v: L) => pick(v, info.locale);
 		font-weight: 500;
 		line-height: 1;
 	}
-	ol h3 {
+	.parts h3 {
 		font-size: 1.1875rem;
 		letter-spacing: 0;
 		line-height: 1.55;
 	}
-	ol p {
+	.parts p {
 		line-height: 1.55;
 	}
 	@media (max-width: 1100px) {
-		.hybrid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-		ol {
+		.parts {
 			grid-template-columns: 1fr 1fr;
 			gap: 24px 36px;
 		}
 	}
 	@media (max-width: 640px) {
-		ol {
+		.parts {
 			grid-template-columns: 1fr;
 		}
 	}

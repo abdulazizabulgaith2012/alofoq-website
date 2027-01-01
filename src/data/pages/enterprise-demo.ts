@@ -33,12 +33,11 @@ export const OFFICE_DEMO = {
 		waiting: { en: 'Waiting', ar: 'في الانتظار' } as L,
 		answered: { en: 'Answered', ar: 'تم الرد' } as L,
 	},
-	pause: { en: 'Pause', ar: 'إيقاف مؤقت' } as L,
-	play: { en: 'Play', ar: 'تشغيل' } as L,
 	/** `feature` and `intro` open each moment in the caption above the drawing; `steps` follow. */
 	moments: [
 		{
 			id: 'call',
+			icon: 'headset',
 			feature: { en: 'Contact centre', ar: 'مركز الاتصال' } as L,
 			intro: { en: 'A customer needs help and picks up the phone.', ar: 'عميل يحتاج إلى مساعدة فيتصل بالشركة.' } as L,
 			title: { en: 'A customer calls', ar: 'عميل يتصل' } as L,
@@ -50,6 +49,7 @@ export const OFFICE_DEMO = {
 		},
 		{
 			id: 'branch',
+			icon: 'phone',
 			feature: { en: 'Calls between offices', ar: 'المكالمات بين المكاتب' } as L,
 			intro: { en: 'The manager needs a quick answer from the branch.', ar: 'المدير يحتاج إلى إجابة سريعة من الفرع.' } as L,
 			title: { en: 'Head office calls the branch', ar: 'المقر الرئيسي يتصل بالفرع' } as L,
@@ -61,6 +61,7 @@ export const OFFICE_DEMO = {
 		},
 		{
 			id: 'video',
+			icon: 'video',
 			feature: { en: 'Video meeting', ar: 'اجتماع فيديو' } as L,
 			intro: { en: 'The team in the meeting room is ready to meet the branch.', ar: 'الفريق في غرفة الاجتماعات مستعد للاجتماع مع الفرع.' } as L,
 			title: { en: 'Two offices, one meeting', ar: 'مكتبان في اجتماع واحد' } as L,
@@ -72,6 +73,7 @@ export const OFFICE_DEMO = {
 		},
 		{
 			id: 'alert',
+			icon: 'alert',
 			feature: { en: 'Emergency alert', ar: 'تنبيه الطوارئ' } as L,
 			intro: { en: 'A security guard sees an emergency and must warn everyone.', ar: 'موظف الأمن يلاحظ حالة طارئة وعليه تنبيه الجميع.' } as L,
 			title: { en: 'An emergency', ar: 'حالة طارئة' } as L,

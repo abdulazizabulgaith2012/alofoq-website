@@ -1,14 +1,20 @@
 ---
 import { HOTEL_PBX } from '@/data/pages/hotel-pbx';
 import { pick, type L, type LocaleInfo } from '@/lib/locale';
+import Story from '@/components/Story.astro';
 
-/** Cutaway of a hotel: analogue room phones and IP phones meeting in one PBX. Numbers match the list beside it. */
+/**
+ * Cutaway of a hotel: analogue room phones and IP phones meeting in one PBX. Numbers match the list
+ * below it. The moments follow one guest in room 204.
+ */
 interface Props {
 	info: LocaleInfo;
 }
 const { info } = Astro.props;
 const t = (v: L) => pick(v, info.locale);
 const H = HOTEL_PBX.hybrid;
+/** The VIP badge follows the name in reading order. */
+const side = info.locale === 'ar' ? -1 : 1;
 
 const floors = [60, 190, 320];
 /** Rooms right of the riser are mirrored, so every phone line runs towards it. `drop` is where the line leaves. */
@@ -39,9 +45,24 @@ const markers = [
 	[556, 744],
 	[850, 672],
 ];
+
+/** Signal paths between the devices of the story, drawn towards the switch. */
+const signals = {
+	room: 'M100 277V316H380V616H114V640',
+	frame: 'M154 702H200',
+	gateway: 'M320 722H344V632H534V654H556',
+	pbx: 'M508 668H556',
+	desk: 'M683 519V640',
+	pc: 'M620 538V640',
+	pms: 'M690 742V700',
+};
+const lobby = 'M40 450h310v128H40z';
+const room204 = 'M40 190h155v118H40z';
+const spots = { checkin: lobby, roomcall: room204, wakeup: room204, checkout: lobby };
+const isStoryRoom = (i: number, y: number) => i === 0 && y === floors[1];
 ---
 
-<div class="diagram">
+<Story info={info} id="hotel" moments={H.moments}>
 	<svg viewBox="0 0 960 872" role="img" aria-label={t(H.drawingAlt)}>
 		<defs>
 			<g id="hp-room">
@@ -50,8 +71,10 @@ const markers = [
 				<path class="solid" d="M140 62h6v56h-6zM66 98h74v12H66zM68 110h5v8h-5z" />
 				<path class="soft" d="M66 88h48q6 0 6 6v8H66zM118 84h22v12h-22z" />
 				<path class="solid" d="M26 94h32v4H26zM29 98h3v20h-3zM52 98h3v20h-3z" />
-				<path class="analogue" d="M31 94l3-9h17l3 9z" />
-				<path class="analogue" d="M29 84q0-6 6-6h15q6 0 6 6h-7q0-2-2-2h-9q-2 0-2 2z" />
+			</g>
+			<g id="hp-tel">
+				<path d="M31 94l3-9h17l3 9z" />
+				<path d="M29 84q0-6 6-6h15q6 0 6 6h-7q0-2-2-2h-9q-2 0-2 2z" />
 			</g>
 			<g id="hp-ip">
 				<path class="ip-phone" d="M0 20l4-18h34l4 18z" />
@@ -74,15 +97,45 @@ const markers = [
 				<>
 					{rooms.map((r, i) => (
 						<>
-							<rect class="room" x={r.x} y={y} width="155" height="118" />
-							<use href="#hp-room" transform={r.flip ? `translate(${r.x + 155} ${y}) scale(-1 1)` : `translate(${r.x} ${y})`} />
-							{/* Marker 1 takes the picture's place in the first room. */}
-							{(i > 0 || y > floors[0]) && <rect class="detail" x={r.flip ? r.x + 31 : r.x + 86} y={y + 34} width="38" height="24" />}
+							<rect class="room" data-k={isStoryRoom(i, y) ? 'room' : undefined} x={r.x} y={y} width="155" height="118" />
+							<g transform={r.flip ? `translate(${r.x + 155} ${y}) scale(-1 1)` : `translate(${r.x} ${y})`}>
+								<use href="#hp-room" />
+								{!isStoryRoom(i, y) && <use class="analogue" href="#hp-tel" />}
+							</g>
+							{/* Marker 1 and room 204's sign take the picture's place. */}
+							{!(i === 0 && y < floors[2]) && <rect class="detail" x={r.flip ? r.x + 31 : r.x + 86} y={y + 34} width="38" height="24" />}
 						</>
 					))}
 				</>
 			))
 		}
+
+		{/* Room 204 */}
+		<g class="tag" data-k="room">
+			<g class="vacant">
+				<rect x="92" y="196" width="98" height="20" rx="3" />
+				<text x="141" y="211" text-anchor="middle">{t(H.vacant)}</text>
+			</g>
+			<g class="named" transform="translate(117 206)">
+				<rect x="-74" y="-11" width="148" height="22" rx="3" />
+				<text x={-18 * side} y="4.5" text-anchor="middle">204: {t(H.guest)}</text>
+				<rect class="badge" x={53 * side - 16} y="-7.5" width="32" height="15" rx="3" />
+				<text class="vip" x={53 * side} y="4" text-anchor="middle">VIP</text>
+			</g>
+		</g>
+		<g class="person cameo" data-k="guest">
+			<circle cx="146" cy="248" r="11" />
+			<path d="M126 279q0-22 20-22t20 22z" />
+		</g>
+		<g class="person cameo" data-k="sleeper">
+			<circle cx="164" cy="268" r="10" />
+			<path d="M106 280q2-14 18-14h18q10 2 12 14z" />
+			<text class="zzz" x="166" y="247" text-anchor="middle">z z</text>
+		</g>
+		<g class="phone analogue" data-k="p-room" transform="translate(40 190)">
+			<path class="waves" d="M31 71a18 18 0 0 1 23 0M24 64a28 28 0 0 1 37 0" />
+			<use class="set" href="#hp-tel" />
+		</g>
 
 		{/* Ground floor: lobby, office, reception */}
 		<rect class="room" x="40" y="450" width="310" height="128" />
@@ -97,14 +150,27 @@ const markers = [
 		<path class="soft" d="M322 548q-16-10-12-30 12 6 12 20 0-22 12-28 6 24-8 38z" />
 		<path class="solid" d="M313 548h20l-4 30h-12z" />
 
+		<g class="person cameo visitor" data-k="visitor">
+			<circle cx="92" cy="500" r="12" />
+			<path d="M76 549v-18a16 16 0 0 1 32 0v18zM80 549h10v29H80zM94 549h10v29H94z" />
+			<path class="case" d="M114 552h20v24h-20zM119 552v-9h10v9" />
+		</g>
+
 		<path class="solid" d="M428 538h120v6H428zM434 544h5v34h-5zM537 544h5v34h-5z" />
 		<path class="solid" d="M444 498h44v30h-44zM463 528h6v10h-6z" />
 		<path class="window" d="M448 502h36v22h-36z" />
+		<g class="person" data-k="host">
+			<circle cx="648" cy="488" r="11" />
+			<path d="M626 538q0-37 22-37t22 37z" />
+		</g>
 		<path class="solid" d="M584 538h122v6H584z" />
 		<path class="soft" d="M590 544h110v34H590z" />
 		<path class="detail" d="M612 544v34M634 544v34M656 544v34M678 544v34" />
 		<path class="solid" d="M600 502h40v26h-40zM617 528h6v10h-6z" />
-		<path class="window" d="M604 506h32v18h-32z" />
+		<g class="pc" data-k="pc">
+			<path class="window" d="M604 506h32v18h-32z" />
+			<path class="tick" d="M613 515l5 5 9-10" />
+		</g>
 
 		{/* Data centre */}
 		<path class="dc" d="M28 590h704v264q0 4-4 4H32q-4 0-4-4z" />
@@ -115,21 +181,28 @@ const markers = [
 		<path class="mast" d="M834 440a22 22 0 0 0 0 32M866 440a22 22 0 0 1 0 32M822 428a39 39 0 0 0 0 56M878 428a39 39 0 0 1 0 56" />
 
 		{/* Cables */}
-		<g class="cables">
-			{copper.map((d, i) => <path class:list={['copper', i >= copper.length - 6 && 'on-dark']} pathLength="1" d={d} style={`--o:${i < 12 ? Math.floor(i / 4) * 0.12 : i < 15 ? 0.7 : i < 18 ? 1.5 : 1.9}s`} />)}
-			{ip.map((d, i) => <path class:list={['ip', 'on-dark']} pathLength="1" d={d} style={`--o:${i < 3 ? 2.3 : 2.9}s`} />)}
-			<path class="outside" pathLength="1" d={outside} style="--o:3.2s" />
+		<g class="wires">
+			{copper.map((d, i) => <path class:list={['copper', i >= copper.length - 6 && 'on-dark']} pathLength="1" d={d} />)}
+			{ip.map((d) => <path class:list={['ip', 'on-dark']} pathLength="1" d={d} />)}
+			<path class="outside" pathLength="1" d={outside} />
 		</g>
 
 		{/* Redrawn over the navy: the same risers read as copper on white above ground. */}
 		{floors.map((y) => <rect class="box" x="362" y={y + 108} width="36" height="22" rx="2" />)}
 		<use href="#hp-ip" x="500" y="518" />
-		<use href="#hp-ip" x="656" y="518" />
+		<g class="phone" data-k="p-desk" transform="translate(656 518)">
+			<path class="waves" d="M8-9a18 18 0 0 1 26 0M2-16a27 27 0 0 1 38 0" />
+			<g class="set">
+				<path d="M0 20l4-18h34l4 18z" />
+				<path class="lcd" d="M15 5h19l1 6H14z" />
+				<path d="M-4 2q0-3 3-3h7q3 0 3 3l-3 16q0 2-3 2h-7q-3 0-2-3z" />
+			</g>
+		</g>
 
 		{/* Equipment */}
 		<rect class="rack" x="74" y="640" width="80" height="135" rx="3" />
 		{[0, 1, 2].map((c) => [0, 1, 2, 3, 4, 5, 6].map((r) => <rect class="pair" x={84 + c * 22} y={652 + r * 16} width="16" height="9" />))}
-		<rect class="rack" x="200" y="668" width="120" height="107" rx="3" />
+		<g data-k="gateway"><rect class="rack" x="200" y="668" width="120" height="107" rx="3" /></g>
 		{/* Port rows in proportion: 24 on the AG4124, 72 on the AG4172. */}
 		{[{ name: 'AG4124', y: 675, rows: 1 }, { name: 'AG4172', y: 712, rows: 3 }].map((g) => (
 			<>
@@ -138,21 +211,23 @@ const markers = [
 				{Array.from({ length: g.rows }, (_, r) => [0, 1, 2, 3, 4, 5, 6, 7].map((c) => <rect class="pair" x={213 + c * 12} y={g.y + 20 + r * 11} width="8" height="7" />))}
 			</>
 		))}
+		<g data-k="pbx">
 		<rect class="pbx" x="368" y="648" width="140" height="127" rx="3" />
 		<path class="pbx-line" d="M380 666h116M380 684h116M380 702h116M380 720h116" />
-		<circle class="lamp" cx="386" cy="757" r="4" />
-		<circle class="lamp" cx="400" cy="757" r="4" />
-		<circle class="lamp" cx="414" cy="757" r="4" />
+		<circle class="lamp" cx="386" cy="757" r="4" style="--i:0" />
+		<circle class="lamp" cx="400" cy="757" r="4" style="--i:1" />
+		<circle class="lamp" cx="414" cy="757" r="4" style="--i:2" />
 		<text class="pbx-name" x="452" y="763" text-anchor="middle">PBX</text>
+		</g>
 		<rect class="rack" x="556" y="640" width="144" height="60" rx="3" />
 		{[0, 1].map((r) => [0, 1, 2, 3, 4, 5, 6, 7].map((c) => <rect class="port" x={566 + c * 16} y={651 + r * 20} width="11" height="12" />))}
 
-		<rect class="pbx" x="556" y="742" width="144" height="58" rx="3" />
+		<g data-k="pms"><rect class="pbx" x="556" y="742" width="144" height="58" rx="3" /></g>
 		<text class="pbx-name pms" x="587" y="778" text-anchor="middle">PMS</text>
 		<g class="flow">
 			<path class="detail" d="M614 750v42" />
-			<text x="657" y="766" text-anchor="middle">{t(H.checkIn)}</text>
-			<text x="657" y="788" text-anchor="middle">{t(H.checkOut)}</text>
+			<text data-k="in" x="657" y="766" text-anchor="middle">{t(H.checkIn)}</text>
+			<text data-k="out" x="657" y="788" text-anchor="middle">{t(H.checkOut)}</text>
 		</g>
 
 		<g class="labels" direction={info.dir}>
@@ -172,44 +247,159 @@ const markers = [
 				</g>
 			))
 		}
+
+		{Object.entries(spots).map(([id, d]) => (
+			<g class="spot" data-k={`spot-${id}`}>
+				<path class="veil" fill-rule="evenodd" d={`M-40-40h1040v952H-40z${d}`} />
+				<path class="ring-line" d={d} />
+			</g>
+		))}
+		{/* Travels with the check-in from the PMS to the room. */}
+		<g class="card" data-k="card" aria-hidden="true">
+			<g class="face">
+				<rect x="-88" y="-22" width="176" height="44" rx="6" />
+				<text x={-24 * side} y="6" text-anchor="middle">{t(H.guest)}</text>
+				<rect class="badge" x={57 * side - 23} y="-13" width="46" height="26" rx="4" />
+				<text class="vip" x={57 * side} y="6" text-anchor="middle">VIP</text>
+			</g>
+		</g>
+		<g class="signals" aria-hidden="true">
+			{Object.entries(signals).map(([id, d]) => <path data-wire={id} d={d} />)}
+		</g>
 	</svg>
 	<ul class="key">
 		<li class="k-copper">{t(H.copper)}</li>
 		<li class="k-ip">{t(H.ip)}</li>
 		<li class="k-outside">{t(H.outside)}</li>
 	</ul>
-</div>
+</Story>
 
 <script>
-	const diagram = document.querySelector('.diagram');
-	if (diagram)
-		new IntersectionObserver(
-			([entry], observer) => {
-				if (!entry.isIntersecting) return;
-				diagram.classList.add('drawn');
-				observer.disconnect();
-			},
-			{ threshold: 0.35 }
-		).observe(diagram);
+	import { story, talk, type Moment } from '../scripts/story';
+
+	// `back` sends a signal away from the switch.
+	const MOMENTS: Record<string, Moment> = {
+		checkin: {
+			length: 11600,
+			start: [[0, 'add', 'visitor', 'here']],
+			cues: [
+				[-2100, 'add', 'visitor', 'walk'],
+				[0, 'step', 0],
+				[0, 'add', 'host', 'live'],
+				[300, 'add', 'pc', 'live'],
+				[500, 'send', 'pc', 500],
+				[1000, 'send', 'pms', 450, true],
+				[1400, 'add', 'pms', 'live'],
+				[1400, 'add', 'in', 'live'],
+				[1700, 'add', 'card', 'here'],
+				[3000, 'step', 1],
+				[3000, 'send', 'pms', 450],
+				[3400, 'send', 'pbx', 400, true],
+				[3300, 'add', 'card', 'at-pbx'],
+				[4200, 'add', 'pbx', 'live'],
+				[6000, 'step', 2],
+				[6000, 'del', 'visitor', 'here'],
+				[6000, 'send', 'pbx', 400],
+				[6300, 'send', 'gateway', 700, true],
+				[6300, 'add', 'card', 'at-room'],
+				[6900, 'add', 'gateway', 'live'],
+				[7000, 'send', 'frame', 300, true],
+				[7200, 'send', 'room', 1100, true],
+				[8200, 'add', 'room', 'occupied'],
+				[8200, 'add', 'guest', 'here'],
+				[8200, 'add', 'p-room', 'live'],
+				[8800, 'add', 'card', 'landed'],
+			],
+		},
+		roomcall: {
+			length: 9000,
+			start: [
+				[0, 'add', 'room', 'occupied'],
+				[0, 'add', 'guest', 'here'],
+			],
+			cues: [
+				[0, 'step', 0],
+				[0, 'add', 'p-room', 'live'],
+				[300, 'send', 'room', 1100],
+				[1300, 'send', 'frame', 300],
+				[1600, 'add', 'gateway', 'live'],
+				[1900, 'step', 1],
+				[1900, 'send', 'gateway', 800],
+				[2600, 'send', 'pbx', 400, true],
+				[2900, 'add', 'pbx', 'live'],
+				[3300, 'send', 'pbx', 400],
+				[3600, 'send', 'desk', 500, true],
+				[4000, 'add', 'p-desk', 'ring'],
+				[5300, 'step', 2],
+				[5300, 'del', 'p-desk', 'ring'],
+				[5300, 'add', 'p-desk', 'live'],
+				[5300, 'add', 'host', 'live'],
+				...talk(5500, 8200, [['room'], ['gateway'], ['desk', true]]),
+			],
+		},
+		wakeup: {
+			length: 9000,
+			start: [
+				[0, 'add', 'room', 'occupied'],
+				[0, 'add', 'room', 'night'],
+				[0, 'add', 'sleeper', 'here'],
+			],
+			cues: [
+				[0, 'step', 0],
+				[0, 'add', 'pms', 'live'],
+				[300, 'send', 'pms', 450],
+				[800, 'send', 'pbx', 400, true],
+				[1100, 'add', 'pbx', 'live'],
+				[2400, 'step', 1],
+				[2400, 'del', 'room', 'night'],
+				[2700, 'send', 'pbx', 400],
+				[3000, 'send', 'gateway', 700, true],
+				[3600, 'add', 'gateway', 'live'],
+				[3700, 'send', 'frame', 300, true],
+				[3900, 'send', 'room', 1100, true],
+				[4900, 'add', 'p-room', 'ring'],
+				[6400, 'step', 2],
+				[6400, 'del', 'p-room', 'ring'],
+				[6400, 'add', 'p-room', 'live'],
+				[6400, 'del', 'sleeper', 'here'],
+				[6400, 'add', 'guest', 'here'],
+				[6400, 'add', 'guest', 'live'],
+			],
+		},
+		checkout: {
+			length: 8800,
+			start: [
+				[0, 'add', 'room', 'occupied'],
+				[0, 'add', 'p-room', 'live'],
+				[0, 'add', 'visitor', 'inside'],
+				[0, 'add', 'visitor', 'here'],
+			],
+			cues: [
+				[0, 'step', 0],
+				[0, 'add', 'host', 'live'],
+				[300, 'add', 'pc', 'live'],
+				[500, 'send', 'pc', 500],
+				[1000, 'send', 'pms', 450, true],
+				[1400, 'add', 'pms', 'live'],
+				[1400, 'add', 'out', 'live'],
+				[2600, 'step', 1],
+				[2600, 'send', 'pms', 450],
+				[3000, 'send', 'pbx', 400, true],
+				[3300, 'add', 'pbx', 'live'],
+				[3800, 'del', 'room', 'occupied'],
+				[5000, 'step', 2],
+				[5000, 'del', 'p-room', 'live'],
+				[5200, 'add', 'visitor', 'leave'],
+				[7400, 'del', 'visitor', 'here'],
+			],
+		},
+	};
+
+	for (const root of document.querySelectorAll<HTMLElement>('[data-story="hotel"]'))
+		story(root, MOMENTS, { checkin: 'visitor', roomcall: 'guest', wakeup: 'sleeper', checkout: 'visitor' });
 </script>
 
 <style>
-	.diagram {
-		--copper: #b8642a;
-		--copper-light: #eb9a5c;
-		--ip-light: #5ab6f5;
-		padding: clamp(12px, 2vw, 28px);
-		background: var(--color-sky);
-		border-radius: var(--r);
-	}
-	svg {
-		display: block;
-		width: 100%;
-		height: auto;
-	}
-	text {
-		font-family: var(--font-sans);
-	}
 	.earth {
 		fill: #d6e4f1;
 	}
@@ -218,6 +408,114 @@ const markers = [
 	}
 	.room {
 		fill: #fff;
+		transition: fill 0.8s;
+	}
+	.room.occupied {
+		fill: #fff1cc;
+	}
+	.room.night {
+		fill: #2b4372;
+	}
+	.tag rect {
+		fill: #dfe9f3;
+		transition: fill 0.4s;
+	}
+	.tag text {
+		fill: var(--color-ink);
+		font-size: 12.5px;
+		font-weight: 500;
+	}
+	.named > rect {
+		fill: var(--live);
+	}
+	.tag .named text {
+		fill: #fff;
+	}
+	.named,
+	.tag.occupied .vacant {
+		display: none;
+	}
+	.tag.occupied .named {
+		display: inline;
+	}
+	.tag .badge,
+	.card .badge {
+		fill: #ffb020;
+		stroke: none;
+	}
+	.tag .named .vip,
+	.card .vip {
+		fill: var(--color-ink);
+		font-weight: 700;
+	}
+	.tag .named .vip {
+		font-size: 11px;
+	}
+	.card {
+		opacity: 0;
+		translate: 628px 712px;
+	}
+	.card.here {
+		opacity: 1;
+	}
+	.card.at-pbx {
+		translate: 438px 690px;
+	}
+	.card.at-room {
+		translate: 118px 236px;
+	}
+	/* The room's sign takes over. */
+	.card.landed {
+		opacity: 0;
+	}
+	.card rect {
+		fill: #fff;
+		stroke: #ffb020;
+		stroke-width: 3;
+	}
+	.card text {
+		fill: var(--color-ink);
+		font-size: 18px;
+		font-weight: 600;
+	}
+	.cameo {
+		opacity: 0;
+		transition:
+			opacity 0.4s,
+			fill 0.4s;
+	}
+	.cameo.here {
+		opacity: 1;
+	}
+	.zzz {
+		fill: #fff;
+		font-size: 16px;
+		font-weight: 600;
+	}
+	.case {
+		fill: var(--copper);
+		stroke: var(--copper);
+		stroke-width: 2.5;
+	}
+	.visitor:is(.walk, .inside) {
+		translate: 205px 0;
+	}
+	.visitor.leave {
+		translate: 0 0;
+	}
+	.tick {
+		fill: none;
+		stroke: #fff;
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		opacity: 0;
+	}
+	.pc.live .window {
+		fill: var(--live);
+	}
+	.pc.live .tick {
+		opacity: 1;
 	}
 	.shaft {
 		fill: #e6eff8;
@@ -258,7 +556,7 @@ const markers = [
 	.mast-tip {
 		fill: var(--color-ink);
 	}
-	.cables path {
+	.wires path {
 		fill: none;
 		stroke-width: 3;
 		stroke-linejoin: round;
@@ -289,13 +587,18 @@ const markers = [
 		fill: #12284f;
 	}
 	.pair {
-		fill: var(--copper-light);
+		fill: #eb9a5c;
 	}
 	.port {
-		fill: var(--ip-light);
+		fill: #5ab6f5;
 	}
 	.pbx {
 		fill: #fff;
+	}
+	.live .pbx,
+	.live .rack {
+		stroke: #5ab6f5;
+		stroke-width: 5;
 	}
 	.pbx-line {
 		stroke: #c5d6e7;
@@ -316,8 +619,9 @@ const markers = [
 		font-size: 13.5px;
 		font-weight: 500;
 	}
-	.lamp {
-		fill: var(--color-primary);
+	.flow .live {
+		fill: var(--live);
+		font-weight: 700;
 	}
 	.labels text {
 		fill: #fff;
@@ -369,8 +673,17 @@ const markers = [
 	@media (max-width: 800px) {
 		.labels,
 		.model,
+		.tag,
 		.flow {
 			display: none;
+		}
+		/* The sign is too small to read here, so the card stays beside the room. */
+		.card.at-room {
+			opacity: 1;
+			translate: 364px 249px;
+		}
+		.face {
+			scale: 1.8;
 		}
 		.pms {
 			font-size: 30px;
@@ -384,13 +697,32 @@ const markers = [
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		:global(.js) .cables path {
-			stroke-dasharray: 1;
-			stroke-dashoffset: 1;
+		.card.here {
+			transition: opacity 0.4s;
 		}
-		:global(.js) .drawn .cables path {
-			stroke-dashoffset: 0;
-			transition: stroke-dashoffset 0.8s ease-in-out var(--o);
+		.card:is(.at-pbx, .at-room) {
+			transition:
+				opacity 0.4s,
+				translate 0.9s ease-in-out;
+		}
+		.card.at-room {
+			transition-duration: 0.4s, 1.9s;
+		}
+		.visitor.walk {
+			animation: arrive 2s ease-in-out backwards;
+		}
+		.visitor.leave {
+			animation: depart 2s ease-in-out backwards;
+		}
+	}
+	@keyframes arrive {
+		from {
+			translate: 0 0;
+		}
+	}
+	@keyframes depart {
+		from {
+			translate: 205px 0;
 		}
 	}
 </style>
